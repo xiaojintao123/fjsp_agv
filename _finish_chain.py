@@ -26,7 +26,7 @@ OUT_JSON = os.path.join(ROOT, "_results_ready.json")
 
 POLL_SEC = 60          # 轮询间隔
 SETTLE_SEC = 30        # 进程退出后等待落盘的缓冲
-MAX_HOURS = 12.0       # 最长等待
+MAX_HOURS = 24.0       # 最长等待（本轮 BD0/BD2 实际跑了约 16 小时，12 小时上限不够）
 EMPTY_STRIKES = 2      # 连续多少次"无训练进程"才判定结束（防抖动）
 
 # 关机前（2026-10-15 23:15）手动记录的快照，用于对比增量
