@@ -1,0 +1,49 @@
+=== Fig.7 扰动事件对比（论文 Section V-C）===
+  模型目录 : models_legacy600_wavg_swk07/best
+  实例     : [20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010]
+  方法     : ['MAPPO', 'R1', 'R8', 'R9', 'R10']
+  [caliber] 已按 models_legacy600_wavg_swk07/best\caliber.json 恢复训练口径：SCORE_AGG=wavg  SIGMOID_SCOPE=all  TASK_CANDIDATES_READY_ONLY=True  REQUIRE_READY_TASK=True  TASK_RELEASE_MOMENT=transport_done
+  [caliber] SOFT_NORM_TAU=1.0
+  评估口径 : SCORE_AGG=wavg  SIGMOID_SCOPE=all  任务候选集=只含可立即取料  释放=transport_done
+  [注] 论文："All methods are retrained because four disturbance events are considered" —— 若该权重是在无扰动下训练的，本结果按此解释
+
+--- Fig.7(a) (a) new job arrivals + machine breakdowns ---
+  [Ag=0.025/J=100] MAPPO=   18392
+      vs R1  : SP mean= +49.00%  std= 46.43  median= +28.57  (TTC=   24646)
+      vs R8  : SP mean=  -0.65%  std= 27.51  median=  -1.22  (TTC=   17202)
+      vs R9  : SP mean=  -2.78%  std= 18.54  median=  +2.16  (TTC=   17411)
+      vs R10 : SP mean=  +8.28%  std= 19.25  median=  +5.79  (TTC=   18756)
+  [Ag=0.025/J=150] MAPPO=   25219
+      vs R1  : SP mean= +48.17%  std= 36.40  median= +34.79  (TTC=   34104)
+      vs R8  : SP mean=  -1.39%  std= 23.99  median=  +1.67  (TTC=   23311)
+      vs R9  : SP mean=  -3.55%  std= 20.14  median=  +2.85  (TTC=   23665)
+      vs R10 : SP mean=  +7.91%  std= 15.45  median=  +8.33  (TTC=   25590)
+  [Ag=0.025/J=200] MAPPO=   31565
+      vs R1  : SP mean= +44.91%  std= 23.98  median= +36.68  (TTC=   43302)
+      vs R8  : SP mean=  -6.43%  std= 21.70  median=  -4.17  (TTC=   28813)
+      vs R9  : SP mean=  -4.58%  std= 19.27  median=  -2.98  (TTC=   29909)
+      vs R10 : SP mean=  +5.54%  std= 15.21  median=  +3.33  (TTC=   31859)
+  [Ag=0.05/J=100] MAPPO=   24269
+      vs R1  : SP mean= +29.01%  std= 20.08  median= +32.16  (TTC=   29715)
+      vs R8  : SP mean= -12.36%  std=  9.92  median= -11.12  (TTC=   20769)
+      vs R9  : SP mean=  -8.77%  std= 11.02  median=  -8.18  (TTC=   21361)
+      vs R10 : SP mean=  +2.49%  std= 15.39  median=  +4.62  (TTC=   24011)
+  [Ag=0.05/J=150] MAPPO=   34805
+      vs R1  : SP mean= +29.79%  std= 20.46  median= +29.06  (TTC=   43630)
+      vs R8  : SP mean= -13.68%  std=  6.44  median= -13.98  (TTC=   29651)
+      vs R9  : SP mean=  -8.88%  std=  7.82  median= -10.69  (TTC=   31239)
+      vs R10 : SP mean=  -1.38%  std= 11.26  median=  -1.42  (TTC=   33910)
+  [Ag=0.05/J=200] MAPPO=   48422
+      vs R1  : SP mean= +22.41%  std= 18.72  median= +21.39  (TTC=   57839)
+      vs R8  : SP mean= -17.18%  std=  5.79  median= -19.08  (TTC=   39549)
+      vs R9  : SP mean= -15.70%  std=  7.34  median= -18.01  (TTC=   40415)
+      vs R10 : SP mean=  -7.28%  std=  9.66  median=  -2.63  (TTC=   44449)
+  箱线图 -> C:\Users\15971\Doubao\chats\2026-09-28\new-chat\fjsp_agv\logs_fig7_swk07\fig7_a.svg
+
+已写入 C:\Users\15971\Doubao\chats\2026-09-28\new-chat\fjsp_agv\logs_fig7_swk07\fig7_disturbance.json（累计子图 ['a']）
+
+=== 汇总（所有参数组 × 实例的 SP）===
+  Fig.7(a) vs R1  : SP mean= +37.22%  median= +26.78%  n=60
+  Fig.7(a) vs R8  : SP mean=  -8.61%  median= -11.12%  n=60
+  Fig.7(a) vs R9  : SP mean=  -7.38%  median=  -5.72%  n=60
+  Fig.7(a) vs R10 : SP mean=  +2.59%  median=  +0.20%  n=60

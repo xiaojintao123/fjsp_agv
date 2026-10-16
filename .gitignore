@@ -1,0 +1,11 @@
+﻿__pycache__/
+*.py[cod]
+
+# 训练产物 / 权重（体积大，不走版本库）
+models/
+models_*/
+*.pth
+*.pkl
+
+# 汇总预览文件（非最终结果）
+_RESULTS_READY.preview.md

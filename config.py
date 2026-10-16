@@ -1,0 +1,459 @@
+# -*- coding: utf-8 -*-
+"""全局参数配置
+
+本轮 (step 1~3) 的改动：
+  1) 环境负荷重设 —— 之前的配置里 AGV 利用率 98%（唯一瓶颈、结构性过载），
+     导致任何调度算法能撬动的空间只有 ~1.5%。现改为机器侧为主导、两个资源都留有余量。
+  2) 奖励函数按论文 Algorithm 2 重写（见 train_mappo.compute_reward）。
+  3) MUC 累积更新（见 MEMORY_SIZE）。
+
+可用的环境变量覆盖（做 A/B 实验时不必改代码）：
+  MAPPO_ALPHA_IDLE  奖励里的机器空闲项系数（默认 2.0，论文口径）
+  MAPPO_ADV_MODE    优势估计方式：'gae'（默认）| 'episode'
+  MAPPO_SCORE_AGG   候选分数聚合：'wavg'（默认，梯度不退化）| 'minmax'（旧行为）
+  MAPPO_LOGIT_SCALE Categorical 逆温度（默认 6.0）
+  MAPPO_SEED        训练随机种子（默认 0）
+  MAPPO_RUN_TAG     运行标签：把权重/日志写到 models_<tag>/ 与 logs_<tag>/，
+                    便于并行跑多组实验而不互相覆盖
+"""
+import os
+
+# ============ 车间配置（对齐论文第四章：8类机器共20台 + 10台AGV）============
+NUM_MACHINE_TYPES = 8
+MACHINES_PER_TYPE = [2, 3, 2, 3, 2, 3, 3, 2]   # 共20台
+NUM_AGVS = 10
+
+# ============ 工件配置 ============
+# 论文 Section V-A：
+#   3) Number of initial jobs: 20
+#   4) Number of operations for a job: randi[4, 10]
+#   5) Processing time of each operation: randi[10, 30] (min)
+INITIAL_JOBS = 20              # 初始工件数
+MIN_OPERATIONS = 4             # 论文: randi[4,10]
+MAX_OPERATIONS = 10             # 论文: randi[4,10]
+MIN_PROCESS_TIME = 10          # 最短加工时间(min)
+MAX_PROCESS_TIME = 30          # 最长加工时间(min)
+
+# ============ 动态到达配置 ============
+ENABLE_DYNAMIC_ARRIVAL = True
+# 论文 Section V-A：2) Number of new job arrivals Jnew: randi[100, 200]
+# 每个实例在 reset() 里采样一次
+DYNAMIC_JOBS_MIN = 100
+DYNAMIC_JOBS_MAX = 200
+DYNAMIC_JOBS_TOTAL = DYNAMIC_JOBS_MAX   # 兼容旧引用（env 用每次采样的 n_dynamic_jobs）
+
+# 论文式(2)：MTBA = N_ope·TPT/(U·ΣNx) + (N_ope+1)·TLT/(U·l)
+#   1) Utilization rate of workshop: U ∈ {0.9, 0.95}
+# N_ope / TPT 取各自的均值；(2) 的 TLT 是"每个物流任务"的运输时间。
+WORKSHOP_UTILIZATION = 0.9
+
+# ============ 运输配置（论文 t(L1,L2) 运输时间矩阵）============
+# 论文 Section V-A：6) The range of transportation time for each delivery task is
+#   in [17, 204] (second)
+# 且 t(L1,L2) 由 Tecnomatix Plant Simulation 的位置矩阵给出（原文 Fig.4）。
+# 本实现用等价替代：给车间各位置定坐标（见 env/shop_env.LAYOUT），
+# 由曼哈顿距离线性映射到 [17,204] 秒。物流任务含 pickup + delivery 两段
+# （论文 line 249-250），故：
+#   pickup 段  = t(AGV当前位置, 取料位置)      -> 与"选哪辆 AGV"有关
+#   delivery段 = t(取料位置, 目的机器/成品区)  -> 与"选哪个任务/哪台机器"有关
+TRANSPORT_TIME_MIN_SEC = 17
+TRANSPORT_TIME_MAX_SEC = 204
+TLT_SEC_ONE_LEG = (TRANSPORT_TIME_MIN_SEC + TRANSPORT_TIME_MAX_SEC) / 2.0    # 单段均值 110.5 s
+TLT_SEC = 2.0 * TLT_SEC_ONE_LEG            # 每个物流任务（pickup+delivery）的标称运输时间 221 s
+
+# 论文式(2)的 MTBA（min）
+_N_OPE = (MIN_OPERATIONS + MAX_OPERATIONS) / 2.0
+_TPT = (MIN_PROCESS_TIME + MAX_PROCESS_TIME) / 2.0
+ARRIVAL_INTERVAL_MEAN = (_N_OPE * _TPT / (WORKSHOP_UTILIZATION * sum(MACHINES_PER_TYPE))
+                         + (_N_OPE + 1) * (TLT_SEC / 60.0)
+                         / (WORKSHOP_UTILIZATION * NUM_AGVS))
+
+# 兼容旧引用（旧的"每次运输 randint(MIN,MAX) 分钟"模型已弃用）
+MIN_TRANSPORT_TIME = TRANSPORT_TIME_MIN_SEC
+MAX_TRANSPORT_TIME = TRANSPORT_TIME_MAX_SEC
+
+# ============ 交货期配置 ============
+# 论文式(3)：Di = Ai + Σ_j TPT_ij + DDTi·(Ni+1)·TLT
+# 论文 Section V-A：8) Due date tightness DDTi: randf[1, DDTH], DDTH ∈ {1.5, 2}
+DDT_MIN = 1.0                  # randf[1, DDTH] 的下界
+DDT_MAX = 1.5                  # DDTH = 1.5（另一档 DDTH=2）
+
+# ============ 工件权重 ============
+WEIGHTS = [1, 2, 4]
+WEIGHT_PROBS = [0.2, 0.6, 0.2]
+
+# ============ 奖励函数（论文 Algorithm 2）============
+# r_t = [EWT(t) - EWT(t+1)] - ALPHA_IDLE * (机器总空闲时长 / 机器数)
+#
+# 实测（8留出实例，统一动作空间）：
+#   ΣΔEWT ≡ -TTC（精确telescoping），量级 5126~15542
+#   α·Σidle 在 α=20 时为 4282~5735，即奖励里约 44% 的量级、约 14% 的"跨策略差异"来自
+#   机器空闲项。且它方向是反的：最好的规则(R9, TTC=5126)空闲罚最大(5129)，
+#   而很差的规则(EDD+SCTM, TTC=14711)空闲罚最小(4282)。
+#   所以 α=20 会让策略同时优化一个与目标相反的正则项，降到 2 只占 ~1.4%。
+# 可用环境变量 MAPPO_ALPHA_IDLE 覆盖（做 A/B 不必改代码）：
+#   0 -> 奖励严格等于 "−TTC 的增量"（ΣΔEWT ≡ −TTC，精确 telescoping），
+#        与评价指标 min TTC 完全同向；
+#   2 -> 论文口径（含机器空闲项）。但本环境实测该项与目标**反相关**：
+#        最好的规则(R9, TTC=5126)空闲罚最大、很差规则(EDD+SCTM)空闲罚最小。
+ALPHA_IDLE = float(os.environ.get('MAPPO_ALPHA_IDLE', '2.0'))
+
+# ============ 训练配置 ============
+MAX_EPISODES = 1500
+GAMMA = 0.99
+GAE_LAMBDA = 0.95
+LR_ACTOR = 3e-4
+LR_CRITIC = 1e-3
+CLIP_EPS = 0.2
+# 策略熵系数 σ。**论文式(21) 的目标函数里本来就有 σ·S[π(o;θ)] 这一项**，σ 由
+# 随机搜索调参（其取值在补充材料的超参表里，正文未给），所以 σ>0 是论文口径、
+# σ=0 反而是本仓库的历史设定的偏离。
+# 换成 ACTION_DIST='categorical' 之后熵是**可优化的**（不像高斯那样是常数），
+# 于是 σ 直接决定"策略能塌到什么程度"：
+#   σ=0（历史默认）：实测 650 episode 后三个头的 raw 被推到 −7~−37，除主项外
+#     sigmoid≈0 ⇒ 策略塌缩成一条固定规则（≈CR+SDPT+SPUT），"PDR 权重随状态动态
+#     调整"的能力在数值上消失，Table III 的 Sigmoid 列也因此变成非物理数字。
+#   σ=0.01：常见取值，用于抑制这种塌缩；同时会与 ACTION_LOGIT_SCALE 争夺探索强度。
+# 训练脚本可用 --entropy-coef 覆盖。
+ENTROPY_COEF = 0.0
+MEMORY_SIZE = 4096             # MUC：累积这么多 transition 才更新一次（论文Algorithm 3 line 25）
+BATCH_SIZE = 256
+UPDATE_EPOCHS = 10
+
+# 优势估计方式：'gae' = 论文的 per-decision GAE；'episode' = 每集一条 MC 优势。
+# 实测 'gae' 下策略梯度在独立两半 batch 上 cos ≈ 0（即方向基本随机，训练不动），
+# 'episode' 是为了验证"单步信用分配拿不到信号"这个判断而加的开关。
+# 可用环境变量 MAPPO_ADV_MODE 覆盖：'gae' | 'episode'
+ADV_MODE = os.environ.get('MAPPO_ADV_MODE', 'gae')
+
+# ============ 任务释放时刻（论文 IV-D 2a "improved task release moment"）============
+# 'process_finish'：上一道工序**加工完成**时释放下一段运输任务（旧实现）。任务池里
+#     的任务都是"工件已加工完、正等车"，于是任务选择几乎没有余地：实测 98.5% 的
+#     决策点池里只有 1 个候选（均值 1.15），任务智能体不可学。
+# 'transport_done'：上一段运输**送达**时就释放下一段运输任务（更早）。池子里会长期
+#     存在"工件还在机器前排队/正在加工"的任务 —— 这正是论文里 SEAT/EATP 要处理的
+#     "AGV 长时间等待"场景，也是任务智能体唯一有决策余地的情形。
+# ⚠️ 但 'transport_done' **单独**打开会崩：池里大量任务尚未就绪，规则照选不误，
+#     AGV 被占住干等，形成"AGV 等待↑ -> 运输↓ -> 机器队列↑ -> AGV 等待↑"的正反馈
+#     （实测 R8 TTC 15,018 -> 322,008，horizon 1,840 -> 4,274 min）。崩溃的必要
+#     条件有两个，缺一不可：
+#       1) 决策点允许"没有就绪任务"时也派车（见 REQUIRE_READY_TASK）；
+#       2) 任务动作空间里没有"取料就绪"这一列，表达不出"优先取就绪任务"
+#          （见 agent/state_action.py 的 CAND_FEAT_DIM 说明）。
+#     两者补齐后，4 seeds 实测：池候选 1.15 -> 17.1，而最优基线 TTC 16.7k /
+#     horizon 1,821 ≈ 旧协议（14.7k / 1,827），环境不劣化、任务智能体有真实决策空间。
+TASK_RELEASE_MOMENT = 'transport_done'
+
+# 决策点是否要求"池里至少有一个**可立即取料**的任务"。
+#   False（旧行为）：只要"任务池非空 + 有 AGV 空闲"就构成决策点，于是池里全是
+#       "工件还在加工"的任务时，也必须强行派一辆车去等 —— 这会把"空闲 AGV"变成
+#       "占着等待的 AGV"（AGV.is_idle 只看 current_task），把救援能力抽干。
+#       实测 'transport_done' 下 83.8% 的决策点没有任何就绪任务。
+#   True：没有就绪任务时不算决策点，时间继续推进、AGV 保持空闲，直到有任务可
+#       真正取料。'process_finish' 下池中任务始终就绪，此开关对它是 no-op。
+REQUIRE_READY_TASK = True
+
+# 任务智能体的**候选集**是否限制为"可立即取料"的任务（= env._task_ready）。
+#
+#   True（论文口径，当前默认）：候选集 = 可执行任务集。
+#       env 的门控 REQUIRE_READY_TASK 已经规定"池里没有可立即取料的任务时不该占用
+#       一辆 AGV 去干等"，但旧动作空间仍允许选中未就绪任务 —— 规则与门控不自洽。
+#       实测（4 个留出实例，R1 轨迹）：池大小均值 21.6，其中**可执行只有 1.14**
+#       （98.5% 的决策点只有 1 个可执行任务）。论文口径的复合PDR（只有 5 个排序
+#       规则、没有"就绪"这一项）有 **86.0%** 的决策选中未就绪任务 → AGV 被占住
+#       干等到工件加工完 → 机器断料、容量塌陷（makespan 1,840 → 4,274 min），
+#       于是 R1~R10 的 TTC 从 1.5万~2.6万 崩到 **10万~29万**，SP 变成
+#       +240%~+830%，而论文 Table IV 是 15%~118% —— 基线完全不可用、无法对齐。
+#       限制到可执行集后 R1~R10 = 1.5万~2.6万，与论文同量级且互相可比。
+#
+#   False（旧行为）：候选 = 任务池全量（含提前释放但尚未就绪的任务）。
+#       'transport_done' 的提前释放才有意义（任务提前进池），但只有配上"就绪"项
+#       （见 state_action.READY_SCALE 与 R11~R13）才不崩；论文口径的 R1~R10 没有
+#       这一项，因此在该模式下必然崩。保留此开关只为复现旧结论/做消融对照。
+TASK_CANDIDATES_READY_ONLY = True
+
+# ============ 是否在**全局状态 SF2** 里补"机器故障 / 剩余维修时间"两维 ============
+#
+# 为什么需要：env.candidate_machines() 会把故障机从**机器智能体的候选集**里剔除，
+# 所以故障机在候选特征里根本不存在（往 get_machine_state 加 is_broken 会恒为 0、
+# 是无效改动）。但故障机在 get_global_state 的 SF2 里表现为"空闲 + busy_until
+# 已过期"，与被修复后的真空闲机**完全不可区分** —— 于是三个智能体都不知道
+# "哪台机器正在停机、还要修多久"。开启本开关即在 SF2 每台机器后补两维：
+#   is_broken(current_time) 、 max(0, broken_until - current_time)/100
+#
+# 实测动机（本仓库）：Fig.7(a) 下 vs R8 的表现随故障率强烈恶化 ——
+#   Ag=0.025 训练 1500 ep -> vs R8 −3.42%；Ag=0.05 三种组合 -> −13.1%~−20.0%。
+# 但注意：这条证据只是**相关**，也可能是"高故障率下训练本身更难"（实测 Ag=0.05
+# 的策略 SDPT 主导率只有 55.2%，而无故障权重是 73.3%），所以本开关默认关闭、
+# 作为对照实验使用，不要默认打开。
+#
+# 代价：状态维度变化（每台机器 +2，20 台机器即 +40 维），必须从零重训；且属于
+# **偏离论文状态空间**的改动。因此该值会写进 caliber.json 并由评估脚本自动恢复，
+# 避免"训练开、评估关"导致维度断言失败。
+# 环境变量 MAPPO_BREAKDOWN_STATE=1 可覆盖。
+BREAKDOWN_STATE = os.environ.get('MAPPO_BREAKDOWN_STATE', '0').strip() not in (
+    '', '0', 'false', 'False', 'no')
+
+# ============ 探索分布 ============
+# 'categorical'：**在离散候选上定义策略分布**（当前默认）。
+#     logits_i = (y_i + w_adj·adj_i) * ACTION_LOGIT_SCALE，i 遍历候选（任务池里的
+#     任务 / 同型机器 / 候选AGV），π = Categorical(logits)，执行的动作就是采样到的
+#     那个候选。这样 log π(a|s) 直接就是"被执行的那个决策"的概率，
+#     ∇log π(a|s)·A 的 (a-μ) 项作用在真正被执行的动作上。
+# 'gaussian'：论文 Section IV-F 的原始做法 —— 对权重向量做 Normal(μ,σ=ACTOR_STD)
+#     采样，然后 argmax 解码。保留它只为消融对照：实测在权重空间采样几乎不改变
+#     argmax（task 翻转 0.5% / machine 8.8% / agv 0.0%），
+#     即 (a-μ) 对"被执行的动作"几乎没有影响，梯度方向基本是随机方向。
+ACTION_DIST = 'categorical'
+
+# 候选最终分数的聚合方式（env 覆盖：MAPPO_SCORE_AGG）
+#   'minmax'（旧行为）：final = minmax_c(Σ_k w_k·S_k) + Σ_j w_j·adj_j
+#   'wavg'  （修复后，当前默认）：final = Σ_k w_k·S_k / Σ_k w_k + Σ_j w_j·adj_j
+#
+# 为什么必须换掉 minmax：minmax 是**逐候选**做的极差归一化，它把"最好候选→1、
+# 最差候选→0"这件事**无条件**完成，于是
+#     logits = scale · (minmax + adj)
+# 在 adj 关闭时恒等于 scale·{0,1,2,...}，**与 PDR 权重 w_k 完全无关**。
+# 实测（machine 智能体，2 个候选，adj 关闭、scale=6）：
+#     raw_sdpt +0.0 / +1.0 / +5.0  ->  logits 恒为 [0.0, 6.0]
+#     ∂logits/∂raw 的最大绝对值 = 3.3e-05（≈0，只来自边界翻转）
+# 后果：机器选择是性能主杠杆（SDPT 18.5k vs SCTM 28.4k），但机器策略头**梯度是
+# 死的**，只能靠随机边界翻转摸奖 —— 这就是"_verify_cat 里 machine/agv 的
+# cos(两半梯度) ≈ −0.13/−0.08（方向基本随机）"和"策略连最优固定规则(16.3k)都
+# 追不上"的根因。
+#
+# 'wavg' 把加权和按 Σ_k w_k 归一化：值域同样是 [0,1]（保持 ACTION_LOGIT_SCALE
+# 的语义、无需重调温度），但 ∂final_c/∂w_k ∝ (S_ck − final_c)/Σw 处处非零；且
+# Σ_k w_k 对所有候选是同一个常数，所以 **argmax 与 minmax 完全一致** ——
+# 论文口径的 R1~R10（adj 关闭）数值一字不变，只把策略头的梯度救回来。
+#
+# 'softminmax'（可微归一化，本轮新增）：论文式(18) 的 Min-Max 换成**可微的软
+# Min-Max**，其余与 'minmax' 完全相同。硬 Min-Max 有两个几何上的死点：
+#   1) 最优候选恒被映到 1、最差恒被映到 0，于是顶部的 ∂y/∂x 恒为 0（实测
+#      ∂logits/∂raw 最大绝对值 3.3e-05）—— 加权和"好多少"完全不进梯度；
+#   2) 归一化后候选间 logit 差恒等于 ACTION_LOGIT_SCALE，softmax 必然饱和。
+# 软 Min-Max 用 log-sum-exp 代替 min/max：
+#     smax_τ(x) = τ·log Σ_c exp(x_c/τ)      ≥ max_c x_c
+#     smin_τ(x) = −τ·log Σ_c exp(−x_c/τ)    ≤ min_c x_c
+#     y_c       = (x_c − smin_τ) / (smax_τ − smin_τ) ∈ [0, 1]
+# 它是 x 的**严格单调**函数（⇒ argmax 与硬 Min-Max 逐候选完全一致，解码口径
+# 一字不变），同时在每个候选上都给出非零梯度；τ→0⁺ 时逐点收敛回式(18)的硬
+# Min-Max。也就是说：**训练用软 Min-Max（梯度活的），解码/报告仍可切回硬
+# Min-Max（数值与论文式(18)一致）**。
+#
+# ⚠️ 必须作用在**尺度不变**的量上：硬 Min-Max 对 w 的任意正数倍缩放是恒等的，
+# 软版本会丢掉这个不变性 —— w 整体缩小时 x→0、y→常数（均匀分布）且梯度趋于 0，
+# 是个平坦陷阱方向。所以实现里先除以 Σ_k|w_k|（见 state_action.soft_minmax_input
+# / train_mappo.candidate_logits）。实测教训：不除的话 650 episode 训练会死在
+# 那里（三个头 raw 被推到 −11~−38、sigmoid 全 0），确定性留出评估 76.4 万
+# （基线 1.5 万），而训练时的采样口径还显示"≈5 万"，很容易被误读成"还行"。
+SCORE_AGG = os.environ.get('MAPPO_SCORE_AGG', 'wavg')
+
+# 'softminmax' 的温度 τ（可用 MAPPO_SOFT_TAU 覆盖）。
+# τ 同时控制"多接近论文式(18)"与"梯度多大"：τ→0⁺ 回到硬 Min-Max（梯度死），
+# τ 越大越平滑。候选上 x 的极差典型量级是 0.3~1.0（各 PDR 列已归一化到 [0,1]，
+# 加权和再除以 Σw），所以 τ 取同一量级最合适；实测见 _probe_softnorm.py。
+SOFT_NORM_TAU = float(os.environ.get('MAPPO_SOFT_TAU', '1.0'))
+
+# Categorical 的逆温度：logits = final * ACTION_LOGIT_SCALE。
+# final ∈ [0, 1+w_adj] ⊂ [0,2]，即候选间的 logit 差 ≈ 2·SCALE。
+# 它同时是"探索强度"旋钮：
+#   过大（如 20）→ 策略等价于 argmax(final)，退回确定性规则、无探索；
+#   过小（如 0.5）→ 20 个候选上接近均匀分布，等于随机调度。
+# 6.0 让初始化时（w≈0.5）argmax 的命中率约 25%~40%，既有探索又不过噪。
+# 可用环境变量 MAPPO_LOGIT_SCALE 覆盖，便于按论文的"随机搜索调参"做小范围搜索。
+ACTION_LOGIT_SCALE = float(os.environ.get('MAPPO_LOGIT_SCALE', '6.0'))
+
+# 训练随机种子（env 覆盖 MAPPO_SEED）。论文用随机搜索调参、再从收敛阶段挑最优
+# DNN；这里用不同种子训多条独立轨迹再挑最优，属同一口径。env 实例种子是
+# ShopEnv(seed=episode) 逐实例固定的，所以换种子只改策略初始化与动作采样。
+TRAIN_SEED = int(os.environ.get('MAPPO_SEED', '0'))
+
+# 仅 ACTION_DIST='gaussian' 时生效（论文 Section IV-F 取 1.0）。
+# 实测问题：raw 权重空间里 σ=1 的采样噪声**远大于**有用信号 —— 在策略均值附近
+# 只加 σ=0.1 的扰动，TTC 就已在 7512~12312 之间乱跳（std≈2159），而"均值 -> 最优
+# 固定规则"这条路上的可用收益总共才 ~5600。
+ACTOR_STD = 1.0
+
+# 三个智能体都是小MLP，且每个决策点只前向 batch=1 的6个张量。用 GPU 时
+# 每次都伴随 host<->device 拷贝和 .item()/.cpu() 同步，实测 13 s/episode；
+# 同样的代码在 CPU 上只要约 1 s/episode（快12倍）。
+FORCE_CPU = True
+
+# ============ 评估 ============
+EVAL_SEEDS = [10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008]  # 与训练seed(0..MAX_EPISODES-1)不重叠
+EVAL_INTERVAL = 150
+LOG_INTERVAL = 25
+
+# ============ 扰动事件配置（论文 Section V-A 2)、IV-B 2)~4)）============
+# 四类扰动：新工件到达（ENABLE_DYNAMIC_ARRIVAL）+ 机器故障 + 工件返工 + 模糊运输时间
+ENABLE_DISRUPTIONS = False             # 总开关（默认关，不影响既有训练口径）
+DISRUPTION_MACHINE_BREAKDOWN = True    # 机器故障：Ag = MTTR/(MTBF+MTTR)
+DISRUPTION_REWORK = True               # 工件返工：JRP
+DISRUPTION_VARIABLE_TRANSPORT = True   # 模糊运输时间
+BREAKDOWN_LEVEL = 0.05                 # 论文：Ag ∈ {0.025, 0.05}
+BREAKDOWN_DURATION = 3.0 * (MIN_PROCESS_TIME + MAX_PROCESS_TIME) / 2.0   # MTTR = 3·TPT ≈ 60
+REWORK_RATE = 0.03                     # 论文：JRP ∈ {0.03, 0.06}
+TRANSPORT_VARIANCE_PROB = 0.1          # 论文：波动概率约 10%
+TRANSPORT_VARIANCE = 0.1               # 论文：波动幅度 [0, 10%]
+BREAKDOWN_RATE = BREAKDOWN_LEVEL       # 旧名，兼容引用
+
+
+def _mtba(utilization=None):
+    """论文式(2)：MTBA = N_ope·TPT/(U·ΣNx) + (N_ope+1)·TLT/(U·l)"""
+    u = WORKSHOP_UTILIZATION if utilization is None else float(utilization)
+    return (_N_OPE * _TPT / (u * sum(MACHINES_PER_TYPE))
+            + (_N_OPE + 1) * (TLT_SEC / 60.0) / (u * NUM_AGVS))
+
+
+def apply_disturbance(Ag=None, JRP=None, jnew=None, utilization=None,
+                      breakdown=None, rework=None, transport=None, ddth=None):
+    """按论文 Fig.7 的三组参数设置扰动（**必须在 ShopEnv 构造前调用**）
+
+        Fig.7(a) 六组 (Ag, Jnew)   —— 新工件到达 + 机器故障
+        Fig.7(b) 六组 (JRP, Jnew)  —— 新工件到达 + 工件返工
+        Fig.7(c) 三组 (Jnew)       —— 新工件到达 + 模糊运输时间
+
+    jnew 同时写入 DYNAMIC_JOBS_MIN/MAX（randint(min,max)，min==max 即固定值）。
+
+    ddth = 论文 Section V-A 8) 的交货期松紧档 DDTH ∈ {1.5, 2}：每个工件的
+    DDTi ~ randf[1, DDTH]，由 env/job.py 在**生成工件时**读 cfg.DDT_MAX。
+    论文 Table IV 的 12 组实例是 (Jnew, DDTH, U) = {100,150,200}×{1.5,2}×{0.9,0.95}
+    的笛卡尔积、每组 5 个实例；此前 DDT_MAX 只是写死的常量、没有任何入口能改，
+    所以"Table IV"实际只覆盖了 DDTH=1.5 的一半网格 —— 补上这一档才可能对齐。
+    """
+    global ENABLE_DISRUPTIONS, BREAKDOWN_LEVEL, BREAKDOWN_RATE, REWORK_RATE
+    global DYNAMIC_JOBS_MIN, DYNAMIC_JOBS_MAX, DYNAMIC_JOBS_TOTAL
+    global WORKSHOP_UTILIZATION, ARRIVAL_INTERVAL_MEAN, DDT_MAX
+    global DISRUPTION_MACHINE_BREAKDOWN, DISRUPTION_REWORK
+    global DISRUPTION_VARIABLE_TRANSPORT
+
+    ENABLE_DISRUPTIONS = True
+    if breakdown is not None:
+        DISRUPTION_MACHINE_BREAKDOWN = bool(breakdown)
+    if rework is not None:
+        DISRUPTION_REWORK = bool(rework)
+    if transport is not None:
+        DISRUPTION_VARIABLE_TRANSPORT = bool(transport)
+    if Ag is not None:
+        BREAKDOWN_LEVEL = float(Ag)
+        BREAKDOWN_RATE = float(Ag)
+    if JRP is not None:
+        REWORK_RATE = float(JRP)
+    if jnew is not None:
+        DYNAMIC_JOBS_MIN = DYNAMIC_JOBS_MAX = DYNAMIC_JOBS_TOTAL = int(jnew)
+    if utilization is not None:
+        WORKSHOP_UTILIZATION = float(utilization)
+        ARRIVAL_INTERVAL_MEAN = _mtba(utilization)
+    if ddth is not None:
+        DDT_MAX = float(ddth)
+    return {'Ag': BREAKDOWN_LEVEL, 'JRP': REWORK_RATE,
+            'Jnew': DYNAMIC_JOBS_MIN, 'U': WORKSHOP_UTILIZATION,
+            'DDTH': DDT_MAX}
+
+
+# ============ 论文动作解码口径（Table III / IV 复现用）============
+# 'all'（旧行为）：三个智能体的全部权重都过 sigmoid
+# 'task_only'（论文式(16)）：只有任务智能体的 5 个 PDR 权重过 sigmoid，
+#     机器/AGV 的 PDR 权重与三家的调整权重 w_TS/w_MS/w_AS 都用 raw 输出
+SIGMOID_SCOPE = os.environ.get('MAPPO_SIGMOID_SCOPE', 'all')
+
+
+def apply_paper_caliber(score_agg='minmax', sigmoid_scope='task_only',
+                        ready_only=False, require_ready=False,
+                        release_moment='transport_done', breakdown_state=None):
+    """切到论文 Section IV-D 的动作解码口径（必须在启动训练/评估前调用）
+
+    为什么这四条要一起改（Table III 复现的必要条件）：
+      1) 聚合用候选上 Min-Max（论文式(18) 的 Norm），而不是本仓库为救梯度加的
+         'wavg'。论文 Table III 的 X（完整方法）必须是论文那套解码，否则消融的
+         语义就换了。代价：minmax 下 PDR 权重对策略头的梯度近似为 0（见
+         SCORE_AGG 注释），训练会明显变慢/变差。
+      2) 只对任务智能体的 PDR 权重做 sigmoid（式(16)），机器/AGV 用 raw
+         （Algorithm 1 line 9/16）—— 否则 Table III 的 Sigmoid 列会连带动到
+         机器/AGV，且调整权重被压在 (0,1) 内上不去。
+      3) 任务池恢复论文口径：包含"提前释放但尚未就绪"的任务，且不再用硬掩码
+         把候选限制到就绪集。论文给 SEAT 的理由正是"池里有未就绪任务、选中会让
+         AGV 长时间干等"，硬掩码把这个职责接过去了，于是 SEAT 冗余、w_TS 必被
+         训成 0（实测 TS 消融 SP ≈ 0）。改为靠任务智能体自己的"就绪"特征列
+         （state_action.READY_SCALE）来学。
+      4) 释放时刻 'transport_done'（提前释放），否则池里根本没有未就绪任务。
+    """
+    global SCORE_AGG, SIGMOID_SCOPE, TASK_CANDIDATES_READY_ONLY
+    global REQUIRE_READY_TASK, TASK_RELEASE_MOMENT, BREAKDOWN_STATE
+    SCORE_AGG = score_agg
+    SIGMOID_SCOPE = sigmoid_scope
+    TASK_CANDIDATES_READY_ONLY = ready_only
+    REQUIRE_READY_TASK = require_ready
+    TASK_RELEASE_MOMENT = release_moment
+    if breakdown_state is not None:      # None = 保持现值（旧调用点不受影响）
+        BREAKDOWN_STATE = bool(breakdown_state)
+    return {'SCORE_AGG': SCORE_AGG, 'SIGMOID_SCOPE': SIGMOID_SCOPE,
+            'TASK_CANDIDATES_READY_ONLY': TASK_CANDIDATES_READY_ONLY,
+            'REQUIRE_READY_TASK': REQUIRE_READY_TASK,
+            'TASK_RELEASE_MOMENT': TASK_RELEASE_MOMENT,
+            'BREAKDOWN_STATE': BREAKDOWN_STATE}
+
+
+# 口径快照文件名：训练脚本把它写在 models_<tag>/ 下，评估/消融脚本自动恢复，
+# 避免"训练用一套口径、评估用另一套"（确定性解码 argmax 的含义会变，数字不可比）。
+CALIBER_FILE = 'caliber.json'
+
+
+def save_caliber(model_dir, caliber, soft_norm_tau=None, disruption=None, tag=None):
+    """把训练口径落盘（供评估/消融脚本自动恢复）"""
+    import json
+    os.makedirs(model_dir, exist_ok=True)
+    d = dict(caliber)
+    if soft_norm_tau is not None:
+        d['SOFT_NORM_TAU'] = float(soft_norm_tau)
+    if disruption is not None:
+        d['disruption'] = disruption
+    if tag is not None:
+        d['tag'] = tag
+    with open(os.path.join(model_dir, CALIBER_FILE), 'w', encoding='utf-8') as f:
+        json.dump(d, f, indent=1, ensure_ascii=False)
+    return d
+
+
+def apply_saved_caliber(model_dir, verbose=False):
+    """从检查点恢复**训练时**的动作解码口径（models_<tag>/caliber.json）
+
+    训练 / 评估 / 消融 / 图 7 必须用同一套口径，否则确定性动作（argmax）的含义
+    就变了。文件不存在（旧检查点、train_mappo.py 直接训的）时返回 None 并保持
+    当前 config 现值 —— 与旧行为完全一致。
+    """
+    import json
+    p = os.path.join(model_dir, CALIBER_FILE)
+    if not os.path.exists(p):
+        return None
+    try:
+        with open(p, encoding='utf-8') as f:
+            d = json.load(f)
+    except Exception:
+        return None
+    if 'SOFT_NORM_TAU' in d:
+        globals()['SOFT_NORM_TAU'] = float(d['SOFT_NORM_TAU'])
+    out = apply_paper_caliber(
+        score_agg=d.get('SCORE_AGG', SCORE_AGG),
+        sigmoid_scope=d.get('SIGMOID_SCOPE', SIGMOID_SCOPE),
+        ready_only=d.get('TASK_CANDIDATES_READY_ONLY', TASK_CANDIDATES_READY_ONLY),
+        require_ready=d.get('REQUIRE_READY_TASK', REQUIRE_READY_TASK),
+        release_moment=d.get('TASK_RELEASE_MOMENT', TASK_RELEASE_MOMENT),
+        breakdown_state=d.get('BREAKDOWN_STATE', BREAKDOWN_STATE))
+    if verbose:
+        print(f'  [caliber] 已按 {p} 恢复训练口径：'
+              + '  '.join(f'{k}={v}' for k, v in out.items()))
+        if 'SOFT_NORM_TAU' in d:
+            print(f'  [caliber] SOFT_NORM_TAU={d["SOFT_NORM_TAU"]}'
+                  + (f'   训练扰动={d.get("disruption")}' if d.get('disruption') else ''))
+    return out
+
+# ============ 路径 ============
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+# 运行标签：并行跑多组实验时用 MAPPO_RUN_TAG 把权重与日志写到独立目录，
+# 避免各组互相覆盖 models/ 与 logs/。默认空 = 原来的 models/ 与 logs/。
+RUN_TAG = os.environ.get('MAPPO_RUN_TAG', '').strip()
+_RUN_SUFFIX = f'_{RUN_TAG}' if RUN_TAG else ''
+MODEL_DIR = os.path.join(BASE_DIR, "models" + _RUN_SUFFIX)
+LOG_DIR = os.path.join(BASE_DIR, "logs" + _RUN_SUFFIX)

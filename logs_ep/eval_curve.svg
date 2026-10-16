@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="380">
+<rect width="920" height="380" fill="white"/>
+<text x="460.0" y="28" text-anchor="middle" font-size="18">留出实例评估曲线（确定性策略）</text>
+<line x1="70" y1="310" x2="850" y2="310" stroke="#333"/>
+<line x1="70" y1="70" x2="70" y2="310" stroke="#333"/>
+<line x1="66" y1="310.0" x2="70" y2="310.0" stroke="#333"/>
+<text x="62" y="314.0" text-anchor="end" font-size="11">23,561</text>
+<line x1="66" y1="262.0" x2="70" y2="262.0" stroke="#333"/>
+<text x="62" y="266.0" text-anchor="end" font-size="11">25,271</text>
+<line x1="66" y1="214.0" x2="70" y2="214.0" stroke="#333"/>
+<text x="62" y="218.0" text-anchor="end" font-size="11">26,981</text>
+<line x1="66" y1="166.0" x2="70" y2="166.0" stroke="#333"/>
+<text x="62" y="170.0" text-anchor="end" font-size="11">28,691</text>
+<line x1="66" y1="118.0" x2="70" y2="118.0" stroke="#333"/>
+<text x="62" y="122.0" text-anchor="end" font-size="11">30,401</text>
+<line x1="66" y1="70.0" x2="70" y2="70.0" stroke="#333"/>
+<text x="62" y="74.0" text-anchor="end" font-size="11">32,111</text>
+<polyline fill="none" stroke="#1f77b4" stroke-width="1.6" points="70.0,297.1 156.7,198.0 243.3,246.1 330.0,231.2 416.7,196.5 503.3,165.5 590.0,160.1 676.7,132.4 763.3,92.4 850.0,82.9"/>
+<rect x="680" y="70" width="12" height="12" fill="#1f77b4"/>
+<text x="698" y="80" font-size="12">评估平均TTC</text>
+<text x="850" y="332" text-anchor="end" font-size="11">episode</text>
+</svg>

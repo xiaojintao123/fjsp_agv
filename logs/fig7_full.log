@@ -1,0 +1,216 @@
+﻿[] 璁粌杩涚▼ 286548 宸茬粨鏉燂紝寮€濮?Fig.7 鍏ㄩ噺
+=== Fig.7 鎵板姩浜嬩欢瀵规瘮锛堣鏂?Section V-C锛?==
+  妯″瀷鐩綍 : models_legacy650_softminmax_dis_v2
+  瀹炰緥     : [20001, 20002, 20003, 20004, 20005, 20006, 20007, 20008, 20009, 20010]
+  鏂规硶     : ['MAPPO', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7', 'R8', 'R9', 'R10']
+  [caliber] 宸叉寜 models_legacy650_softminmax_dis_v2\caliber.json 鎭㈠璁粌鍙ｅ緞锛歋CORE_AGG=softminmax  SIGMOID_SCOPE=all  TASK_CANDIDATES_READY_ONLY=True  REQUIRE_READY_TASK=True  TASK_RELEASE_MOMENT=transport_done
+  [caliber] SOFT_NORM_TAU=0.5   璁粌鎵板姩={'Ag': 0.05, 'JRP': 0.03, 'Jnew': 100, 'U': 0.9, 'ENABLE_DYNAMIC_ARRIVAL': True, 'kinds': ['arrival', 'breakdown', 'rework', 'transport'], 'Jnew_range': [100, 200]}
+  璇勪及鍙ｅ緞 : SCORE_AGG=softminmax (蟿=0.5)  SIGMOID_SCOPE=all  浠诲姟鍊欓€夐泦=鍙惈鍙珛鍗冲彇鏂? 閲婃斁=transport_done
+  [娉╙ 璁烘枃锛?All methods are retrained because four disturbance events are considered" 鈥斺€?鑻ヨ鏉冮噸鏄湪鏃犳壈鍔ㄤ笅璁粌鐨勶紝鏈粨鏋滄寜姝よВ閲?
+
+--- Fig.7(a) (a) new job arrivals + machine breakdowns ---
+  [Ag=0.025/J=100] MAPPO=   20263
+      vs R1  : SP mean= +27.35%  std= 23.33  median= +25.44  (TTC=   24646)
+      vs R2  : SP mean= +23.70%  std= 15.45  median= +25.76  (TTC=   24308)
+      vs R3  : SP mean= +17.77%  std= 18.58  median= +14.86  (TTC=   23477)
+      vs R4  : SP mean= +30.06%  std= 20.52  median= +37.83  (TTC=   25509)
+      vs R5  : SP mean= +22.78%  std= 18.56  median= +23.79  (TTC=   23934)
+      vs R6  : SP mean= +18.65%  std= 17.86  median= +18.21  (TTC=   23469)
+      vs R7  : SP mean= +31.16%  std= 27.34  median= +29.05  (TTC=   25163)
+      vs R8  : SP mean= -13.25%  std= 21.25  median= -10.71  (TTC=   17202)
+      vs R9  : SP mean= -14.64%  std= 17.48  median= -13.25  (TTC=   17411)
+      vs R10 : SP mean=  -5.44%  std= 14.67  median=  -0.99  (TTC=   18756)
+  [Ag=0.025/J=150] MAPPO=   27124
+      vs R1  : SP mean= +30.75%  std= 21.41  median= +36.19  (TTC=   34104)
+      vs R2  : SP mean= +25.42%  std= 14.63  median= +25.02  (TTC=   33453)
+      vs R3  : SP mean= +20.23%  std= 19.45  median= +17.80  (TTC=   32412)
+      vs R4  : SP mean= +34.46%  std= 21.10  median= +39.95  (TTC=   35491)
+      vs R5  : SP mean= +26.44%  std= 20.12  median= +24.89  (TTC=   33567)
+      vs R6  : SP mean= +22.33%  std= 20.77  median= +16.27  (TTC=   32803)
+      vs R7  : SP mean= +32.77%  std= 27.52  median= +28.33  (TTC=   34624)
+      vs R8  : SP mean= -11.93%  std= 20.85  median= -12.04  (TTC=   23311)
+      vs R9  : SP mean= -13.48%  std= 19.50  median=  -8.41  (TTC=   23665)
+      vs R10 : SP mean=  -3.47%  std= 14.16  median=  -2.22  (TTC=   25590)
+  [Ag=0.025/J=200] MAPPO=   33748
+      vs R1  : SP mean= +31.47%  std= 16.78  median= +31.44  (TTC=   43300)
+      vs R2  : SP mean= +28.91%  std= 13.61  median= +27.87  (TTC=   43118)
+      vs R3  : SP mean= +23.57%  std= 17.40  median= +17.80  (TTC=   41443)
+      vs R4  : SP mean= +38.51%  std= 21.05  median= +40.13  (TTC=   45845)
+      vs R5  : SP mean= +29.40%  std= 20.27  median= +26.59  (TTC=   42812)
+      vs R6  : SP mean= +27.93%  std= 19.63  median= +22.34  (TTC=   42462)
+      vs R7  : SP mean= +32.57%  std= 26.79  median= +21.65  (TTC=   43501)
+      vs R8  : SP mean= -14.77%  std= 19.40  median= -12.26  (TTC=   28813)
+      vs R9  : SP mean= -13.03%  std= 17.79  median= -12.52  (TTC=   29909)
+      vs R10 : SP mean=  -3.57%  std= 14.76  median=  -1.38  (TTC=   31859)
+  [Ag=0.05/J=100] MAPPO=   24078
+      vs R1  : SP mean= +26.42%  std= 20.71  median= +17.32  (TTC=   29715)
+      vs R2  : SP mean= +25.56%  std= 21.88  median= +17.63  (TTC=   29386)
+      vs R3  : SP mean= +27.96%  std= 19.34  median= +26.16  (TTC=   30114)
+      vs R4  : SP mean= +30.76%  std= 21.81  median= +23.91  (TTC=   30619)
+      vs R5  : SP mean= +23.64%  std= 26.26  median= +15.62  (TTC=   29512)
+      vs R6  : SP mean= +27.89%  std= 24.92  median= +17.94  (TTC=   30179)
+      vs R7  : SP mean= +27.68%  std= 24.02  median= +25.32  (TTC=   29982)
+      vs R8  : SP mean= -14.05%  std= 10.16  median= -17.09  (TTC=   20769)
+      vs R9  : SP mean= -10.78%  std=  8.82  median= -10.99  (TTC=   21361)
+      vs R10 : SP mean=  -0.39%  std= 15.05  median=  -6.12  (TTC=   23727)
+  [Ag=0.05/J=150] MAPPO=   35337
+      vs R1  : SP mean= +24.63%  std= 15.61  median= +19.95  (TTC=   43630)
+      vs R2  : SP mean= +20.60%  std= 17.83  median= +12.60  (TTC=   42334)
+      vs R3  : SP mean= +23.92%  std= 15.02  median= +19.98  (TTC=   43766)
+      vs R4  : SP mean= +28.15%  std= 17.88  median= +24.06  (TTC=   44928)
+      vs R5  : SP mean= +24.24%  std= 21.91  median= +21.12  (TTC=   43852)
+      vs R6  : SP mean= +24.25%  std= 20.06  median= +17.32  (TTC=   43684)
+      vs R7  : SP mean= +23.73%  std= 19.16  median= +22.83  (TTC=   43562)
+      vs R8  : SP mean= -16.50%  std=  8.24  median= -18.34  (TTC=   29651)
+      vs R9  : SP mean= -11.99%  std=  7.75  median=  -9.29  (TTC=   31239)
+      vs R10 : SP mean=  -5.71%  std= 11.73  median=  -9.38  (TTC=   33476)
+  [Ag=0.05/J=200] MAPPO=   46787
+      vs R1  : SP mean= +22.84%  std= 12.53  median= +18.44  (TTC=   57839)
+      vs R2  : SP mean= +20.89%  std= 18.33  median= +14.83  (TTC=   56951)
+      vs R3  : SP mean= +24.31%  std= 14.53  median= +19.72  (TTC=   58822)
+      vs R4  : SP mean= +29.04%  std= 16.75  median= +27.37  (TTC=   60597)
+      vs R5  : SP mean= +24.60%  std= 21.75  median= +19.13  (TTC=   58573)
+      vs R6  : SP mean= +23.41%  std= 19.69  median= +15.43  (TTC=   57743)
+      vs R7  : SP mean= +24.24%  std= 18.50  median= +21.29  (TTC=   58272)
+      vs R8  : SP mean= -15.88%  std= 10.45  median= -15.90  (TTC=   39549)
+      vs R9  : SP mean= -14.53%  std=  9.80  median= -11.36  (TTC=   40415)
+      vs R10 : SP mean=  -6.89%  std= 10.41  median=  -9.68  (TTC=   44107)
+  绠辩嚎鍥?-> C:\Users\15971\Doubao\chats\2026-09-28\new-chat\fjsp_agv\logs\fig7_a.svg
+--- Fig.7(b) (b) new job arrivals + job reworks ---
+  [JRP=0.03/J=100] MAPPO=   18467
+      vs R1  : SP mean= +52.70%  std=103.41  median= +17.41  (TTC=   20210)
+      vs R2  : SP mean=+100.13%  std=116.57  median= +64.81  (TTC=   28142)
+      vs R3  : SP mean= +44.42%  std= 94.79  median= +29.63  (TTC=   21231)
+      vs R4  : SP mean= +78.40%  std=108.70  median= +34.87  (TTC=   25170)
+      vs R5  : SP mean= +63.31%  std= 87.35  median= +37.35  (TTC=   23894)
+      vs R6  : SP mean= +56.05%  std=123.56  median=  +5.95  (TTC=   21676)
+      vs R7  : SP mean= +72.13%  std= 95.88  median= +94.25  (TTC=   24771)
+      vs R8  : SP mean=  -1.34%  std= 57.17  median=  -9.77  (TTC=   14553)
+      vs R9  : SP mean=  -5.29%  std= 65.31  median= -28.40  (TTC=   13344)
+      vs R10 : SP mean= +39.96%  std= 79.60  median= +12.99  (TTC=   21350)
+  [JRP=0.03/J=150] MAPPO=   24361
+      vs R1  : SP mean= +45.71%  std= 87.49  median= +24.57  (TTC=   27963)
+      vs R2  : SP mean=+104.62%  std=143.62  median= +84.35  (TTC=   40052)
+      vs R3  : SP mean= +25.19%  std= 60.20  median= +18.49  (TTC=   27050)
+      vs R4  : SP mean= +67.59%  std= 82.67  median= +17.23  (TTC=   34241)
+      vs R5  : SP mean= +64.71%  std= 95.21  median= +39.91  (TTC=   33027)
+      vs R6  : SP mean= +38.44%  std= 82.35  median=  +3.57  (TTC=   28910)
+      vs R7  : SP mean= +55.73%  std= 75.22  median= +58.94  (TTC=   33673)
+      vs R8  : SP mean= -13.59%  std= 42.69  median= -21.85  (TTC=   17726)
+      vs R9  : SP mean= -18.85%  std= 48.02  median= -39.75  (TTC=   16286)
+      vs R10 : SP mean= +31.72%  std= 54.78  median=  +3.35  (TTC=   28110)
+  [JRP=0.03/J=200] MAPPO=   30228
+      vs R1  : SP mean= +41.72%  std= 79.36  median= +28.47  (TTC=   33792)
+      vs R2  : SP mean=+120.70%  std=183.15  median= +62.31  (TTC=   51073)
+      vs R3  : SP mean= +37.16%  std= 75.83  median= +13.70  (TTC=   34620)
+      vs R4  : SP mean= +78.86%  std= 85.44  median= +42.81  (TTC=   44620)
+      vs R5  : SP mean= +67.37%  std= 99.36  median= +38.53  (TTC=   40769)
+      vs R6  : SP mean= +50.30%  std= 87.89  median= +12.20  (TTC=   38193)
+      vs R7  : SP mean= +58.98%  std= 74.93  median= +57.95  (TTC=   42597)
+      vs R8  : SP mean= -15.12%  std= 43.09  median= -23.45  (TTC=   21535)
+      vs R9  : SP mean= -17.42%  std= 52.97  median= -41.96  (TTC=   19899)
+      vs R10 : SP mean= +28.90%  std= 54.38  median=  +3.37  (TTC=   33595)
+  [JRP=0.06/J=100] MAPPO=   18530
+      vs R1  : SP mean= +62.65%  std= 81.20  median= +70.89  (TTC=   27685)
+      vs R2  : SP mean= +52.03%  std= 95.76  median= +11.94  (TTC=   25247)
+      vs R3  : SP mean=+134.62%  std=125.85  median=+119.89  (TTC=   38397)
+      vs R4  : SP mean= +77.54%  std= 58.67  median= +49.94  (TTC=   31322)
+      vs R5  : SP mean= +67.97%  std= 86.73  median= +53.71  (TTC=   27816)
+      vs R6  : SP mean= +63.17%  std= 71.64  median= +40.10  (TTC=   27966)
+      vs R7  : SP mean= +58.27%  std= 72.42  median= +39.63  (TTC=   27049)
+      vs R8  : SP mean= -11.14%  std= 28.16  median= -19.04  (TTC=   15384)
+      vs R9  : SP mean= -14.41%  std= 42.20  median= -17.12  (TTC=   14571)
+      vs R10 : SP mean= +28.59%  std= 74.93  median=  -5.99  (TTC=   21985)
+  [JRP=0.06/J=150] MAPPO=   24992
+      vs R1  : SP mean= +67.16%  std= 78.07  median= +58.91  (TTC=   38613)
+      vs R2  : SP mean= +65.79%  std= 92.55  median= +19.00  (TTC=   37227)
+      vs R3  : SP mean=+153.66%  std=147.97  median= +90.15  (TTC=   56758)
+      vs R4  : SP mean= +87.35%  std= 60.18  median= +68.54  (TTC=   44743)
+      vs R5  : SP mean= +74.45%  std= 89.49  median= +57.33  (TTC=   39719)
+      vs R6  : SP mean= +72.28%  std= 74.28  median= +65.01  (TTC=   39315)
+      vs R7  : SP mean= +61.29%  std= 67.72  median= +40.00  (TTC=   37834)
+      vs R8  : SP mean= -16.12%  std= 26.61  median= -22.34  (TTC=   19477)
+      vs R9  : SP mean=  -7.27%  std= 48.94  median= -27.11  (TTC=   20733)
+      vs R10 : SP mean= +22.94%  std= 56.26  median=  -0.30  (TTC=   29269)
+  [JRP=0.06/J=200] MAPPO=   31410
+      vs R1  : SP mean= +64.51%  std= 84.76  median= +54.96  (TTC=   47552)
+      vs R2  : SP mean= +64.64%  std= 85.90  median= +12.90  (TTC=   47150)
+      vs R3  : SP mean=+159.42%  std=180.91  median= +68.27  (TTC=   71900)
+      vs R4  : SP mean= +96.21%  std= 86.08  median= +73.45  (TTC=   59258)
+      vs R5  : SP mean= +85.88%  std= 96.94  median= +76.81  (TTC=   53666)
+      vs R6  : SP mean= +85.69%  std= 98.06  median= +59.26  (TTC=   53097)
+      vs R7  : SP mean= +67.42%  std= 63.18  median= +55.36  (TTC=   50643)
+      vs R8  : SP mean= -10.37%  std= 26.10  median= -16.43  (TTC=   26737)
+      vs R9  : SP mean=  -4.87%  std= 46.22  median= -33.48  (TTC=   27823)
+      vs R10 : SP mean= +16.96%  std= 50.80  median=  -1.30  (TTC=   34914)
+  绠辩嚎鍥?-> C:\Users\15971\Doubao\chats\2026-09-28\new-chat\fjsp_agv\logs\fig7_b.svg
+--- Fig.7(c) (c) new job arrivals + fuzzy transportation time ---
+  [J=100] MAPPO=   14473
+      vs R1  : SP mean= +84.72%  std=117.01  median= +38.41  (TTC=   21712)
+      vs R2  : SP mean= +27.08%  std= 51.30  median= +35.14  (TTC=   15827)
+      vs R3  : SP mean=+114.39%  std=145.28  median= +66.23  (TTC=   26742)
+      vs R4  : SP mean= +92.95%  std=155.77  median=  +4.35  (TTC=   19968)
+      vs R5  : SP mean= +36.97%  std= 69.13  median= +19.59  (TTC=   16197)
+      vs R6  : SP mean= +42.55%  std= 90.82  median= +31.73  (TTC=   16446)
+      vs R7  : SP mean= +44.22%  std= 67.25  median= +33.22  (TTC=   17047)
+      vs R8  : SP mean= -31.20%  std= 32.14  median= -47.58  (TTC=    8332)
+      vs R9  : SP mean=  -2.13%  std= 60.54  median= -19.34  (TTC=   11309)
+      vs R10 : SP mean= +12.19%  std= 56.06  median= -15.03  (TTC=   13520)
+  [J=150] MAPPO=   17980
+      vs R1  : SP mean=+129.13%  std=186.84  median= +54.18  (TTC=   31676)
+      vs R2  : SP mean= +42.49%  std= 72.04  median= +36.57  (TTC=   20936)
+      vs R3  : SP mean=+135.39%  std=149.90  median= +96.55  (TTC=   36769)
+      vs R4  : SP mean=+115.65%  std=170.69  median= +38.88  (TTC=   27226)
+      vs R5  : SP mean= +56.81%  std= 72.73  median= +66.97  (TTC=   22691)
+      vs R6  : SP mean= +72.23%  std= 97.77  median= +48.69  (TTC=   24504)
+      vs R7  : SP mean= +48.42%  std= 65.41  median= +41.27  (TTC=   21785)
+      vs R8  : SP mean= -21.30%  std= 40.06  median= -33.15  (TTC=   11130)
+      vs R9  : SP mean=  +7.26%  std= 76.95  median=  -4.56  (TTC=   14494)
+      vs R10 : SP mean= +17.71%  std= 61.49  median= -10.08  (TTC=   17022)
+  [J=200] MAPPO=   21780
+      vs R1  : SP mean=+107.63%  std=140.27  median= +71.88  (TTC=   38538)
+      vs R2  : SP mean= +46.51%  std= 68.18  median= +29.14  (TTC=   27778)
+      vs R3  : SP mean=+120.48%  std=123.25  median=+104.17  (TTC=   43625)
+      vs R4  : SP mean= +94.61%  std=116.74  median= +88.60  (TTC=   34070)
+      vs R5  : SP mean= +50.76%  std= 56.58  median= +67.22  (TTC=   28616)
+      vs R6  : SP mean= +70.62%  std= 88.48  median= +41.81  (TTC=   31493)
+      vs R7  : SP mean= +31.90%  std= 39.97  median= +44.76  (TTC=   25944)
+      vs R8  : SP mean= -25.80%  std= 27.96  median= -22.37  (TTC=   14044)
+      vs R9  : SP mean=  +2.69%  std= 71.35  median=  -3.30  (TTC=   18330)
+      vs R10 : SP mean=  +4.66%  std= 41.52  median= -10.02  (TTC=   20009)
+  绠辩嚎鍥?-> C:\Users\15971\Doubao\chats\2026-09-28\new-chat\fjsp_agv\logs\fig7_c.svg
+
+宸插啓鍏?C:\Users\15971\Doubao\chats\2026-09-28\new-chat\fjsp_agv\logs\fig7_disturbance.json锛堢疮璁″瓙鍥?['a', 'b', 'c']锛?
+
+=== 姹囨€伙紙鎵€鏈夊弬鏁扮粍 脳 瀹炰緥鐨?SP锛?==
+  Fig.7(a) vs R1  : SP mean= +27.24%  median= +20.43%  n=60
+  Fig.7(a) vs R2  : SP mean= +24.18%  median= +19.76%  n=60
+  Fig.7(a) vs R3  : SP mean= +22.96%  median= +18.17%  n=60
+  Fig.7(a) vs R4  : SP mean= +31.83%  median= +28.91%  n=60
+  Fig.7(a) vs R5  : SP mean= +25.18%  median= +21.97%  n=60
+  Fig.7(a) vs R6  : SP mean= +24.08%  median= +18.66%  n=60
+  Fig.7(a) vs R7  : SP mean= +28.69%  median= +26.41%  n=60
+  Fig.7(a) vs R8  : SP mean= -14.39%  median= -14.07%  n=60
+  Fig.7(a) vs R9  : SP mean= -13.08%  median= -10.86%  n=60
+  Fig.7(a) vs R10 : SP mean=  -4.25%  median=  -6.52%  n=60
+  Fig.7(b) vs R1  : SP mean= +55.74%  median= +52.89%  n=60
+  Fig.7(b) vs R2  : SP mean= +84.65%  median= +33.83%  n=60
+  Fig.7(b) vs R3  : SP mean= +92.41%  median= +39.45%  n=60
+  Fig.7(b) vs R4  : SP mean= +80.99%  median= +57.91%  n=60
+  Fig.7(b) vs R5  : SP mean= +70.61%  median= +51.90%  n=60
+  Fig.7(b) vs R6  : SP mean= +60.99%  median= +20.77%  n=60
+  Fig.7(b) vs R7  : SP mean= +62.30%  median= +47.33%  n=60
+  Fig.7(b) vs R8  : SP mean= -11.28%  median= -17.90%  n=60
+  Fig.7(b) vs R9  : SP mean= -11.35%  median= -33.17%  n=60
+  Fig.7(b) vs R10 : SP mean= +28.18%  median=  +3.81%  n=60
+  Fig.7(c) vs R1  : SP mean=+107.16%  median= +54.18%  n=30
+  Fig.7(c) vs R2  : SP mean= +38.69%  median= +35.14%  n=30
+  Fig.7(c) vs R3  : SP mean=+123.42%  median= +73.72%  n=30
+  Fig.7(c) vs R4  : SP mean=+101.07%  median= +47.42%  n=30
+  Fig.7(c) vs R5  : SP mean= +48.18%  median= +52.64%  n=30
+  Fig.7(c) vs R6  : SP mean= +61.80%  median= +38.70%  n=30
+  Fig.7(c) vs R7  : SP mean= +41.51%  median= +44.76%  n=30
+  Fig.7(c) vs R8  : SP mean= -26.10%  median= -36.06%  n=30
+  Fig.7(c) vs R9  : SP mean=  +2.61%  median=  -7.53%  n=30
+  Fig.7(c) vs R10 : SP mean= +11.52%  median= -12.07%  n=30
+[2026-10-14 18:13:36] Fig.7 鍏ㄩ噺缁撴潫
