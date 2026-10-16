@@ -72,6 +72,13 @@ ap.add_argument('--best-seed-base', type=int, default=None,
                      '与"报表"用的是同一批实例，报出去的 SP 会被选点高估。')
 ap.add_argument('--sigmoid-scope', default=None, choices=['all', 'task_only'],
                 help='覆盖 sigmoid 作用范围：task_only=论文式(16)')
+ap.add_argument('--ready-only', type=int, default=None, choices=[0, 1],
+                help='覆盖候选集口径：1=硬掩码只留可立即取料的任务（SEAT 变冗余、'
+                     'w_TS 必被训成 0）；0=论文的候选集（含未就绪任务，SEAT 才有意义）')
+ap.add_argument('--require-ready', type=int, default=None, choices=[0, 1],
+                help='覆盖决策点门控：1=池里没有可立即取料的任务时不算决策点（AGV '
+                     '保持空闲，避免被派去干等）；0=论文口径（无就绪任务也派车）。'
+                     '候选集放开 + 门控保留 = 折中口径：SEAT 有意义，又没有结构性惩罚')
 ap.add_argument('--disruption', nargs='?', const='all', default=None,
                 help='开启**扰动事件**训练（论文：考虑扰动时所有方法都重新训练）。'
                      "'all'（默认）= 新工件到达 + 机器故障 + 工件返工 + 模糊运输时间；"
@@ -124,6 +131,15 @@ elif args.sigmoid_scope and cal.get('SIGMOID_SCOPE') != args.sigmoid_scope:
                                          ready_only=cal['TASK_CANDIDATES_READY_ONLY'],
                                          require_ready=cal['REQUIRE_READY_TASK'],
                                          release_moment=cal['TASK_RELEASE_MOMENT']))
+
+# 口径块之后再覆盖这两个开关：paper/legacy 两条分支都会把它们设成固定值，
+# 而"候选放开 + 门控保留"的折中口径无法从预设分支直接得到。
+if args.ready_only is not None:
+    config.TASK_CANDIDATES_READY_ONLY = bool(args.ready_only)
+    cal['TASK_CANDIDATES_READY_ONLY'] = bool(args.ready_only)
+if args.require_ready is not None:
+    config.REQUIRE_READY_TASK = bool(args.require_ready)
+    cal['REQUIRE_READY_TASK'] = bool(args.require_ready)
 
 if args.soft_tau is not None:
     config.SOFT_NORM_TAU = float(args.soft_tau)

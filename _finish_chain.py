@@ -336,7 +336,11 @@ def build_report(pids, suffixes, started_at, ended_at, timed_out, parse_fail, ex
 
 
 def _collect_stems():
-    """本轮 sweep 关注的 5 个实验（日志存在即纳入）。"""
+    """汇总范围：默认本轮 sweep 的 5 个实验；可用 CHAIN_STEMS 显式指定（逗号分隔）。"""
+    env = os.environ.get("CHAIN_STEMS")
+    if env:
+        want = [s.strip() for s in env.split(",") if s.strip()]
+        return [s for s in want if os.path.isfile(os.path.join(LOG_DIR, s + ".log"))]
     return [s for s in FALLBACK_MAP if os.path.isfile(os.path.join(LOG_DIR, s + ".log"))]
 
 
