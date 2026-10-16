@@ -1,0 +1,42 @@
+=== 口径训练：paper  episodes=60  tag=paper60_softminmax_paperSmoke ===
+  SCORE_AGG                    = softminmax
+  SIGMOID_SCOPE                = task_only
+  TASK_CANDIDATES_READY_ONLY   = False
+  REQUIRE_READY_TASK           = False
+  TASK_RELEASE_MOMENT          = transport_done
+  BREAKDOWN_STATE              = False
+  SOFT_NORM_TAU                = 1.0   (可微归一化：软 Min-Max，τ→0 收敛到式(18) 的硬 Min-Max)
+  扰动事件                         = 关（无扰动口径）
+  ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
+  模型目录 models_paper60_softminmax_paperSmoke   日志目录 logs_paper60_softminmax_paperSmoke
+
+  ep   10/60  TTC近10平均=   132059  最佳=    88935  决策=1393  更新=2  策略熵(task/machine/agv)=1.68/0.49/2.11
+  ep   20/60  TTC近10平均=   131374  最佳=    85146  决策=1625  更新=5  策略熵(task/machine/agv)=1.37/0.43/2.06
+  ep   30/60  TTC近10平均=   162316  最佳=    77077  决策=1489  更新=8  策略熵(task/machine/agv)=1.44/0.50/2.02
+  ep   40/60  TTC近10平均=   136123  最佳=    69234  决策=1146  更新=11  策略熵(task/machine/agv)=1.61/0.47/2.03
+  ep   50/60  TTC近10平均=   109808  最佳=    69234  决策=1019  更新=13  策略熵(task/machine/agv)=1.60/0.47/2.02
+  ep   60/60  TTC近10平均=   123506  最佳=    60740  决策=1157  更新=16  策略熵(task/machine/agv)=1.36/0.50/1.98
+
+留出评估(前4个实例, 确定性): 平均=   136941  [82064, 88859, 88621, 288218]
+
+=== 学到的权重（论文 Fig.9 口径，sigmoid 后；task_only 下机器/AGV 为原值）===
+  task     原始输出均值=[-0.6200000047683716, -0.1899999976158142, 0.2800000011920929, 0.05000000074505806, 0.23000000417232513, 0.18000000715255737, 0.17000000178813934]
+  task     sigmoid后     ={'BEWT': 0.35, 'LWKR': 0.453, 'CR': 0.57, 'EDD': 0.513, 'S/RT': 0.557, 'w_TS': 0.546, 'w_READY': 0.542}
+  machine  原始输出均值=[0.07000000029802322, 0.009999999776482582, 0.009999999776482582, -0.03999999910593033]
+  machine  sigmoid后     ={'SURM': 0.516, 'SDPT': 0.502, 'SCTM': 0.503, 'w_MS': 0.489}
+  agv      原始输出均值=[0.07999999821186066, 0.10000000149011612, 0.0, 0.4099999964237213]
+  agv      sigmoid后     ={'SPUT': 0.52, 'SCTA': 0.524, 'SCPT': 0.5, 'w_AS': 0.6}
+  task     BEWT=0.35  LWKR=0.45  CR=0.57  EDD=0.51  S/RT=0.56  w_TS=0.55  w_READY=0.54
+  machine  SURM=0.52  SDPT=0.50  SCTM=0.50  w_MS=0.49
+  agv      SPUT=0.52  SCTA=0.52  SCPT=0.50  w_AS=0.60
+
+=== Table III 自检（SCORE_AGG=softminmax, SIGMOID_SCOPE=task_only）: SP^X_Y (%) mean/std ===
+  X TTC = 136941
+  Sigmoid  TTC=   113477   SP=    +1.88% /   38.73
+  TS       TTC=   108241   SP=   -12.46% /   16.82
+  MS       TTC=   102653   SP=   -10.26% /   27.02
+  AS       TTC=   177035   SP=   +53.21% /   42.91
+  [判读] TS/MS/AS 三列若都显著为正，说明 SEAT/SCTM/SCTA 真的在起作用；若仍≈0，说明该策略在训练里被自我关闭（需查口径或奖励）
+
+已保存权重 -> C:\Users\15971\Doubao\chats\2026-09-28\new-chat\fjsp_agv\models_paper60_softminmax_paperSmoke
+后续可用: python _ablate_decode.py --agg softminmax --no-verify models_paper60_softminmax_paperSmoke

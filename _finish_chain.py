@@ -21,8 +21,10 @@ import time
 ROOT = os.path.dirname(os.path.abspath(__file__))
 LOG_DIR = os.path.join(ROOT, "logs_sweep")
 CHAIN_LOG = os.path.join(LOG_DIR, "_finish_chain.log")
-OUT_MD = os.path.join(ROOT, "_RESULTS_READY.md")
-OUT_JSON = os.path.join(ROOT, "_results_ready.json")
+# 输出文件名前缀可用 CHAIN_OUT 覆盖，避免新一轮汇总覆盖上一轮已达标的结果文件
+OUT_PREFIX = os.environ.get("CHAIN_OUT", "_RESULTS_READY")
+OUT_MD = os.path.join(ROOT, OUT_PREFIX + ".md")
+OUT_JSON = os.path.join(ROOT, OUT_PREFIX + ".json")
 
 POLL_SEC = 60          # 轮询间隔
 SETTLE_SEC = 30        # 进程退出后等待落盘的缓冲
@@ -343,7 +345,7 @@ def dry_run():
     now = datetime.datetime.now()
     md, rows, secs = build_report([], _collect_stems(), now, now, False, "",
                                   "当前日志预览（未等待进程退出，不覆盖正式结果）")
-    prev = os.path.join(ROOT, "_RESULTS_READY.preview.md")
+    prev = os.path.join(ROOT, OUT_PREFIX + ".preview.md")
     with open(prev, "w", encoding="utf-8-sig") as f:
         f.write(md)
     print(md)

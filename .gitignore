@@ -8,4 +8,4 @@ models_*/
 *.pkl
 
 # 汇总预览文件（非最终结果）
-_RESULTS_READY.preview.md
+_RESULTS_READY*.preview.md
