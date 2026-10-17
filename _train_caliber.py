@@ -79,6 +79,10 @@ ap.add_argument('--require-ready', type=int, default=None, choices=[0, 1],
                 help='覆盖决策点门控：1=池里没有可立即取料的任务时不算决策点（AGV '
                      '保持空闲，避免被派去干等）；0=论文口径（无就绪任务也派车）。'
                      '候选集放开 + 门控保留 = 折中口径：SEAT 有意义，又没有结构性惩罚')
+ap.add_argument('--load', default=None,
+                help='热启动：从该模型目录加载三个 actor/critic 与状态归一化统计量。'
+                     '用于"先在旧口径下训出好策略、再切到论文口径微调"，'
+                     '可以避开论文口径下策略差→每轮模拟跨度长→训练慢的恶性循环')
 ap.add_argument('--disruption', nargs='?', const='all', default=None,
                 help='开启**扰动事件**训练（论文：考虑扰动时所有方法都重新训练）。'
                      "'all'（默认）= 新工件到达 + 机器故障 + 工件返工 + 模糊运输时间；"
@@ -170,7 +174,7 @@ CAL_REC = dict(cal, SOFT_NORM_TAU=config.SOFT_NORM_TAU,
                UPDATE_EPOCHS=tm.UPDATE_EPOCHS, LR_ACTOR=tm.LR_ACTOR,
                MEMORY_SIZE=tm.MEMORY_SIZE, SEED=args.seed)
 from agent.state_action import (set_norm_training, state_norm_state_dict,  # noqa: E402
-                                CAND_W_DIM)
+                                load_state_norm, CAND_W_DIM)
 from config import EVAL_SEEDS, MEMORY_SIZE                          # noqa: E402
 
 # ---- 选点实例集：必须与报表用的 EVAL_SEEDS **分离**，否则"挑历史最优"这一步
@@ -223,6 +227,23 @@ agents = {k: tm.PPOAgent(dims[k], ad, 'cpu', k)
           for k, ad in [('task', CAND_W_DIM['task']), ('machine', CAND_W_DIM['machine']),
                         ('agv', CAND_W_DIM['agv'])]}
 buffers = {k: tm.RolloutBuffer() for k in agents}
+
+# ---- 热启动（可选）----
+# ⚠️ 必须在 build 状态之后再 load：_NORMS 是懒创建的，先 load 会让归一化统计量
+#    被后建的 norm 覆盖，等于白加载（评估侧 _eval_saved.py:62 已踩过这个坑）。
+if args.load:
+    src = args.load
+    for name in ('task', 'machine', 'agv'):
+        for net, suffix in (('actor', 'actor'), ('critic', 'critic')):
+            p = os.path.join(src, f'{name}_{suffix}.pth')
+            if os.path.isfile(p):
+                getattr(agents[name], net).load_state_dict(
+                    torch.load(p, map_location='cpu', weights_only=True))
+    pn = os.path.join(src, 'state_norm.pth')
+    if os.path.isfile(pn):
+        load_state_norm(torch.load(pn, map_location='cpu',
+                                   weights_only=False)['norm'])
+    print(f'  热启动：已从 {src} 载入三个 actor/critic 与状态归一化统计量')
 
 hist, updates, best = [], 0, float('inf')
 last_stats = {}

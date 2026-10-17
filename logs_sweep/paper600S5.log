@@ -11,3 +11,4 @@
   周期评估(挑最优)                    = 每 50 ep 用 4 个实例 [独立选点集] seeds=[11000, 11001, 11002, 11003]，最优另存 models_<tag>/best/
   模型目录 models_paper600_softminmax_paper600S5   日志目录 logs_paper600_softminmax_paper600S5
 
+  ep   10/600  TTC近10平均=   207411  最佳=    78800  决策=1393  更新=2  策略熵(task/machine/agv)=0.55/0.49/2.12
