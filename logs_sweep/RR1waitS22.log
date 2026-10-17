@@ -1,0 +1,14 @@
+=== 口径训练：paper  episodes=600  tag=paper600_softminmax_RR1waitS22 ===
+  SCORE_AGG                    = softminmax
+  SIGMOID_SCOPE                = task_only
+  TASK_CANDIDATES_READY_ONLY   = False
+  REQUIRE_READY_TASK           = True
+  TASK_RELEASE_MOMENT          = transport_done
+  BREAKDOWN_STATE              = False
+  SEAT_MODE                    = wait
+  SOFT_NORM_TAU                = 1.0   (可微归一化：软 Min-Max，τ→0 收敛到式(18) 的硬 Min-Max)
+  扰动事件                         = 关（无扰动口径）
+  ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
+  周期评估(挑最优)                    = 每 25 ep 用 4 个实例 [独立选点集] seeds=[11000, 11001, 11002, 11003]，最优另存 models_<tag>/best/
+  模型目录 models_paper600_softminmax_RR1waitS22   日志目录 logs_paper600_softminmax_RR1waitS22
+
