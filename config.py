@@ -358,10 +358,21 @@ def apply_disturbance(Ag=None, JRP=None, jnew=None, utilization=None,
 #     机器/AGV 的 PDR 权重与三家的调整权重 w_TS/w_MS/w_AS 都用 raw 输出
 SIGMOID_SCOPE = os.environ.get('MAPPO_SIGMOID_SCOPE', 'all')
 
+# SEAT 特征列（任务候选第 5 列，对应 w_TS）的取值口径（env 覆盖：MAPPO_SEAT_MODE）
+#   'remaining'（默认，旧行为）：EATP = job.remaining_processing_time，即整件
+#       剩余总工时。它**不是**"这个任务还要多久才能取料"，state_action.py 的实测
+#       注释已写明它表达不出"避开未就绪任务"（因此 TS 消融常年为 0 或负）。
+#   'wait'      : EATP = env._job_ready_time(job, task) - current_time，即真正
+#       "还要等多久才能取料"，SEAT 才具备论文声称的能力。
+# 默认保持 'remaining'：旧口径（ready_only=True）下该列仍在变化、可能影响既有
+# 结论，所以新口径只在新实验里显式开启，已达标的产物不受影响。
+SEAT_MODE = os.environ.get('MAPPO_SEAT_MODE', 'remaining')
+
 
 def apply_paper_caliber(score_agg='minmax', sigmoid_scope='task_only',
                         ready_only=False, require_ready=False,
-                        release_moment='transport_done', breakdown_state=None):
+                        release_moment='transport_done', breakdown_state=None,
+                        seat_mode=None):
     """切到论文 Section IV-D 的动作解码口径（必须在启动训练/评估前调用）
 
     为什么这四条要一起改（Table III 复现的必要条件）：
@@ -380,7 +391,7 @@ def apply_paper_caliber(score_agg='minmax', sigmoid_scope='task_only',
       4) 释放时刻 'transport_done'（提前释放），否则池里根本没有未就绪任务。
     """
     global SCORE_AGG, SIGMOID_SCOPE, TASK_CANDIDATES_READY_ONLY
-    global REQUIRE_READY_TASK, TASK_RELEASE_MOMENT, BREAKDOWN_STATE
+    global REQUIRE_READY_TASK, TASK_RELEASE_MOMENT, BREAKDOWN_STATE, SEAT_MODE
     SCORE_AGG = score_agg
     SIGMOID_SCOPE = sigmoid_scope
     TASK_CANDIDATES_READY_ONLY = ready_only
@@ -388,11 +399,14 @@ def apply_paper_caliber(score_agg='minmax', sigmoid_scope='task_only',
     TASK_RELEASE_MOMENT = release_moment
     if breakdown_state is not None:      # None = 保持现值（旧调用点不受影响）
         BREAKDOWN_STATE = bool(breakdown_state)
+    if seat_mode is not None:            # None = 保持现值（旧调用点不受影响）
+        SEAT_MODE = seat_mode
     return {'SCORE_AGG': SCORE_AGG, 'SIGMOID_SCOPE': SIGMOID_SCOPE,
             'TASK_CANDIDATES_READY_ONLY': TASK_CANDIDATES_READY_ONLY,
             'REQUIRE_READY_TASK': REQUIRE_READY_TASK,
             'TASK_RELEASE_MOMENT': TASK_RELEASE_MOMENT,
-            'BREAKDOWN_STATE': BREAKDOWN_STATE}
+            'BREAKDOWN_STATE': BREAKDOWN_STATE,
+            'SEAT_MODE': SEAT_MODE}
 
 
 # 口径快照文件名：训练脚本把它写在 models_<tag>/ 下，评估/消融脚本自动恢复，
@@ -440,7 +454,8 @@ def apply_saved_caliber(model_dir, verbose=False):
         ready_only=d.get('TASK_CANDIDATES_READY_ONLY', TASK_CANDIDATES_READY_ONLY),
         require_ready=d.get('REQUIRE_READY_TASK', REQUIRE_READY_TASK),
         release_moment=d.get('TASK_RELEASE_MOMENT', TASK_RELEASE_MOMENT),
-        breakdown_state=d.get('BREAKDOWN_STATE', BREAKDOWN_STATE))
+        breakdown_state=d.get('BREAKDOWN_STATE', BREAKDOWN_STATE),
+        seat_mode=d.get('SEAT_MODE', None))   # 旧检查点没有这个键 -> None = 保持现值
     if verbose:
         print(f'  [caliber] 已按 {p} 恢复训练口径：'
               + '  '.join(f'{k}={v}' for k, v in out.items()))

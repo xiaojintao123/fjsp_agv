@@ -79,6 +79,10 @@ ap.add_argument('--require-ready', type=int, default=None, choices=[0, 1],
                 help='覆盖决策点门控：1=池里没有可立即取料的任务时不算决策点（AGV '
                      '保持空闲，避免被派去干等）；0=论文口径（无就绪任务也派车）。'
                      '候选集放开 + 门控保留 = 折中口径：SEAT 有意义，又没有结构性惩罚')
+ap.add_argument('--seat-mode', default=None, choices=['remaining', 'wait'],
+                help="SEAT 列取什么量：remaining（默认，旧行为）= 整件剩余总工时，"
+                     "实测表达不出'避开未就绪任务'；wait = env._job_ready_time 与当前"
+                     "时刻之差，即'还要等多久才能取料'，才是论文给 SEAT 的那个量")
 ap.add_argument('--load', default=None,
                 help='热启动：从该模型目录加载三个 actor/critic 与状态归一化统计量。'
                      '用于"先在旧口径下训出好策略、再切到论文口径微调"，'
@@ -144,6 +148,9 @@ if args.ready_only is not None:
 if args.require_ready is not None:
     config.REQUIRE_READY_TASK = bool(args.require_ready)
     cal['REQUIRE_READY_TASK'] = bool(args.require_ready)
+if args.seat_mode is not None:
+    config.SEAT_MODE = args.seat_mode
+    cal['SEAT_MODE'] = args.seat_mode
 
 if args.soft_tau is not None:
     config.SOFT_NORM_TAU = float(args.soft_tau)

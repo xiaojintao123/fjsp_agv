@@ -1,0 +1,62 @@
+{
+  "generated_at": "2026-10-17 12:56:47",
+  "chain_started_at": "2026-10-17 10:59:11",
+  "chain_finished_at": "2026-10-17 12:56:17",
+  "waited_seconds": 7026.4,
+  "timed_out": false,
+  "watched_pids": [
+    44192,
+    48352
+  ],
+  "baseline_time": "2026-10-15 23:15",
+  "experiments": [
+    {
+      "stem": "paperRR1S2",
+      "log": "C:/Users/15971/Doubao/chats/2026-09-28/new-chat/fjsp_agv/logs_sweep/paperRR1S2.log",
+      "exists": true,
+      "size_kb": 11.2,
+      "mtime": "2026-10-17 12:53:39",
+      "ep": 600,
+      "total": 600,
+      "best": 18738,
+      "ttc10": 87346,
+      "entropy": "1.38/0.42/1.78",
+      "holdout_mean": 100301,
+      "holdout_instances": "100672, 70076, 81376, 149077",
+      "holdout_best": 82498,
+      "holdout_best_ep": 350,
+      "table3": true,
+      "error": false,
+      "finished": true,
+      "saved_to": "C:\\Users\\15971\\Doubao\\chats\\2026-09-28\\new-chat\\fjsp_agv\\models_paper600_softminmax_paperRR1S2",
+      "model_dir": "C:/Users/15971/Doubao/chats/2026-09-28/new-chat/fjsp_agv/models_paper600_softminmax_paperRR1S2",
+      "model_dir_src": "日志头部 tag",
+      "has_best_dir": true,
+      "tag": "paper600_softminmax_paperRR1S2"
+    },
+    {
+      "stem": "paper600S3",
+      "log": "C:/Users/15971/Doubao/chats/2026-09-28/new-chat/fjsp_agv/logs_sweep/paper600S3.log",
+      "exists": true,
+      "size_kb": 11.3,
+      "mtime": "2026-10-17 12:55:11",
+      "ep": 600,
+      "total": 600,
+      "best": 28962,
+      "ttc10": 85475,
+      "entropy": "1.02/0.40/1.75",
+      "holdout_mean": 151206,
+      "holdout_instances": "88514, 109147, 109007, 298153",
+      "holdout_best": 98077,
+      "holdout_best_ep": 500,
+      "table3": true,
+      "error": false,
+      "finished": true,
+      "saved_to": "C:\\Users\\15971\\Doubao\\chats\\2026-09-28\\new-chat\\fjsp_agv\\models_paper600_softminmax_paper600S3",
+      "model_dir": "C:/Users/15971/Doubao/chats/2026-09-28/new-chat/fjsp_agv/models_paper600_softminmax_paper600S3",
+      "model_dir_src": "日志头部 tag",
+      "has_best_dir": true,
+      "tag": "paper600_softminmax_paper600S3"
+    }
+  ]
+}

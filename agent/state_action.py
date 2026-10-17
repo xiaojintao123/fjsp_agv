@@ -604,6 +604,15 @@ def ready_only_candidates():
         return True
 
 
+def seat_mode():
+    """cfg.SEAT_MODE（惰性读取）：'remaining'（旧行为）| 'wait'（真正等到可取料的时间）"""
+    try:
+        import config
+        return str(getattr(config, 'SEAT_MODE', 'remaining'))
+    except Exception:
+        return 'remaining'
+
+
 def breakdown_state_on():
     """cfg.BREAKDOWN_STATE（惰性读取，便于脚本运行时切换做消融对照）
 
@@ -789,8 +798,16 @@ def task_candidate_features(env):
         return None
 
     pdr = score_pdr_tasks(env)                                   # [n,5]，越大越好
-    eatps = np.array([t["job"].remaining_processing_time for t in env.task_pool],
-                     dtype=np.float64)
+    if seat_mode() == 'wait':
+        # EATP = "还要等多久才能在取料点真正取到这个工件"。就绪任务为 0，
+        # 未就绪任务为正 —— 这才是 SEAT 该编码的量，也是论文给 SEAT 的理由
+        # （池里有未就绪任务、选中会让 AGV 干等）。见 config.SEAT_MODE。
+        eatps = np.array([max(0.0, env._job_ready_time(t["job"], t)
+                              - env.current_time) for t in env.task_pool],
+                         dtype=np.float64)
+    else:
+        eatps = np.array([t["job"].remaining_processing_time for t in env.task_pool],
+                         dtype=np.float64)
     seat = _minmax(eatps, larger_better=False)                   # SEAT：EATP 越小越好
     ready = READY_SCALE * task_ready_flags(env)                  # 就绪 = READY_SCALE
     return np.concatenate([pdr, seat[:, None], ready[:, None]],

@@ -1,0 +1,24 @@
+=== 口径训练：paper  episodes=600  tag=paper600_softminmax_RR1warm10 ===
+  SCORE_AGG                    = softminmax
+  SIGMOID_SCOPE                = task_only
+  TASK_CANDIDATES_READY_ONLY   = False
+  REQUIRE_READY_TASK           = True
+  TASK_RELEASE_MOMENT          = transport_done
+  BREAKDOWN_STATE              = False
+  SOFT_NORM_TAU                = 1.0   (可微归一化：软 Min-Max，τ→0 收敛到式(18) 的硬 Min-Max)
+  扰动事件                         = 关（无扰动口径）
+  ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
+  周期评估(挑最优)                    = 每 25 ep 用 4 个实例 [独立选点集] seeds=[11000, 11001, 11002, 11003]，最优另存 models_<tag>/best/
+  模型目录 models_paper600_softminmax_RR1warm10   日志目录 logs_paper600_softminmax_RR1warm10
+
+  热启动：已从 models_legacy600_wavg_swk01\best 载入三个 actor/critic 与状态归一化统计量
+  ep   10/600  TTC近10平均=   623721  最佳=   425051  决策=1392  更新=2  策略熵(task/machine/agv)=0.41/0.25/0.15
+  ep   20/600  TTC近10平均=   625916  最佳=   138903  决策=1624  更新=5  策略熵(task/machine/agv)=0.66/0.17/0.74
+  [选点评估] ep  25: 均值=   481894  [218758, 410001, 496012, 802804]   历史最优=   481894(ep25)  <- 新最优，已存 models_paper600_softminmax_RR1warm10\best
+  ep   30/600  TTC近10平均=   651532  最佳=   138903  决策=1488  更新=8  策略熵(task/machine/agv)=0.62/0.16/0.67
+  ep   40/600  TTC近10平均=   490918  最佳=   138903  决策=1145  更新=11  策略熵(task/machine/agv)=0.62/0.11/0.80
+  [选点评估] ep  50: 均值=   366107  [207946, 320340, 439498, 496641]   历史最优=   366107(ep50)  <- 新最优，已存 models_paper600_softminmax_RR1warm10\best
+  ep   50/600  TTC近10平均=   363497  最佳=   138903  决策=1018  更新=13  策略熵(task/machine/agv)=0.78/0.15/0.79
+  ep   60/600  TTC近10平均=   331228  最佳=   132147  决策=1156  更新=16  策略熵(task/machine/agv)=0.86/0.09/0.74
+  ep   70/600  TTC近10平均=   405872  最佳=   132147  决策=1638  更新=19  策略熵(task/machine/agv)=0.86/0.12/0.77
+  [选点评估] ep  75: 均值=   331925  [174255, 303782, 385865, 463797]   历史最优=   331925(ep75)  <- 新最优，已存 models_paper600_softminmax_RR1warm10\best
