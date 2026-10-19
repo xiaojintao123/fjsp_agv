@@ -59,13 +59,15 @@ class Actor(nn.Module):
 
     def __init__(self, state_dim, action_dim, hidden=128, std=1.0):
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(state_dim, hidden),
-            nn.ReLU(),
-            nn.Linear(hidden, hidden),
-            nn.ReLU(),
-            nn.Linear(hidden, action_dim)
-        )
+        # hidden 可以是 int（两层等宽，历史行为）或 list（论文补充材料
+        # Section D(1) 的 128-64-64，由 config.NET_HIDDEN 传入）
+        hs = [int(hidden), int(hidden)] if isinstance(hidden, int) else list(hidden)
+        layers, prev = [], state_dim
+        for h in hs:
+            layers += [nn.Linear(prev, h), nn.ReLU()]
+            prev = h
+        layers.append(nn.Linear(prev, action_dim))
+        self.net = nn.Sequential(*layers)
         self.register_buffer('std_value', torch.tensor(float(std)))
 
     def forward(self, x):
@@ -148,6 +150,14 @@ def candidate_logits(role, raw, feats, mask, scale):
         sig_pdr = (scope == 'all') or (scope == 'task_only' and role == 'task')
         w = torch.sigmoid(raw[:, :k]) if sig_pdr else raw[:, :k]
         adj_w = torch.sigmoid(raw[:, k:]) if scope == 'all' else raw[:, k:]
+    if W_ADJ_FIXED:
+        # 论文补充材料 Section D 第 (7) 条：wTS=5、wMS=1、wAS=5 是固定超参，
+        # 不由网络学习。任务头的第 2 个调整列是本项目自创的 READY（论文 Table II
+        # 无此特征），strict 下置 0 使其完全失效（不改维度，旧检查点仍可加载）。
+        fixed = {'task': (5.0, 0.0), 'machine': (1.0,), 'agv': (5.0,)}[role]
+        adj_w = torch.zeros_like(adj_w)
+        for j, v in enumerate(fixed[:adj_w.shape[1]]):
+            adj_w[:, j] = v
     normalize = not ablated('nonorm')
     if ablated(ROLE_ABLATION_NAME.get(role, '')):
         slot = ABLATION_ADJ_SLOT.get(role, 0)
@@ -177,13 +187,14 @@ def candidate_logits(role, raw, feats, mask, scale):
 class Critic(nn.Module):
     def __init__(self, state_dim, hidden=128):
         super().__init__()
-        self.net = nn.Sequential(
-            nn.Linear(state_dim, hidden),
-            nn.ReLU(),
-            nn.Linear(hidden, hidden),
-            nn.ReLU(),
-            nn.Linear(hidden, 1)
-        )
+        # 与 Actor 一致：hidden 可为 int 或 list（论文 128-64-64）
+        hs = [int(hidden), int(hidden)] if isinstance(hidden, int) else list(hidden)
+        layers, prev = [], state_dim
+        for h in hs:
+            layers += [nn.Linear(prev, h), nn.ReLU()]
+            prev = h
+        layers.append(nn.Linear(prev, 1))
+        self.net = nn.Sequential(*layers)
 
     def forward(self, x):
         return self.net(x)
@@ -288,8 +299,17 @@ class PPOAgent:
     def __init__(self, state_dim, action_dim, device='cpu', name='agent'):
         self.device = device
         self.name = name                      # 'task' / 'machine' / 'agv'，决定候选特征怎么读
-        self.actor = Actor(state_dim, action_dim, std=ACTOR_STD).to(device)
-        self.critic = Critic(state_dim).to(device)
+        self.actor = Actor(state_dim, action_dim, hidden=NET_HIDDEN,
+                           std=ACTOR_STD).to(device)
+        # 论文式(24)：critic 输入 = 状态 s_i 拼接一个长度 NOISE_LEN 的 N(0,ε²)
+        # 噪声向量，每 NOISE_EVERY 个 episode 重新随机生成一次（正文："randomly
+        # generate a noise vector and keep it unchanged for 100 episodes"）。
+        # 噪声只进 critic，不进 actor —— 这是"noise-regularized advantage value"
+        # 的做法，用来抑制优势函数过拟合。
+        self.noise_len = int(NOISE_LEN)
+        self.critic = Critic(state_dim + self.noise_len,
+                             hidden=NET_HIDDEN).to(device)
+        self.noise = np.zeros(self.noise_len, dtype=np.float32)
         self.opt_actor = optim.Adam(self.actor.parameters(), lr=LR_ACTOR)
         self.opt_critic = optim.Adam(self.critic.parameters(), lr=LR_CRITIC)
         self.gamma = GAMMA
@@ -303,6 +323,34 @@ class PPOAgent:
         if self.action_dist == 'categorical' and self.name not in CAND_FEAT_DIM:
             raise ValueError(f'未知角色 {self.name}，无法构造候选上的 Categorical 策略')
         self.rew_rms = RunningMeanStd()
+
+    # ---------- 论文式(24) 的 critic 噪声向量 / 学习率调度 ----------
+
+    def _critic_in(self, state_t):
+        """把噪声向量拼到 critic 输入末尾（论文式(24)）；noise_len=0 时原样返回"""
+        if self.noise_len <= 0:
+            return state_t
+        n = torch.as_tensor(self.noise, device=state_t.device,
+                            dtype=state_t.dtype).unsqueeze(0)
+        return torch.cat([state_t, n.expand(state_t.shape[0], -1)], dim=-1)
+
+    def resample_noise(self, episode_idx):
+        """每 NOISE_EVERY 个 episode 重抽一次噪声（论文：保持 100 集不变）"""
+        if self.noise_len <= 0:
+            return False
+        every = max(int(NOISE_EVERY), 1)
+        if episode_idx % every == 0:
+            self.noise = np.random.normal(
+                0.0, NOISE_EPS, self.noise_len).astype(np.float32)
+            return True
+        return False
+
+    def set_lr(self, lr_actor, lr_critic):
+        """按论文的线性递减调度改写优化器学习率"""
+        for g in self.opt_actor.param_groups:
+            g['lr'] = lr_actor
+        for g in self.opt_critic.param_groups:
+            g['lr'] = lr_critic
 
     # ---------- 策略 ----------
 
@@ -337,7 +385,7 @@ class PPOAgent:
         state_t = torch.FloatTensor(state).unsqueeze(0).to(self.device)
         with torch.no_grad():
             mean, std = self.actor(state_t)
-            value = self.critic(state_t)
+            value = self.critic(self._critic_in(state_t))
             f, mask = self._feats_tensor(feats, mask)
 
             if self.action_dist == 'categorical':
@@ -374,7 +422,7 @@ class PPOAgent:
         state_t = torch.FloatTensor(state).unsqueeze(0).to(self.device)
         with torch.no_grad():
             mean, std = self.actor(state_t)
-            value = self.critic(state_t)
+            value = self.critic(self._critic_in(state_t))
             if deterministic:
                 action = mean
                 log_prob = torch.zeros(1, device=self.device)
@@ -498,7 +546,7 @@ class PPOAgent:
                 surr2 = torch.clamp(ratio, 1 - self.clip_eps, 1 + self.clip_eps) * mb_adv
                 actor_loss = -torch.min(surr1, surr2).mean() - self.entropy_coef * entropy
 
-                v = self.critic(mb_states).squeeze(-1)
+                v = self.critic(self._critic_in(mb_states)).squeeze(-1)
                 # 论文式(23)：Huber loss + 价值裁剪
                 v_clipped = mb_old_v + torch.clamp(v - mb_old_v, -self.clip_eps, self.clip_eps)
                 critic_loss = torch.max(
@@ -946,6 +994,19 @@ def train(max_episodes=None):
     last_losses = {}
 
     for episode in range(max_episodes):
+        # 论文补充材料 Section D：
+        #   (2) 学习率线性递减 5e-5 -> 2.5e-5 -> 1e-5（三点，按进度分段插值）
+        #   (5) 每 100 集重抽一次 critic 的噪声向量（式(24)）
+        if STRICT:
+            prog = episode / max(max_episodes - 1, 1)
+            lr_a, lr_b, lr_c = LR_SCHEDULE
+            lr = (lr_a + (lr_b - lr_a) * (prog / 0.5) if prog < 0.5
+                  else lr_b + (lr_c - lr_b) * ((prog - 0.5) / 0.5))
+            for ag in agents.values():
+                ag.set_lr(lr, lr)
+        for ag in agents.values():
+            ag.resample_noise(episode)
+
         set_norm_training(True)      # 滚动更新状态 Z-Score 统计量
         ttc, n_dec, tb, mb, ab, info = collect_episode(
             task_agent, machine_agent, agv_agent, seed=episode, training=True)

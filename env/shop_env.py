@@ -11,6 +11,34 @@ from env.machine import Machine
 from env.agv import AGV
 
 
+# ============ 论文实测运输时间矩阵（补充材料 Section I / Table S-Ⅷ）============
+# 位置编号语义：1~20 = 机器，21 = 原材料区，22 = 成品区，23 = AGV 区（0-based 存）
+TRANSPORT_LOC_INDEX = {'raw_material': 20, 'finished': 21, 'agv_area': 22}
+for _k in range(20):
+    TRANSPORT_LOC_INDEX[f'machine_{_k}'] = _k
+
+_TMATRIX_CACHE = {}
+
+
+def load_transport_matrix(path):
+    """惰性加载并按路径缓存；文件缺失或形状不符时返回 None（调用方回退近似）"""
+    if not path:
+        return None
+    if path in _TMATRIX_CACHE:
+        return _TMATRIX_CACHE[path]
+    mat = None
+    try:
+        import numpy as np
+        if os.path.isfile(path):
+            m = np.load(path)
+            if m.shape == (23, 23):
+                mat = m
+    except Exception:
+        mat = None
+    _TMATRIX_CACHE[path] = mat
+    return mat
+
+
 class ShopEnv:
     def __init__(self, cfg=None, seed=None):
         self.cfg = cfg if cfg else self._default_config()
@@ -99,19 +127,40 @@ class ShopEnv:
                 dmax = max(dmax, d)
         return dmin, dmax
 
+    def _matrix_transport(self, loc_from, loc_to):
+        """查论文 Table S-Ⅷ 的实测运输时间（秒）；未启用/不可用时返回 None"""
+        if not getattr(self.cfg, 'USE_TRANSPORT_MATRIX', False):
+            return None
+        mat = load_transport_matrix(
+            getattr(self.cfg, 'TRANSPORT_MATRIX_PATH', None))
+        if mat is None:
+            return None
+        i = TRANSPORT_LOC_INDEX.get(loc_from)
+        j = TRANSPORT_LOC_INDEX.get(loc_to)
+        if i is None or j is None:
+            return None
+        return float(mat[i, j])
+
     def leg_transport(self, loc_from, loc_to):
-        """单段运输时间 t(L1,L2)（min），落在论文给的 [17,204] 秒区间内"""
+        """单段运输时间 t(L1,L2)（min）
+
+        优先使用论文补充材料 Table S-Ⅷ 的**实测矩阵**（Plant Simulation 测得，
+        因单向环形通道而不对称，非对角 17~204 秒，对角 0）；
+        未启用时退回历史的"曼哈顿距离线性映射"近似。
+        """
         a_min = self.cfg.TRANSPORT_TIME_MIN_SEC
         a_max = self.cfg.TRANSPORT_TIME_MAX_SEC
-        if loc_from == loc_to:
-            t_sec = a_min
-        else:
-            p1 = self.layout.get(loc_from, self.layout["agv_area"])
-            p2 = self.layout.get(loc_to, self.layout["agv_area"])
-            d = abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])
-            span = max(self._d_max - self._d_min, 1e-9)
-            frac = min(max((d - self._d_min) / span, 0.0), 1.0)
-            t_sec = a_min + frac * (a_max - a_min)
+        t_sec = self._matrix_transport(loc_from, loc_to)
+        if t_sec is None:
+            if loc_from == loc_to:
+                t_sec = a_min
+            else:
+                p1 = self.layout.get(loc_from, self.layout["agv_area"])
+                p2 = self.layout.get(loc_to, self.layout["agv_area"])
+                d = abs(p1[0] - p2[0]) + abs(p1[1] - p2[1])
+                span = max(self._d_max - self._d_min, 1e-9)
+                frac = min(max((d - self._d_min) / span, 0.0), 1.0)
+                t_sec = a_min + frac * (a_max - a_min)
         # 论文：模糊运输时间——波动概率约 10%、幅度 [0,10%]（IV-B 4)）
         if (self._disruption_on('transport')
                 and random.random() < getattr(self.cfg, 'TRANSPORT_VARIANCE_PROB', 0.1)):

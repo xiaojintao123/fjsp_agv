@@ -18,7 +18,8 @@ sys.path.insert(0, '.')
 import numpy as np
 from env.shop_env import ShopEnv
 from agent.state_action import (
-    decode_task_action, decode_machine_action, decode_agv_action)
+    decode_task_action, decode_machine_action, decode_agv_action,
+    task_candidate_mask)
 
 # 调整项开关用的 raw 值：sigmoid(∓12)≈1 / 6.1e-6
 ADJ_OFF = -12.0          # 关闭：该项不参与打分
@@ -62,7 +63,8 @@ class CompositePDR:
     """
 
     def __init__(self, task_weights=None, machine_weights=None, agv_weights=None,
-                 adj=((ADJ_OFF, ADJ_OFF), ADJ_OFF, ADJ_OFF)):
+                 adj=((ADJ_OFF, ADJ_OFF), ADJ_OFF, ADJ_OFF), wspt=False):
+        self.wspt = bool(wspt)     # R8 专用：WSPT 无法用 5 列线性表达，走独立打分
         if task_weights is None:
             task_weights = np.array([0.2, 0.2, 0.2, 0.3, 0.1])
         self.task_weights = np.asarray(task_weights, dtype=np.float64)
@@ -79,8 +81,40 @@ class CompositePDR:
         self.adj = tuple(adj)
 
     def decide_task(self, env):
-        """任务选择：交给 decode_task_action（与 DRL 同一路径）"""
+        """任务选择：交给 decode_task_action（与 DRL 同一路径）
+
+        R8（WSPT）例外：WSPT = 加权最短加工时间，不在 DRL 的 5 个任务 PDR 里，
+        无法用线性权重表达，改走独立的 WSPT 打分（见 _decide_task_wspt）。
+        """
+        if self.wspt:
+            return self._decide_task_wspt(env)
         return decode_task_action(self.raw_task, env)
+
+    def _decide_task_wspt(self, env):
+        """WSPT：优先级 = 工件权重 / 该任务对应工序的加工时间，越大越优先
+
+        工序加工时间取 operation['processing_time']（该工序在各候选机器上的均值；
+        未分配机器时这是唯一可用估计）。论文只给出"weighted shortest processing
+        time"这一句，未细化到按机器取值，故此处按均值实现并在此显式声明。
+        """
+        # ⚠️ 必须和 decode_task_action 一样**只用有效候选**（掩码过滤）。否则会选到
+        #    "工件还没就绪"的任务，AGV 被占住干等，TTC 直接爆掉（实测 178k vs 15k）。
+        mask = task_candidate_mask(env)
+        best_i, best_v = 0, -float('inf')
+        for i, t in enumerate(env.task_pool):
+            if i < len(mask) and mask[i] <= 0:
+                continue
+            job = t['job']
+            ops = getattr(job, 'operations', None)
+            if not ops:
+                continue
+            idx = int(t.get('op_idx', 0) or 0)
+            op = ops[idx] if 0 <= idx < len(ops) else ops[-1]
+            p = max(float(op.get('processing_time') or 1.0), 1e-9)
+            v = float(getattr(job, 'weight', 1.0)) / p
+            if v > best_v:
+                best_i, best_v = i, v
+        return best_i
 
     def decide_machine(self, env, task):
         """机器选择：交给 decode_machine_action（与 DRL 同一路径）"""
@@ -115,17 +149,29 @@ class CompositePDR:
 #   w_ts    -> SEAT（剩余总工时越小越优先）
 #   w_ready -> 取料就绪延迟越小越优先（'transport_done' 协议下必需，见 R11~R13）
 _OFF2 = (ADJ_OFF, ADJ_OFF)
+# ============ R1~R10：按论文补充材料 Section E-1 的**原始顺序**重排 ============
+# 原文（supp1 第 58 行）：
+#   (1) BEWT+SCTM+SCTA (2) BEWT+SCTM+SCPT (3) LWKR+SCTM+SCPT (4) CR+SCTM+SCTA
+#   (5) CR+SCTM+SCPT   (6) EDD+SCTM+SCTA  (7) EDD+SCTM+SCPT  (8) WSPT+SCTM+SCPT
+#   (9) S/RT+SCTM+SCTA (10) S/RT+SCTM+SCPT
+# ⚠️ 旧实现的 R1~R10 与论文**不是同一组规则**（如旧 R4=LWKR+SCTM+SPUT、
+#    旧 R8=LWKR+SDPT+SCPT、旧 R10=全均衡等权），因此此前用旧编号算出的
+#    Table IV / Fig.7 对比数字**必须全部重算**，不能直接引用。
 RULE_COMBOS = [
-    ([0, 0, 0, 1, 0], [0, 0, 1], [0, 0, 1], _OFF2),      # R1  EDD  + SCTM + SCPT
-    ([0, 0, 0, 1, 0], [0, 0, 1], [0, 1, 0], _OFF2),      # R2  EDD  + SCTM + SCTA
+    ([1, 0, 0, 0, 0], [0, 0, 1], [0, 1, 0], _OFF2),      # R1  BEWT + SCTM + SCTA
+    ([1, 0, 0, 0, 0], [0, 0, 1], [0, 0, 1], _OFF2),      # R2  BEWT + SCTM + SCPT
     ([0, 1, 0, 0, 0], [0, 0, 1], [0, 0, 1], _OFF2),      # R3  LWKR + SCTM + SCPT
-    ([0, 1, 0, 0, 0], [0, 0, 1], [1, 0, 0], _OFF2),      # R4  LWKR + SCTM + SPUT
-    ([0, 0, 1, 0, 0], [0, 0, 1], [0, 1, 0], _OFF2),      # R5  CR   + SCTM + SCTA
-    ([0, 0, 0, 0, 1], [0, 0, 1], [0, 0, 1], _OFF2),      # R6  S/RT + SCTM + SCPT
-    ([1, 0, 0, 0, 0], [0, 0, 1], [0, 0, 1], _OFF2),      # R7  BEWT + SCTM + SCPT
-    ([0, 1, 0, 0, 0], [0, 1, 0], [0, 0, 1], _OFF2),      # R8  LWKR + SDPT + SCPT
-    ([0, 0, 0, 1, 0], [0, 1, 0], [0, 1, 0], _OFF2),      # R9  EDD  + SDPT + SCTA
-    ([.2, .2, .2, .2, .2], [1 / 3] * 3, [1 / 3] * 3, _OFF2),   # R10 全均衡
+    ([0, 0, 1, 0, 0], [0, 0, 1], [0, 1, 0], _OFF2),      # R4  CR   + SCTM + SCTA
+    ([0, 0, 1, 0, 0], [0, 0, 1], [0, 0, 1], _OFF2),      # R5  CR   + SCTM + SCPT
+    ([0, 0, 0, 1, 0], [0, 0, 1], [0, 1, 0], _OFF2),      # R6  EDD  + SCTM + SCTA
+    ([0, 0, 0, 1, 0], [0, 0, 1], [0, 0, 1], _OFF2),      # R7  EDD  + SCTM + SCPT
+    # R8  WSPT + SCTM + SCPT —— ⚠️ WSPT（加权最短加工时间）**不在** DRL 的 5 个任务
+    # PDR（BEWT/LWKR/CR/EDD/S/RT）里，无法用现有动作空间线性表达。此处保留槽位
+    # 但用 wspt=True 走独立的 WSPT 打分（不经 decode_task_action）。若该实现与你
+    # 需要的口径不符，请以 wspt 分支为准修改，**不要**用第五个 0/1 权重近似替代。
+    ([0, 0, 0, 0, 0], [0, 0, 1], [0, 0, 1], _OFF2),      # R8  WSPT + SCTM + SCPT
+    ([0, 0, 0, 0, 1], [0, 0, 1], [0, 1, 0], _OFF2),      # R9  S/RT + SCTM + SCTA
+    ([0, 0, 0, 0, 1], [0, 0, 1], [0, 0, 1], _OFF2),      # R10 S/RT + SCTM + SCPT
     # ---- R11~R13：追加的就绪感知基线（论文口径之外的补充，用于新协议下的公平对比）
     #
     # ⚠️ 口径说明（TASK_CANDIDATES_READY_ONLY=True，即当前默认）：
@@ -148,8 +194,9 @@ def generate_composite_pdrs():
     return [CompositePDR(task_weights=np.array(tw, dtype=float),
                          machine_weights=np.array(mw, dtype=float),
                          agv_weights=np.array(aw, dtype=float),
-                         adj=(task_adj, ADJ_OFF, ADJ_OFF))
-            for tw, mw, aw, task_adj in RULE_COMBOS]
+                         adj=(task_adj, ADJ_OFF, ADJ_OFF),
+                         wspt=(idx == 7))      # idx 7 == R8（WSPT）
+            for idx, (tw, mw, aw, task_adj) in enumerate(RULE_COMBOS)]
 
 
 def generate_single_pdrs():

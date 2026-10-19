@@ -692,6 +692,18 @@ def decode_weights(raw_weights, k_pdr, role=None):
         w = (1.0 / (1.0 + np.exp(-raw[:k_pdr]))) if sig_pdr else raw[:k_pdr].copy()
         # 调整权重 w_TS/w_MS/w_AS：论文里都是原值（式(19)(20)、Alg.1 line 9/16）
         w_adj = (1.0 / (1.0 + np.exp(-raw[k_pdr:]))) if scope == 'all' else raw[k_pdr:].copy()
+    # 论文补充材料 Section D(7)：wTS/wMS/wAS = 5/1/5 是**固定超参**，不由网络学习。
+    # 必须与 train_mappo.candidate_logits 的 W_ADJ_FIXED 分支严格同值，
+    # 否则 numpy 解码与 torch 采样分布会分叉。任务头的第 2 列是本项目自创的
+    # READY（论文 Table II 无此特征），这里保持 0 使其完全失效。
+    try:
+        import config as _cfg
+        if getattr(_cfg, 'W_ADJ_FIXED', False) and w_adj.size:
+            w_adj = np.zeros_like(w_adj)
+            w_adj[0] = float(_cfg.W_ADJ_VALUES.get(role, 0.0))
+    except Exception:
+        pass
+
     normalize = not ablated('nonorm')
 
     if role is not None and ablated(ROLE_ABLATION_NAME.get(role, '')):

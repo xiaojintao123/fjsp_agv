@@ -96,15 +96,55 @@ WEIGHT_PROBS = [0.2, 0.6, 0.2]
 #        与评价指标 min TTC 完全同向；
 #   2 -> 论文口径（含机器空闲项）。但本环境实测该项与目标**反相关**：
 #        最好的规则(R9, TTC=5126)空闲罚最大、很差规则(EDD+SCTM)空闲罚最小。
-ALPHA_IDLE = float(os.environ.get('MAPPO_ALPHA_IDLE', '2.0'))
+ALPHA_IDLE = float(os.environ.get(
+    'MAPPO_ALPHA_IDLE',
+    '10.0' if os.environ.get('MAPPO_STRICT', '0') == '1' else '2.0'))
 
 # ============ 训练配置 ============
 MAX_EPISODES = 1500
 GAMMA = 0.99
 GAE_LAMBDA = 0.95
-LR_ACTOR = 3e-4
-LR_CRITIC = 1e-3
+# 学习率。论文补充材料 Section D 的随机搜索结果：
+#   "Learning rate (linear decrease): 5e-5-2.5e-5-1e-5"
+# 即训练全程线性递减 5e-5 -> 2.5e-5 -> 1e-5。用 MAPPO_STRICT=1 时启用递减；
+# 不启用时保持恒定值（项目历史值 3e-4 / 1e-3）。
+LR_ACTOR = float(os.environ.get('MAPPO_LR_ACTOR', '3e-4'))
+LR_CRITIC = float(os.environ.get('MAPPO_LR_CRITIC', '1e-3'))
+# 论文学习率三点（起/中/末），按 episode 进度线性插值
+LR_SCHEDULE = (5e-5, 2.5e-5, 1e-5)
 CLIP_EPS = 0.2
+
+# ---- 论文补充材料 Section D 的其余超参（MAPPO_STRICT=1 时启用）----
+# (1) 网络结构 Input-128-64-64-Output  (4) 熵系数 σ=0.01
+# (3) MUC- minibatch - 复用次数: 6400-512-8   (5) 噪声向量长度 10
+# (7) wTS/wMS/wAS = 5/1/5（固定超参）        (8) α = 10
+STRICT = os.environ.get('MAPPO_STRICT', '0') == '1'
+NET_HIDDEN = [128, 64, 64] if STRICT else [128, 128]
+
+# 运输时间矩阵（论文补充材料 Section I / Table S-Ⅷ，23x23，单位秒）。
+# 位置语义：1~20 机器、21 原材料区、22 成品区、23 AGV 区。
+# 论文的矩阵实测自 Tecnomatix Plant Simulation，且因"车间外围是顺时针单向通道"
+# 而**不对称**（解析后非对角最小 17、最大 204，与正文完全一致）。
+# 关闭时退回历史的"曼哈顿距离线性映射"近似（旧产物用这条路径，保持不变）。
+USE_TRANSPORT_MATRIX = os.environ.get(
+    'MAPPO_USE_TMATRIX', '1' if STRICT else '0') == '1'
+TRANSPORT_MATRIX_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), 'data', 'transport_matrix_23.npy')
+ENTROPY_COEF = float(os.environ.get('MAPPO_ENTROPY_COEF',
+                                    '0.01' if STRICT else '0.0'))
+MEMORY_SIZE = int(os.environ.get('MAPPO_MUC', '6400' if STRICT else '4096'))
+BATCH_SIZE = int(os.environ.get('MAPPO_BATCH', '512' if STRICT else '256'))
+UPDATE_EPOCHS = int(os.environ.get('MAPPO_REUSE', '8' if STRICT else '10'))
+# 式(24)：critic 输入末尾拼接长度 NOISE_LEN 的 N(0,ε²) 噪声向量，每
+# NOISE_EVERY 个 episode 重抽一次（论文：随机生成一次并保持 100 集不变）。
+NOISE_LEN = int(os.environ.get('MAPPO_NOISE_LEN', '10' if STRICT else '0'))
+NOISE_EPS = float(os.environ.get('MAPPO_NOISE_EPS', '1.0'))
+NOISE_EVERY = int(os.environ.get('MAPPO_NOISE_EVERY', '100'))
+# 调整权重是"固定超参"还是"由 actor 学习"。补充材料把 wTS/wMS/wAS=5/1/5 列在
+# 超参表里（Section D 第 (7) 条），与"actor 输出"的读法冲突；论文 Table III 又
+# 把它们当作可消融项。这里按补充材料取固定值，保留 learned 选项以便对照。
+W_ADJ_FIXED = STRICT
+W_ADJ_VALUES = {'task': 5.0, 'machine': 1.0, 'agv': 5.0}
 # 策略熵系数 σ。**论文式(21) 的目标函数里本来就有 σ·S[π(o;θ)] 这一项**，σ 由
 # 随机搜索调参（其取值在补充材料的超参表里，正文未给），所以 σ>0 是论文口径、
 # σ=0 反而是本仓库的历史设定的偏离。
@@ -115,10 +155,9 @@ CLIP_EPS = 0.2
 #     调整"的能力在数值上消失，Table III 的 Sigmoid 列也因此变成非物理数字。
 #   σ=0.01：常见取值，用于抑制这种塌缩；同时会与 ACTION_LOGIT_SCALE 争夺探索强度。
 # 训练脚本可用 --entropy-coef 覆盖。
-ENTROPY_COEF = 0.0
-MEMORY_SIZE = 4096             # MUC：累积这么多 transition 才更新一次（论文Algorithm 3 line 25）
-BATCH_SIZE = 256
-UPDATE_EPOCHS = 10
+# 取值见上方 STRICT 块：strict 时 σ=0.01 / MUC=6400 / bs=512 / 复用 8（论文补充材料
+# Section D 第 (3)(4) 条），否则保持历史值 0.0 / 4096 / 256 / 10。
+# （此处不再重复赋值，避免覆盖上面的 STRICT 计算。）
 
 # 优势估计方式：'gae' = 论文的 per-decision GAE；'episode' = 每集一条 MC 优势。
 # 实测 'gae' 下策略梯度在独立两半 batch 上 cos ≈ 0（即方向基本随机，训练不动），
@@ -204,7 +243,10 @@ BREAKDOWN_STATE = os.environ.get('MAPPO_BREAKDOWN_STATE', '0').strip() not in (
 #     采样，然后 argmax 解码。保留它只为消融对照：实测在权重空间采样几乎不改变
 #     argmax（task 翻转 0.5% / machine 8.8% / agv 0.0%），
 #     即 (a-μ) 对"被执行的动作"几乎没有影响，梯度方向基本是随机方向。
-ACTION_DIST = 'categorical'
+# 论文 Section IV-F 的原始做法是 'gaussian'（权重空间 Normal(μ, σ=1) 采样后 argmax
+# 解码）。本仓库默认用 'categorical'（候选上的 Categorical），因为实测高斯采样下
+# (a-μ) 对被执行动作几乎无影响、梯度近似随机。可用 MAPPO_ACTION_DIST 切回论文做法。
+ACTION_DIST = os.environ.get('MAPPO_ACTION_DIST', 'categorical')
 
 # 候选最终分数的聚合方式（env 覆盖：MAPPO_SCORE_AGG）
 #   'minmax'（旧行为）：final = minmax_c(Σ_k w_k·S_k) + Σ_j w_j·adj_j

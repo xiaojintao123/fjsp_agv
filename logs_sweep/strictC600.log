@@ -1,0 +1,13 @@
+=== 口径训练：paper  episodes=600  tag=paper600_strictC600 ===
+  SCORE_AGG                    = minmax
+  SIGMOID_SCOPE                = task_only
+  TASK_CANDIDATES_READY_ONLY   = False
+  REQUIRE_READY_TASK           = False
+  TASK_RELEASE_MOMENT          = transport_done
+  BREAKDOWN_STATE              = False
+  SEAT_MODE                    = remaining
+  扰动事件                         = 关（无扰动口径）
+  ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
+  周期评估(挑最优)                    = 每 50 ep 用 4 个实例 [独立选点集] seeds=[11000, 11001, 11002, 11003]，最优另存 models_<tag>/best/
+  模型目录 models_paper600_strictC600   日志目录 logs_paper600_strictC600
+
