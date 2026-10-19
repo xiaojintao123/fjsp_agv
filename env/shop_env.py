@@ -406,7 +406,12 @@ class ShopEnv:
         注意：不能进一步提前到"运输任务被指派时"释放 —— 实测那样每个工件会同时
         挂 2 段在途运输，AGV 队列被"工件还没准备好"的任务毒住，TTC 直接爆 44 倍。
         """
-        if job.assigned_count == 0 and not job.pending_released:
+        # 论文补充材料 B 节："when the job only has one task that has been
+        # assigned an AGV but is not finished, it releases its next task"
+        #   -> 允许在途未完成数达到 1 时释放下一段（config.TASK_RELEASE_MAX_INFLIGHT）。
+        # 历史实现是 == 0（即必须等前一段彻底完成），比论文晚一个任务。
+        _max_inflight = int(getattr(self.cfg, 'TASK_RELEASE_MAX_INFLIGHT', 0))
+        if job.assigned_count <= _max_inflight and not job.pending_released:
             self._release_next_task(job)
 
     def _machine_by_loc(self, loc):

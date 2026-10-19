@@ -810,14 +810,32 @@ def task_candidate_features(env):
         return None
 
     pdr = score_pdr_tasks(env)                                   # [n,5]，越大越好
-    if seat_mode() == 'wait':
-        # EATP = "还要等多久才能在取料点真正取到这个工件"。就绪任务为 0，
-        # 未就绪任务为正 —— 这才是 SEAT 该编码的量，也是论文给 SEAT 的理由
-        # （池里有未就绪任务、选中会让 AGV 干等）。见 config.SEAT_MODE。
+    mode = seat_mode()
+    if mode == 'eatp':
+        # 论文式(6)：EATP_g = Σ(剩余运输时间) + Σ(剩余加工时间)
+        #   · 加工侧：工件在取料点就绪还需多久（env._job_ready_time − now）
+        #   · 运输侧：从工件当前所在位置到本任务取料点的一段运输时间 t(L1,L2)
+        # 两项相加即"取到这个工件还要等多久"，就绪任务≈0，未就绪任务为正。
+        rows = []
+        for t in env.task_pool:
+            job = t["job"]
+            wait = max(0.0, env._job_ready_time(job, t) - env.current_time)
+            trans = 0.0
+            src = t.get("from")
+            if src and getattr(job, "location", None) not in (None, src):
+                try:
+                    trans = max(0.0, env.leg_transport(job.location, src))
+                except Exception:
+                    trans = 0.0
+            rows.append(wait + trans)
+        eatps = np.array(rows, dtype=np.float64)
+    elif mode == 'wait':
+        # 只含加工侧的中间口径（保留用于对照，不是论文口径）
         eatps = np.array([max(0.0, env._job_ready_time(t["job"], t)
                               - env.current_time) for t in env.task_pool],
                          dtype=np.float64)
     else:
+        # 历史口径：整件剩余总工时（**不是**论文式(6)，仅用于复现旧结果）
         eatps = np.array([t["job"].remaining_processing_time for t in env.task_pool],
                          dtype=np.float64)
     seat = _minmax(eatps, larger_better=False)                   # SEAT：EATP 越小越好

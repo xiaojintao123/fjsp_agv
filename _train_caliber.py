@@ -79,7 +79,7 @@ ap.add_argument('--require-ready', type=int, default=None, choices=[0, 1],
                 help='覆盖决策点门控：1=池里没有可立即取料的任务时不算决策点（AGV '
                      '保持空闲，避免被派去干等）；0=论文口径（无就绪任务也派车）。'
                      '候选集放开 + 门控保留 = 折中口径：SEAT 有意义，又没有结构性惩罚')
-ap.add_argument('--seat-mode', default=None, choices=['remaining', 'wait'],
+ap.add_argument('--seat-mode', default=None, choices=['remaining', 'wait', 'eatp'],
                 help="SEAT 列取什么量：remaining（默认，旧行为）= 整件剩余总工时，"
                      "实测表达不出'避开未就绪任务'；wait = env._job_ready_time 与当前"
                      "时刻之差，即'还要等多久才能取料'，才是论文给 SEAT 的那个量")

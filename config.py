@@ -130,6 +130,15 @@ USE_TRANSPORT_MATRIX = os.environ.get(
     'MAPPO_USE_TMATRIX', '1' if STRICT else '0') == '1'
 TRANSPORT_MATRIX_PATH = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), 'data', 'transport_matrix_23.npy')
+
+# 任务释放规则（论文补充材料 B 节原文）：
+#   "when the job only has one task that has been assigned an AGV but is not
+#    finished, it releases its next task"
+# 即：当该工件存在**1 个**已指派未完成的运输任务时，就释放下一段运输任务。
+# 历史实现是"0 个在途才释放"，比论文晚一个任务，池中几乎没有"未就绪任务"，
+# SEAT 因而退化。strict 下取 1（论文口径），否则保持 0。
+TASK_RELEASE_MAX_INFLIGHT = int(os.environ.get(
+    'MAPPO_RELEASE_INFLIGHT', '1' if STRICT else '0'))
 ENTROPY_COEF = float(os.environ.get('MAPPO_ENTROPY_COEF',
                                     '0.01' if STRICT else '0.0'))
 MEMORY_SIZE = int(os.environ.get('MAPPO_MUC', '6400' if STRICT else '4096'))
@@ -408,7 +417,9 @@ SIGMOID_SCOPE = os.environ.get('MAPPO_SIGMOID_SCOPE', 'all')
 #       "还要等多久才能取料"，SEAT 才具备论文声称的能力。
 # 默认保持 'remaining'：旧口径（ready_only=True）下该列仍在变化、可能影响既有
 # 结论，所以新口径只在新实验里显式开启，已达标的产物不受影响。
-SEAT_MODE = os.environ.get('MAPPO_SEAT_MODE', 'remaining')
+SEAT_MODE = os.environ.get(
+    'MAPPO_SEAT_MODE',
+    'eatp' if os.environ.get('MAPPO_STRICT', '0') == '1' else 'remaining')
 
 
 def apply_paper_caliber(score_agg='minmax', sigmoid_scope='task_only',

@@ -5,9 +5,13 @@
   REQUIRE_READY_TASK           = False
   TASK_RELEASE_MOMENT          = transport_done
   BREAKDOWN_STATE              = False
-  SEAT_MODE                    = remaining
+  SEAT_MODE                    = eatp
   扰动事件                         = 关（无扰动口径）
   ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
   周期评估(挑最优)                    = 每 50 ep 用 4 个实例 [独立选点集] seeds=[11000, 11001, 11002, 11003]，最优另存 models_<tag>/best/
   模型目录 models_paper600_strictG600   日志目录 logs_paper600_strictG600
 
+  ep   10/600  TTC近10平均=    56862  最佳=    26937  决策=1393  更新=1  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   20/600  TTC近10平均=    48786  最佳=    26937  决策=1625  更新=3  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   30/600  TTC近10平均=    50946  最佳=    26937  决策=1489  更新=5  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   40/600  TTC近10平均=    45988  最佳=    23454  决策=1146  更新=7  策略熵(task/machine/agv)=9.93/5.68/5.68
