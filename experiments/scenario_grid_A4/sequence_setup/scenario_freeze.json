@@ -1,0 +1,99 @@
+{
+  "protocol_sha256": "00fb1935247b9667f6751591625b3ce70c9aef1509cb42dedf31f46cca690069",
+  "groups": [
+    {
+      "split": "development",
+      "cell": "12_tight_events",
+      "course": 165,
+      "goal": 1,
+      "accepted": [
+        {
+          "seed": 380300,
+          "failure": null,
+          "path": "banks/development/12_tight_events/165/380300",
+          "sha256": {
+            "case.json": "73d12f0c69dda09201a60ef4585e8d63534a430fea249e60b6339855f439710f",
+            "reference_380300.jsonl.gz": "414a21b889ab6ac67d397f6c7768363501a5c7d84dd2d1bdb715b5ec4fb445f0",
+            "witness.jsonl.gz": "6e7c03810e9e5358a1da3c202c08de65f64f4125c817e1c2809496e8e86b7de3",
+            "witness_setup.jsonl.gz": "97e67c370f75237cb904fdc645c1eb2c779a743373c459165c2a5150d81e9424"
+          }
+        }
+      ],
+      "rejected": [],
+      "complete": true,
+      "group": {
+        "id": "12",
+        "load": 12,
+        "case_seeds": [
+          380300,
+          380399
+        ],
+        "sample_seed": 319901,
+        "target_sites": 4
+      }
+    },
+    {
+      "split": "development",
+      "cell": "24_tight_events",
+      "course": 165,
+      "goal": 1,
+      "accepted": [
+        {
+          "seed": 380400,
+          "failure": null,
+          "path": "banks/development/24_tight_events/165/380400",
+          "sha256": {
+            "case.json": "482cc0fb2ab5780b30e77c0a432c3eb1e0d9f5e67c26a78e10f529a9b92170d8",
+            "reference_380400.jsonl.gz": "ace2404f81dba1d75c7c388f640b87b763ce66cab485292cd92affc45a290d80",
+            "witness.jsonl.gz": "47bbef33b711baa8a5cd75e3d1cb985d89f8897eebe9197c5d94db162d83b242",
+            "witness_setup.jsonl.gz": "845ab6be354668a76794a6f34985563b37dc4411113bae39515cff8197c716e9"
+          }
+        }
+      ],
+      "rejected": [],
+      "complete": true,
+      "group": {
+        "id": "24a",
+        "load": 24,
+        "case_seeds": [
+          380400,
+          380499
+        ],
+        "sample_seed": 319902,
+        "target_sites": 8
+      }
+    },
+    {
+      "split": "development",
+      "cell": "24_tight_events",
+      "course": 165,
+      "goal": 1,
+      "accepted": [
+        {
+          "seed": 380500,
+          "failure": null,
+          "path": "banks/development/24_tight_events/165/380500",
+          "sha256": {
+            "case.json": "8e30d515bd2e22afcde73b605da5f90ffd98ed00deaa4fa595d45a09b5ca0213",
+            "reference_380500.jsonl.gz": "a12cf9ffae8adce01dbff3592920f2ebb66943f44cb8efd1b7eaf75e45428dfb",
+            "witness.jsonl.gz": "03a4edd205e0143222194cb27cca78fbf07da4b62ab872ea2fb11263285ab514",
+            "witness_setup.jsonl.gz": "77b7ce788ee2389948a2b1443f9637dc0a71c70f72edf588a50fb0279cd17196"
+          }
+        }
+      ],
+      "rejected": [],
+      "complete": true,
+      "group": {
+        "id": "24b",
+        "load": 24,
+        "case_seeds": [
+          380500,
+          380599
+        ],
+        "sample_seed": 319903,
+        "target_sites": 8
+      }
+    }
+  ],
+  "complete": true
+}

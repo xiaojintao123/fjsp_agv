@@ -1,0 +1,22 @@
+{
+  "experiment": "B0_fix_A5_witness_node_cutoffs",
+  "cases": [380300, 380400, 380500],
+  "rules": ["R0", "EDD", "N3", "WSPT"],
+  "node_revision": "Set each existing model/milestone cutoff to the completion time of its last required product in the frozen A5 neutral witness. Retain all target quantities, original order promises, resource counts and event times.",
+  "admission": "All three revised cases must pass the original A5 simulator resource and setup audit, exactly replay the archived witness trace and have zero milestone shortfall before any frontier search.",
+  "annealing": {
+    "starts": ["EDD", "R0"],
+    "proposals_per_start": 300,
+    "seed_per_case": "Use the frozen case seed for both starts, identical to B0.",
+    "node_penalty": 1000000,
+    "start_temperature": 10000,
+    "end_temperature": 100,
+    "move": "Reuse the B0 M9-based rule unchanged.",
+    "infeasibility": "Temporary infeasible walk states may guide the B0 search. Only audited zero-shortfall schedules enter the feasible archive.",
+    "extra_repair_rollouts": 0
+  },
+  "headroom_ratio": 0.90,
+  "approx_equal_relative_tolerance": 0.03,
+  "training_authorized": false,
+  "formal_test_access": false
+}

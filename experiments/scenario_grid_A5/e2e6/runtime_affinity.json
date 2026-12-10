@@ -1,0 +1,22 @@
+[
+  {
+    "pid": 12672,
+    "previous_mask": 65536,
+    "current_mask": 4
+  },
+  {
+    "pid": 34332,
+    "previous_mask": 131072,
+    "current_mask": 64
+  },
+  {
+    "pid": 31256,
+    "previous_mask": 262144,
+    "current_mask": 256
+  },
+  {
+    "pid": 34892,
+    "previous_mask": 1048576,
+    "current_mask": 1024
+  }
+]

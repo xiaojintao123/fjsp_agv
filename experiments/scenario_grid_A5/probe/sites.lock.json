@@ -1,0 +1,456 @@
+{
+  "scenario_freeze_sha256": "518b7ceebf4be3812e046184455bc801646493dbb818c317c5ce963fba81ae99",
+  "sites": [
+    [
+      {
+        "time": 3488.0,
+        "dispatch": 1476,
+        "high": "O002/u2/GX127:1",
+        "low": "O010/u1/GX073:1",
+        "risk_gap": 964.7999999999995,
+        "equipment": "设备4",
+        "unit": 0,
+        "last_model": "X4",
+        "high_model": "X4",
+        "low_model": "X2",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 5,
+        "ordinal": 0,
+        "load": 12,
+        "case_seed": 380300,
+        "event_seeds": [
+          319000,
+          319001,
+          319002
+        ]
+      },
+      {
+        "time": 3445.0,
+        "dispatch": 1455,
+        "high": "O007/u1/GX001:1",
+        "low": "O001/u1/GX013:1",
+        "risk_gap": 2612.0,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X2",
+        "high_model": "X3",
+        "low_model": "X2",
+        "high_setup_minutes": 30,
+        "low_setup_minutes": 0,
+        "ordinal": 1,
+        "load": 12,
+        "case_seed": 380300,
+        "event_seeds": [
+          319003,
+          319004,
+          319005
+        ]
+      },
+      {
+        "time": 2570.0,
+        "dispatch": 1063,
+        "high": "O005/u1/GX029:1",
+        "low": "O001/u1/GX013:1",
+        "risk_gap": 4764.549999999999,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X1",
+        "high_model": "X1",
+        "low_model": "X2",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 2,
+        "load": 12,
+        "case_seed": 380300,
+        "event_seeds": [
+          319006,
+          319007,
+          319008
+        ]
+      },
+      {
+        "time": 882.0,
+        "dispatch": 237,
+        "high": "O008/u2/GX038:1",
+        "low": "O001/u1/GX013:1",
+        "risk_gap": 8394.6,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X2",
+        "high_model": "X1",
+        "low_model": "X2",
+        "high_setup_minutes": 30,
+        "low_setup_minutes": 0,
+        "ordinal": 3,
+        "load": 12,
+        "case_seed": 380300,
+        "event_seeds": [
+          319009,
+          319010,
+          319011
+        ]
+      }
+    ],
+    [
+      {
+        "time": 1884.0,
+        "dispatch": 800,
+        "high": "O023/u2/GX114:1",
+        "low": "O007/u1/GX073:1",
+        "risk_gap": 738.4,
+        "equipment": "设备4",
+        "unit": 0,
+        "last_model": "X4",
+        "high_model": "X4",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 5,
+        "ordinal": 4,
+        "load": 24,
+        "case_seed": 380400,
+        "event_seeds": [
+          319012,
+          319013,
+          319014
+        ]
+      },
+      {
+        "time": 5128.0,
+        "dispatch": 2440,
+        "high": "O013/u2/GX045:1",
+        "low": "O001/u1/GX046:1",
+        "risk_gap": 2070.4000000000005,
+        "equipment": "设备2",
+        "unit": 1,
+        "last_model": "X3",
+        "high_model": "X3",
+        "low_model": "X1",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 20,
+        "ordinal": 5,
+        "load": 24,
+        "case_seed": 380400,
+        "event_seeds": [
+          319015,
+          319016,
+          319017
+        ]
+      },
+      {
+        "time": 4509.0,
+        "dispatch": 2146,
+        "high": "O017/u1/GX090:1",
+        "low": "O014/u1/GX073:1",
+        "risk_gap": 3145.949999999999,
+        "equipment": "设备4",
+        "unit": 0,
+        "last_model": "X1",
+        "high_model": "X1",
+        "low_model": "X2",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 5,
+        "ordinal": 6,
+        "load": 24,
+        "case_seed": 380400,
+        "event_seeds": [
+          319018,
+          319019,
+          319020
+        ]
+      },
+      {
+        "time": 6630.0,
+        "dispatch": 3164,
+        "high": "O009/u4/GX038:1",
+        "low": "O005/u1/GX001:1",
+        "risk_gap": 12450.599999999999,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X2",
+        "high_model": "X2",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 7,
+        "load": 24,
+        "case_seed": 380400,
+        "event_seeds": [
+          319021,
+          319022,
+          319023
+        ]
+      },
+      {
+        "time": 4818.0,
+        "dispatch": 2292,
+        "high": "O001/u2/GX038:1",
+        "low": "O005/u1/GX001:1",
+        "risk_gap": 15733.6,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X1",
+        "high_model": "X1",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 8,
+        "load": 24,
+        "case_seed": 380400,
+        "event_seeds": [
+          319024,
+          319025,
+          319026
+        ]
+      },
+      {
+        "time": 3338.0,
+        "dispatch": 1549,
+        "high": "O014/u2/GX038:1",
+        "low": "O005/u1/GX001:1",
+        "risk_gap": 18985.45,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X2",
+        "high_model": "X2",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 9,
+        "load": 24,
+        "case_seed": 380400,
+        "event_seeds": [
+          319027,
+          319028,
+          319029
+        ]
+      },
+      {
+        "time": 2682.0,
+        "dispatch": 1222,
+        "high": "O015/u4/GX038:1",
+        "low": "O005/u1/GX001:1",
+        "risk_gap": 21247.5,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X2",
+        "high_model": "X2",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 10,
+        "load": 24,
+        "case_seed": 380400,
+        "event_seeds": [
+          319030,
+          319031,
+          319032
+        ]
+      },
+      {
+        "time": 1003.0,
+        "dispatch": 372,
+        "high": "O003/u2/GX038:1",
+        "low": "O005/u1/GX001:1",
+        "risk_gap": 24833.2,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X1",
+        "high_model": "X1",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 11,
+        "load": 24,
+        "case_seed": 380400,
+        "event_seeds": [
+          319033,
+          319034,
+          319035
+        ]
+      }
+    ],
+    [
+      {
+        "time": 729.0,
+        "dispatch": 298,
+        "high": "O014/u1/GX058:1",
+        "low": "O019/u1/GX040:1",
+        "risk_gap": 497.7499999999999,
+        "equipment": "设备2",
+        "unit": 0,
+        "last_model": "X3",
+        "high_model": "X3",
+        "low_model": "X4",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 20,
+        "ordinal": 12,
+        "load": 24,
+        "case_seed": 380500,
+        "event_seeds": [
+          319036,
+          319037,
+          319038
+        ]
+      },
+      {
+        "time": 3141.0,
+        "dispatch": 1488,
+        "high": "O018/u1/GX055:1",
+        "low": "O010/u1/GX039:1",
+        "risk_gap": 1419.6,
+        "equipment": "设备2",
+        "unit": 0,
+        "last_model": "X1",
+        "high_model": "X1",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 20,
+        "ordinal": 13,
+        "load": 24,
+        "case_seed": 380500,
+        "event_seeds": [
+          319039,
+          319040,
+          319041
+        ]
+      },
+      {
+        "time": 4292.0,
+        "dispatch": 2079,
+        "high": "O012/u2/GX127:1",
+        "low": "O010/u1/GX073:1",
+        "risk_gap": 2203.25,
+        "equipment": "设备4",
+        "unit": 0,
+        "last_model": "X3",
+        "high_model": "X1",
+        "low_model": "X3",
+        "high_setup_minutes": 5,
+        "low_setup_minutes": 0,
+        "ordinal": 14,
+        "load": 24,
+        "case_seed": 380500,
+        "event_seeds": [
+          319042,
+          319043,
+          319044
+        ]
+      },
+      {
+        "time": 3892.0,
+        "dispatch": 1870,
+        "high": "O011/u4/GX038:1",
+        "low": "O024/u1/GX001:1",
+        "risk_gap": 15673.600000000002,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X2",
+        "high_model": "X2",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 15,
+        "load": 24,
+        "case_seed": 380500,
+        "event_seeds": [
+          319045,
+          319046,
+          319047
+        ]
+      },
+      {
+        "time": 2938.0,
+        "dispatch": 1369,
+        "high": "O010/u2/GX038:1",
+        "low": "O004/u1/GX001:1",
+        "risk_gap": 16466.399999999998,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X3",
+        "high_model": "X3",
+        "low_model": "X1",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 16,
+        "load": 24,
+        "case_seed": 380500,
+        "event_seeds": [
+          319048,
+          319049,
+          319050
+        ]
+      },
+      {
+        "time": 2388.0,
+        "dispatch": 1100,
+        "high": "O012/u2/GX038:1",
+        "low": "O024/u1/GX001:1",
+        "risk_gap": 18946.100000000002,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X1",
+        "high_model": "X1",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 17,
+        "load": 24,
+        "case_seed": 380500,
+        "event_seeds": [
+          319051,
+          319052,
+          319053
+        ]
+      },
+      {
+        "time": 1301.0,
+        "dispatch": 584,
+        "high": "O023/u2/GX038:1",
+        "low": "O024/u1/GX001:1",
+        "risk_gap": 21204.050000000003,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X2",
+        "high_model": "X2",
+        "low_model": "X3",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 18,
+        "load": 24,
+        "case_seed": 380500,
+        "event_seeds": [
+          319054,
+          319055,
+          319056
+        ]
+      },
+      {
+        "time": 536.0,
+        "dispatch": 198,
+        "high": "O014/u1/GX038:1",
+        "low": "O004/u1/GX001:1",
+        "risk_gap": 21876.3,
+        "equipment": "设备1",
+        "unit": 0,
+        "last_model": "X3",
+        "high_model": "X3",
+        "low_model": "X1",
+        "high_setup_minutes": 0,
+        "low_setup_minutes": 30,
+        "ordinal": 19,
+        "load": 24,
+        "case_seed": 380500,
+        "event_seeds": [
+          319057,
+          319058,
+          319059
+        ]
+      }
+    ]
+  ],
+  "qualifying_by_case": {
+    "380300": 1172,
+    "380400": 2277,
+    "380500": 1460
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "check": "same model",
+      "start_times": [
+        0.0,
+        5.0
+      ],
+      "setup_minutes": 0
+    },
+    {
+      "check": "press transition",
+      "start_times": [
+        0.0,
+        35.0
+      ],
+      "setup_minutes": 30
+    },
+    {
+      "check": "paint transition",
+      "start_times": [
+        0.0,
+        30.0
+      ],
+      "setup_minutes": 25
+    },
+    {
+      "check": "battery transition",
+      "start_times": [
+        0.0,
+        15.0
+      ],
+      "setup_minutes": 10
+    },
+    {
+      "check": "unlisted device",
+      "start_times": [
+        0.0,
+        5.0
+      ],
+      "setup_minutes": 0
+    },
+    {
+      "check": "machine held and accepts no task during setup, worker available, external charged only in processing",
+      "setup": {
+        "kind": "setup",
+        "operation": "O1/u1/OP:1",
+        "resource": "设备1",
+        "unit": 0,
+        "from_model": "X1",
+        "to_model": "X2",
+        "start": 5.0,
+        "end": 35.0
+      },
+      "external_minutes": 10.0
+    },
+    {
+      "check": "setup pause/resume",
+      "intervals": [
+        [
+          5.0,
+          10
+        ],
+        [
+          30,
+          45.0
+        ]
+      ]
+    },
+    {
+      "check": "multiple assigned units change in parallel",
+      "machine_minutes": 50,
+      "elapsed_minutes": 25
+    },
+    {
+      "check": "unit-local last-completed model",
+      "unit_models": [
+        "X1",
+        "X2"
+      ],
+      "plan": [
+        [
+          0,
+          "X1",
+          30
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,899 @@
+{
+  "phase": "bounded_search_gate_failed",
+  "formal_test_cases_read": 0,
+  "training_episodes": 0,
+  "passed": false,
+  "qualified_arm": null,
+  "passed_by_arm": {
+    "B3": false,
+    "EDD": false
+  },
+  "references": {
+    "380300": {
+      "seed": "380300",
+      "load": 12,
+      "path": "experiments/scenario_grid_A5/frontier_search_fix/cases/380300/case.json",
+      "sha256": "1fc80ab63764574bfd65aab9de320ae5e304841ad95642b00789cff26555ebd0",
+      "original_R0_TWT": 1561.0,
+      "original_R0_deficit": 0,
+      "historical_deficit": 7,
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 3621,
+        "makespan_productive_minutes": 12558.0,
+        "external_person_minutes": 11192.0,
+        "setup_segments": 257,
+        "setup_machine_minutes": 4915.0
+      },
+      "schedule_sha256": "03bcb918da6ccbffc1c5d1a42fe64124a23f49a721a36b21573cf4fe820f6013",
+      "parent_case_sha256": "8213c8e768540f088105f7f802e52b4bf581842eff716ee391c66911ce4b0b8d",
+      "node_changes": [
+        {
+          "model": "X1",
+          "operation": "GX056",
+          "old_due": 6030.0,
+          "new_due": 6038.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O008/u1": 1535.0,
+            "O008/u2": 1823.0,
+            "O005/u1": 3479.0,
+            "O005/u2": 3750.0,
+            "O006/u1": 5755.0,
+            "O006/u2": 6038.0
+          }
+        },
+        {
+          "model": "X1",
+          "operation": "GX149",
+          "old_due": 10048.0,
+          "new_due": 10332.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O008/u1": 2843.0,
+            "O008/u2": 3399.0,
+            "O005/u1": 6269.0,
+            "O005/u2": 6850.0,
+            "O006/u1": 9771.0,
+            "O006/u2": 10332.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX056",
+          "old_due": 7192.0,
+          "new_due": 7211.0,
+          "quantity": 7,
+          "per_unit_completion": {
+            "O004/u1": 1191.0,
+            "O010/u1": 2778.0,
+            "O009/u1": 4848.0,
+            "O001/u1": 6409.0,
+            "O001/u2": 6669.0,
+            "O001/u3": 6936.0,
+            "O001/u4": 7211.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX149",
+          "old_due": 12231.0,
+          "new_due": 12549.0,
+          "quantity": 7,
+          "per_unit_completion": {
+            "O004/u1": 2296.0,
+            "O010/u1": 5121.0,
+            "O009/u1": 8309.0,
+            "O001/u1": 10881.0,
+            "O001/u2": 11437.0,
+            "O001/u3": 11992.0,
+            "O001/u4": 12549.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX056",
+          "old_due": 5424.0,
+          "new_due": 5353.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O011/u1": 632.0,
+            "O011/u2": 881.0,
+            "O003/u1": 4261.0,
+            "O003/u2": 4404.0,
+            "O007/u1": 5204.0,
+            "O007/u2": 5353.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX149",
+          "old_due": 8955.0,
+          "new_due": 9220.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O011/u1": 1281.0,
+            "O011/u2": 1736.0,
+            "O003/u1": 7309.0,
+            "O003/u2": 7761.0,
+            "O007/u1": 8770.0,
+            "O007/u2": 9220.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX056",
+          "old_due": 3118.0,
+          "new_due": 3130.0,
+          "quantity": 3,
+          "per_unit_completion": {
+            "O002/u1": 2152.0,
+            "O002/u2": 2321.0,
+            "O012/u1": 3130.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX149",
+          "old_due": 5542.0,
+          "new_due": 5708.0,
+          "quantity": 3,
+          "per_unit_completion": {
+            "O002/u1": 3970.0,
+            "O002/u2": 4551.0,
+            "O012/u1": 5708.0
+          }
+        }
+      ],
+      "R0": 1561.0,
+      "SA": 1435.0,
+      "B3": 4426.949999999998,
+      "B3_deficit": 8,
+      "B3_priority_sha256": "6622f1417f2598159f290b7be4fba952b842ebcb5b119af069ffa7d01a8b079c",
+      "cutoff": 1441.3
+    },
+    "380400": {
+      "seed": "380400",
+      "load": 24,
+      "path": "experiments/scenario_grid_A5/frontier_search_fix/cases/380400/case.json",
+      "sha256": "da478d11737b2c1b468c301c295e75e6859e657b1ad2ac7e327a2e0a2d938ec0",
+      "original_R0_TWT": 5744.0,
+      "original_R0_deficit": 0,
+      "historical_deficit": 12,
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 8617,
+        "makespan_productive_minutes": 28540.0,
+        "external_person_minutes": 26430.0,
+        "setup_segments": 401,
+        "setup_machine_minutes": 7435.0
+      },
+      "schedule_sha256": "829b1309cdb52ba3a000255c608f17093fdea090577018ceb7e7e929b1bc041f",
+      "parent_case_sha256": "7a8eb6349bc71ea18424ae1dae6e564536dcd15c34f78dfec6aa02bb691d1a75",
+      "node_changes": [
+        {
+          "model": "X1",
+          "operation": "GX056",
+          "old_due": 13113.0,
+          "new_due": 13173.0,
+          "quantity": 14,
+          "per_unit_completion": {
+            "O003/u1": 312.0,
+            "O003/u2": 1263.0,
+            "O006/u1": 1949.0,
+            "O006/u2": 2138.0,
+            "O017/u1": 2411.0,
+            "O017/u2": 2670.0,
+            "O001/u1": 6115.0,
+            "O001/u2": 6430.0,
+            "O021/u1": 7514.0,
+            "O021/u2": 7667.0,
+            "O002/u1": 12422.0,
+            "O002/u2": 12673.0,
+            "O016/u1": 12899.0,
+            "O016/u2": 13173.0
+          }
+        },
+        {
+          "model": "X1",
+          "operation": "GX149",
+          "old_due": 23151.0,
+          "new_due": 23730.0,
+          "quantity": 14,
+          "per_unit_completion": {
+            "O003/u1": 2216.0,
+            "O003/u2": 2761.0,
+            "O006/u1": 3776.0,
+            "O006/u2": 4330.0,
+            "O017/u1": 4890.0,
+            "O017/u2": 5441.0,
+            "O001/u1": 11422.0,
+            "O001/u2": 11997.0,
+            "O021/u1": 13490.0,
+            "O021/u2": 14050.0,
+            "O002/u1": 22058.0,
+            "O002/u2": 22619.0,
+            "O016/u1": 23180.0,
+            "O016/u2": 23730.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX056",
+          "old_due": 14682.0,
+          "new_due": 14750.0,
+          "quantity": 22,
+          "per_unit_completion": {
+            "O015/u1": 3018.0,
+            "O015/u2": 3340.0,
+            "O015/u3": 3625.0,
+            "O015/u4": 3920.0,
+            "O014/u1": 4195.0,
+            "O014/u2": 4532.0,
+            "O020/u1": 5888.0,
+            "O009/u1": 8128.0,
+            "O009/u2": 8438.0,
+            "O009/u3": 8729.0,
+            "O009/u4": 9057.0,
+            "O008/u1": 10029.0,
+            "O008/u2": 10344.0,
+            "O018/u1": 10629.0,
+            "O018/u2": 10914.0,
+            "O018/u3": 11199.0,
+            "O018/u4": 11531.0,
+            "O024/u1": 13538.0,
+            "O012/u1": 13848.0,
+            "O012/u2": 14137.0,
+            "O012/u3": 14422.0,
+            "O012/u4": 14750.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX149",
+          "old_due": 26981.0,
+          "new_due": 27631.0,
+          "quantity": 22,
+          "per_unit_completion": {
+            "O015/u1": 6000.0,
+            "O015/u2": 6552.0,
+            "O015/u3": 7106.0,
+            "O015/u4": 7666.0,
+            "O014/u1": 8229.0,
+            "O014/u2": 8789.0,
+            "O020/u1": 10829.0,
+            "O009/u1": 14671.0,
+            "O009/u2": 15237.0,
+            "O009/u3": 15797.5,
+            "O009/u4": 16359.0,
+            "O008/u1": 17819.0,
+            "O008/u2": 18380.0,
+            "O018/u1": 18930.0,
+            "O018/u2": 19486.0,
+            "O018/u3": 20043.0,
+            "O018/u4": 20597.0,
+            "O024/u1": 25397.0,
+            "O012/u1": 25959.0,
+            "O012/u2": 26519.0,
+            "O012/u3": 27071.0,
+            "O012/u4": 27631.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX056",
+          "old_due": 15249.0,
+          "new_due": 15320.0,
+          "quantity": 11,
+          "per_unit_completion": {
+            "O007/u1": 1588.0,
+            "O013/u1": 5220.0,
+            "O013/u2": 5494.0,
+            "O011/u1": 6769.0,
+            "O011/u2": 6909.0,
+            "O022/u1": 9400.0,
+            "O022/u2": 9672.0,
+            "O019/u1": 11829.0,
+            "O019/u2": 12124.0,
+            "O005/u1": 15075.0,
+            "O005/u2": 15320.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX149",
+          "old_due": 27869.0,
+          "new_due": 28531.0,
+          "quantity": 11,
+          "per_unit_completion": {
+            "O007/u1": 3216.0,
+            "O013/u1": 9798.0,
+            "O013/u2": 10250.0,
+            "O011/u1": 12452.0,
+            "O011/u2": 12914.0,
+            "O022/u1": 16818.0,
+            "O022/u2": 17264.0,
+            "O019/u1": 21049.0,
+            "O019/u2": 21502.0,
+            "O005/u1": 28078.0,
+            "O005/u2": 28531.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX056",
+          "old_due": 15921.0,
+          "new_due": 15979.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O023/u1": 739.0,
+            "O023/u2": 1022.0,
+            "O004/u1": 4829.0,
+            "O010/u1": 15694.5,
+            "O010/u2": 15979.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX149",
+          "old_due": 24240.0,
+          "new_due": 24843.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O023/u1": 1541.0,
+            "O023/u2": 2130.0,
+            "O004/u1": 9341.0,
+            "O010/u1": 24286.0,
+            "O010/u2": 24843.0
+          }
+        }
+      ],
+      "R0": 5744.0,
+      "SA": 4166.0,
+      "B3": 35338.34999999999,
+      "B3_deficit": 18,
+      "B3_priority_sha256": "1bd4e4fac49945d43993a9873d8214a06fc9391400d6e493f54e6673e180448e",
+      "cutoff": 4244.9
+    },
+    "380500": {
+      "seed": "380500",
+      "load": 24,
+      "path": "experiments/scenario_grid_A5/frontier_search_fix/cases/380500/case.json",
+      "sha256": "4a931dbc2f660c4dd1dba572b2033c9ad190e8208c7b951b85a46aa990b85045",
+      "original_R0_TWT": 6612.0,
+      "original_R0_deficit": 0,
+      "historical_deficit": 6,
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 7563,
+        "makespan_productive_minutes": 24871.0,
+        "external_person_minutes": 23631.0,
+        "setup_segments": 383,
+        "setup_machine_minutes": 7260.0
+      },
+      "schedule_sha256": "4e5b77fb9741d637ebdba5c7b95a6f15f9c05764382e380b7cbd178eecae23b1",
+      "parent_case_sha256": "efed5fd846f503cf180a84295f04ec623b96d1986ccec8f811141856f82278ad",
+      "node_changes": [
+        {
+          "model": "X1",
+          "operation": "GX056",
+          "old_due": 13765.0,
+          "new_due": 13731.0,
+          "quantity": 16,
+          "per_unit_completion": {
+            "O012/u1": 2677.0,
+            "O012/u2": 2934.0,
+            "O018/u1": 3160.0,
+            "O018/u2": 3441.0,
+            "O002/u1": 7720.0,
+            "O002/u2": 8014.0,
+            "O008/u1": 9435.0,
+            "O008/u2": 9575.0,
+            "O022/u1": 10381.0,
+            "O022/u2": 10521.0,
+            "O015/u1": 10813.0,
+            "O015/u2": 11039.0,
+            "O005/u1": 11266.0,
+            "O005/u2": 11539.0,
+            "O004/u1": 13591.0,
+            "O004/u2": 13731.0
+          }
+        },
+        {
+          "model": "X1",
+          "operation": "GX149",
+          "old_due": 24347.0,
+          "new_due": 24862.0,
+          "quantity": 16,
+          "per_unit_completion": {
+            "O012/u1": 4919.0,
+            "O012/u2": 5481.0,
+            "O018/u1": 6031.0,
+            "O018/u2": 6587.0,
+            "O002/u1": 13490.0,
+            "O002/u2": 14050.0,
+            "O008/u1": 16839.0,
+            "O008/u2": 17391.0,
+            "O022/u1": 18502.0,
+            "O022/u2": 19056.0,
+            "O015/u1": 19606.0,
+            "O015/u2": 20170.0,
+            "O005/u1": 20721.0,
+            "O005/u2": 21281.0,
+            "O004/u1": 24306.0,
+            "O004/u2": 24862.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX056",
+          "old_due": 12668.0,
+          "new_due": 12632.0,
+          "quantity": 13,
+          "per_unit_completion": {
+            "O023/u1": 1462.0,
+            "O023/u2": 1765.0,
+            "O011/u1": 4400.0,
+            "O011/u2": 4890.0,
+            "O011/u3": 5175.0,
+            "O011/u4": 5503.0,
+            "O006/u1": 6472.0,
+            "O006/u2": 6800.0,
+            "O006/u3": 7085.0,
+            "O006/u4": 7422.0,
+            "O003/u1": 10016.0,
+            "O009/u1": 11891.0,
+            "O020/u1": 12632.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX149",
+          "old_due": 22366.0,
+          "new_due": 22839.0,
+          "quantity": 13,
+          "per_unit_completion": {
+            "O023/u1": 2901.0,
+            "O023/u2": 3461.0,
+            "O011/u1": 8066.0,
+            "O011/u2": 8626.0,
+            "O011/u3": 9189.0,
+            "O011/u4": 9749.0,
+            "O006/u1": 11241.0,
+            "O006/u2": 11806.0,
+            "O006/u3": 12357.0,
+            "O006/u4": 12914.0,
+            "O003/u1": 17942.0,
+            "O009/u1": 21831.0,
+            "O020/u1": 22839.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX056",
+          "old_due": 13291.0,
+          "new_due": 13260.0,
+          "quantity": 12,
+          "per_unit_completion": {
+            "O001/u1": 220.0,
+            "O001/u2": 469.0,
+            "O014/u1": 719.0,
+            "O007/u1": 2073.0,
+            "O007/u2": 2357.0,
+            "O010/u1": 3772.0,
+            "O010/u2": 3988.0,
+            "O016/u1": 5809.0,
+            "O016/u2": 6103.0,
+            "O021/u1": 12251.0,
+            "O024/u1": 12989.0,
+            "O024/u2": 13260.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX149",
+          "old_due": 23260.0,
+          "new_due": 23755.0,
+          "quantity": 12,
+          "per_unit_completion": {
+            "O001/u1": 866.0,
+            "O001/u2": 1323.0,
+            "O014/u1": 1782.0,
+            "O007/u1": 3910.0,
+            "O007/u2": 4368.0,
+            "O010/u1": 7039.0,
+            "O010/u2": 7511.0,
+            "O016/u1": 10200.0,
+            "O016/u2": 10660.0,
+            "O021/u1": 22285.0,
+            "O024/u1": 23296.0,
+            "O024/u2": 23755.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX056",
+          "old_due": 9037.0,
+          "new_due": 9065.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O019/u1": 1009.0,
+            "O017/u1": 8313.0,
+            "O017/u2": 8503.0,
+            "O013/u1": 8759.0,
+            "O013/u2": 9065.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX149",
+          "old_due": 15921.0,
+          "new_due": 16277.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O019/u1": 2340.0,
+            "O017/u1": 14610.0,
+            "O017/u2": 15166.0,
+            "O013/u1": 15723.0,
+            "O013/u2": 16277.0
+          }
+        }
+      ],
+      "R0": 6612.0,
+      "SA": 6273.0,
+      "B3": 33029.049999999996,
+      "B3_deficit": 12,
+      "B3_priority_sha256": "716f2b410f3e8e881261e2379e6e5dcec52bf611c7320c8dca5609de36a6d56e",
+      "cutoff": 6289.95
+    }
+  },
+  "trials": {
+    "380300_B3": {
+      "seed": "380300",
+      "arm": "B3",
+      "budgets": {
+        "0": {
+          "search_points": 0,
+          "rollouts": 0,
+          "search_seconds": 0.0,
+          "TWT": 1561.0,
+          "node_deficit": 0,
+          "recovered_fraction": 0.0,
+          "passed": false
+        },
+        "15": {
+          "search_points": 15,
+          "rollouts": 73,
+          "search_seconds": 82.04281200000332,
+          "TWT": 1561.0,
+          "node_deficit": 0,
+          "recovered_fraction": 0.0,
+          "passed": false
+        },
+        "30": {
+          "search_points": 30,
+          "rollouts": 142,
+          "search_seconds": 148.60600940000586,
+          "TWT": 1182.0,
+          "node_deficit": 0,
+          "recovered_fraction": 3.007936507936508,
+          "passed": true
+        },
+        "60": {
+          "search_points": 60,
+          "rollouts": 288,
+          "search_seconds": 253.09715200000574,
+          "TWT": 1141.0,
+          "node_deficit": 0,
+          "recovered_fraction": 3.3333333333333335,
+          "passed": true
+        },
+        "120": {
+          "search_points": 120,
+          "rollouts": 570,
+          "search_seconds": 317.71504629998526,
+          "TWT": 1054.0,
+          "node_deficit": 0,
+          "recovered_fraction": 4.023809523809524,
+          "passed": true
+        }
+      },
+      "first_observed_pass_budget": 30,
+      "wall_seconds_including_replays": 335.42908180000086,
+      "R0_in_top_k_count": 107,
+      "changed_from_R0": 47,
+      "eval_sha256": "2b0155f420765885ecc04cbf16ebb29956b55d5c2c19f489f10ebad7c7f8c4b3",
+      "trace_sha256": "bb586078d2bd6d55597d739dd8be6dc3d174bebe1be3e7708d389fbb051bfeaa"
+    },
+    "380300_EDD": {
+      "seed": "380300",
+      "arm": "EDD",
+      "budgets": {
+        "0": {
+          "search_points": 0,
+          "rollouts": 0,
+          "search_seconds": 0.0,
+          "TWT": 1561.0,
+          "node_deficit": 0,
+          "recovered_fraction": 0.0,
+          "passed": false
+        },
+        "15": {
+          "search_points": 15,
+          "rollouts": 73,
+          "search_seconds": 81.1223035999974,
+          "TWT": 1561.0,
+          "node_deficit": 0,
+          "recovered_fraction": 0.0,
+          "passed": false
+        },
+        "30": {
+          "search_points": 30,
+          "rollouts": 140,
+          "search_seconds": 144.11844299998847,
+          "TWT": 1287.0,
+          "node_deficit": 1,
+          "recovered_fraction": 2.1746031746031744,
+          "passed": false
+        },
+        "60": {
+          "search_points": 60,
+          "rollouts": 284,
+          "search_seconds": 246.10959979999097,
+          "TWT": 1287.0,
+          "node_deficit": 1,
+          "recovered_fraction": 2.1746031746031744,
+          "passed": false
+        },
+        "120": {
+          "search_points": 120,
+          "rollouts": 574,
+          "search_seconds": 312.12288299997454,
+          "TWT": 1030.0,
+          "node_deficit": 0,
+          "recovered_fraction": 4.214285714285714,
+          "passed": true
+        }
+      },
+      "first_observed_pass_budget": 120,
+      "wall_seconds_including_replays": 330.26007200000095,
+      "R0_in_top_k_count": 120,
+      "changed_from_R0": 10,
+      "eval_sha256": "d5af0af423ffda946d084b9578d2568878bd1d2a37be8d243e3eea7d8524f2a4",
+      "trace_sha256": "436a5ba6449665cf193a29d8cba530c1b7282e56adf329fc641a46856b6eca9e"
+    },
+    "380400_B3": {
+      "seed": "380400",
+      "arm": "B3",
+      "budgets": {
+        "0": {
+          "search_points": 0,
+          "rollouts": 0,
+          "search_seconds": 0.0,
+          "TWT": 5744.0,
+          "node_deficit": 0,
+          "recovered_fraction": 0.0,
+          "passed": false
+        },
+        "15": {
+          "search_points": 15,
+          "rollouts": 73,
+          "search_seconds": 220.0224283000025,
+          "TWT": 4949.0,
+          "node_deficit": 4,
+          "recovered_fraction": 0.5038022813688213,
+          "passed": false
+        },
+        "30": {
+          "search_points": 30,
+          "rollouts": 148,
+          "search_seconds": 736.7935636000002,
+          "TWT": 4949.0,
+          "node_deficit": 4,
+          "recovered_fraction": 0.5038022813688213,
+          "passed": false
+        },
+        "60": {
+          "search_points": 60,
+          "rollouts": 295,
+          "search_seconds": 1402.678630099992,
+          "TWT": 4931.0,
+          "node_deficit": 4,
+          "recovered_fraction": 0.5152091254752852,
+          "passed": false
+        },
+        "120": {
+          "search_points": 120,
+          "rollouts": 580,
+          "search_seconds": 1836.9111610000036,
+          "TWT": 4557.0,
+          "node_deficit": 2,
+          "recovered_fraction": 0.7522179974651457,
+          "passed": false
+        }
+      },
+      "first_observed_pass_budget": null,
+      "wall_seconds_including_replays": 1931.5495409999967,
+      "R0_in_top_k_count": 90,
+      "changed_from_R0": 66,
+      "eval_sha256": "ca3fe335f0fab1d903fad779cfbd5cd5686cac955b5332c5f437419718bb034b",
+      "trace_sha256": "074106072e92ac633126cfdc6a4ad22db0aedd1f03b3d77caa7f8aa250b7da0a"
+    },
+    "380400_EDD": {
+      "seed": "380400",
+      "arm": "EDD",
+      "budgets": {
+        "0": {
+          "search_points": 0,
+          "rollouts": 0,
+          "search_seconds": 0.0,
+          "TWT": 5744.0,
+          "node_deficit": 0,
+          "recovered_fraction": 0.0,
+          "passed": false
+        },
+        "15": {
+          "search_points": 15,
+          "rollouts": 69,
+          "search_seconds": 208.07739639999636,
+          "TWT": 4482.0,
+          "node_deficit": 3,
+          "recovered_fraction": 0.7997465145754119,
+          "passed": false
+        },
+        "30": {
+          "search_points": 30,
+          "rollouts": 144,
+          "search_seconds": 666.6906518000033,
+          "TWT": 4603.0,
+          "node_deficit": 3,
+          "recovered_fraction": 0.7230671736375158,
+          "passed": false
+        },
+        "60": {
+          "search_points": 60,
+          "rollouts": 291,
+          "search_seconds": 1356.1015661999954,
+          "TWT": 4384.0,
+          "node_deficit": 3,
+          "recovered_fraction": 0.861850443599493,
+          "passed": false
+        },
+        "120": {
+          "search_points": 120,
+          "rollouts": 582,
+          "search_seconds": 1787.100426600009,
+          "TWT": 4733.0,
+          "node_deficit": 4,
+          "recovered_fraction": 0.6406844106463878,
+          "passed": false
+        }
+      },
+      "first_observed_pass_budget": null,
+      "wall_seconds_including_replays": 1882.6793960000032,
+      "R0_in_top_k_count": 112,
+      "changed_from_R0": 20,
+      "eval_sha256": "5b190a8f39f9c5d4b2889bbc48df706b393abd1c785e8426d60b3a53cd2a7d70",
+      "trace_sha256": "12d378bbbd797d733f210e5700336d25c88d24d5e81467cb0e20dff2cc582471"
+    },
+    "380500_B3": {
+      "seed": "380500",
+      "arm": "B3",
+      "budgets": {
+        "0": {
+          "search_points": 0,
+          "rollouts": 0,
+          "search_seconds": 0.0,
+          "TWT": 6612.0,
+          "node_deficit": 0,
+          "recovered_fraction": 0.0,
+          "passed": false
+        },
+        "15": {
+          "search_points": 15,
+          "rollouts": 69,
+          "search_seconds": 184.79746350001005,
+          "TWT": 7007.0,
+          "node_deficit": 4,
+          "recovered_fraction": -1.1651917404129795,
+          "passed": false
+        },
+        "30": {
+          "search_points": 30,
+          "rollouts": 141,
+          "search_seconds": 382.50666310000815,
+          "TWT": 7415.0,
+          "node_deficit": 7,
+          "recovered_fraction": -2.368731563421829,
+          "passed": false
+        },
+        "60": {
+          "search_points": 60,
+          "rollouts": 291,
+          "search_seconds": 1164.9856812000035,
+          "TWT": 6742.0,
+          "node_deficit": 0,
+          "recovered_fraction": -0.3834808259587021,
+          "passed": false
+        },
+        "120": {
+          "search_points": 120,
+          "rollouts": 580,
+          "search_seconds": 1539.7462760000126,
+          "TWT": 6379.0,
+          "node_deficit": 0,
+          "recovered_fraction": 0.6873156342182891,
+          "passed": false
+        }
+      },
+      "first_observed_pass_budget": null,
+      "wall_seconds_including_replays": 1622.6597718000012,
+      "R0_in_top_k_count": 91,
+      "changed_from_R0": 65,
+      "eval_sha256": "762b6d1194c08aacff27526081b4227302260a7b87adb0aaa441b93c77b52f25",
+      "trace_sha256": "557023f46e67f98355fd9417a3831773a559b507e9e5521dae52cbc80de4f9a1"
+    },
+    "380500_EDD": {
+      "seed": "380500",
+      "arm": "EDD",
+      "budgets": {
+        "0": {
+          "search_points": 0,
+          "rollouts": 0,
+          "search_seconds": 0.0,
+          "TWT": 6612.0,
+          "node_deficit": 0,
+          "recovered_fraction": 0.0,
+          "passed": false
+        },
+        "15": {
+          "search_points": 15,
+          "rollouts": 69,
+          "search_seconds": 186.02527320001172,
+          "TWT": 6775.0,
+          "node_deficit": 0,
+          "recovered_fraction": -0.4808259587020649,
+          "passed": false
+        },
+        "30": {
+          "search_points": 30,
+          "rollouts": 141,
+          "search_seconds": 390.8387193000053,
+          "TWT": 7001.0,
+          "node_deficit": 4,
+          "recovered_fraction": -1.1474926253687316,
+          "passed": false
+        },
+        "60": {
+          "search_points": 60,
+          "rollouts": 291,
+          "search_seconds": 1166.1618585000106,
+          "TWT": 6656.0,
+          "node_deficit": 0,
+          "recovered_fraction": -0.12979351032448377,
+          "passed": false
+        },
+        "120": {
+          "search_points": 120,
+          "rollouts": 571,
+          "search_seconds": 1532.4316808000112,
+          "TWT": 6408.0,
+          "node_deficit": 2,
+          "recovered_fraction": 0.6017699115044248,
+          "passed": false
+        }
+      },
+      "first_observed_pass_budget": null,
+      "wall_seconds_including_replays": 1616.4589008000003,
+      "R0_in_top_k_count": 113,
+      "changed_from_R0": 17,
+      "eval_sha256": "7684e56313f4260468667abd079e0c37cb5faa322289f5706ec5f5af4d4ade62",
+      "trace_sha256": "4f1f6d8b12e23d1cf9c687b7eeb73cf8007d53ab59d3376fd1845f64e89c77ad"
+    }
+  },
+  "lock_sha256": "7bf4377e3cc13d4c43941b96003145094f6b9f47578a6611535f4e7b8bfd290c",
+  "report_sha256": "97c0eaf758b6edd06dfd1ec7c28bcffd61f87ef3131966afc1a9ac1e2345c461"
+}

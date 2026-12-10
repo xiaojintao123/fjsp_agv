@@ -1,0 +1,256 @@
+{
+  "edits": [
+    {
+      "sheet": "04设备表",
+      "address": "D2",
+      "before": 200,
+      "after": 2
+    },
+    {
+      "sheet": "04设备表",
+      "address": "D3",
+      "before": 300,
+      "after": 3
+    },
+    {
+      "sheet": "04设备表",
+      "address": "D4",
+      "before": 120,
+      "after": 2
+    },
+    {
+      "sheet": "04设备表",
+      "address": "D5",
+      "before": 400,
+      "after": 3
+    },
+    {
+      "sheet": "04设备表",
+      "address": "D6",
+      "before": 60,
+      "after": 1
+    },
+    {
+      "sheet": "04设备表",
+      "address": "D9",
+      "before": 80,
+      "after": 2
+    },
+    {
+      "sheet": "04设备表",
+      "address": "D10",
+      "before": 60,
+      "after": 1
+    },
+    {
+      "sheet": "04设备表",
+      "address": "D11",
+      "before": 40,
+      "after": 1
+    },
+    {
+      "sheet": "04设备表",
+      "address": "E13",
+      "before": 2,
+      "after": 0
+    },
+    {
+      "sheet": "05班组库",
+      "address": "A27",
+      "before": "005",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "B27",
+      "before": "总装组",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "C27",
+      "before": "E6",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "D27",
+      "before": "总装",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "E27",
+      "before": "480分钟/日",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "A32",
+      "before": "002",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "B32",
+      "before": "冲压组",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "C32",
+      "before": "B4",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "D32",
+      "before": "冲压",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "E32",
+      "before": "480分钟/日",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "A33",
+      "before": "002",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "B33",
+      "before": "冲压组",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "C33",
+      "before": "B5",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "D33",
+      "before": "冲压",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "E33",
+      "before": "480分钟/日",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "A34",
+      "before": "002",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "B34",
+      "before": "冲压组",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "C34",
+      "before": "B6",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "D34",
+      "before": "冲压",
+      "after": null
+    },
+    {
+      "sheet": "05班组库",
+      "address": "E34",
+      "before": "480分钟/日",
+      "after": null
+    },
+    {
+      "sheet": "08说明",
+      "address": "A29",
+      "before": null,
+      "after": "A5 人力标定"
+    },
+    {
+      "sheet": "08说明",
+      "address": "B29",
+      "before": null,
+      "after": "正式工序用工不变。总装 5 人，冲压 3 人，三电 4 人。"
+    },
+    {
+      "sheet": "08说明",
+      "address": "A30",
+      "before": null,
+      "after": "人数回退"
+    },
+    {
+      "sheet": "08说明",
+      "address": "B30",
+      "before": null,
+      "after": "见证在可行人数下通过资源审计。未触发回退。006 保持工序用工下限。"
+    },
+    {
+      "sheet": "08说明",
+      "address": "A31",
+      "before": null,
+      "after": "能力下限"
+    },
+    {
+      "sheet": "08说明",
+      "address": "B31",
+      "before": null,
+      "after": "002 的 38 道工序至少 3 人。006 的 13 道工序至少 4 人。两类工序均无外协替代。"
+    },
+    {
+      "sheet": "08说明",
+      "address": "A32",
+      "before": null,
+      "after": "产线可用池"
+    },
+    {
+      "sheet": "08说明",
+      "address": "B32",
+      "before": null,
+      "after": "04 表采用校准可用台数。设备12异常数清零，仍使用两台。"
+    },
+    {
+      "sheet": "08说明",
+      "address": "A33",
+      "before": null,
+      "after": "日期与窗口"
+    },
+    {
+      "sheet": "08说明",
+      "address": "B33",
+      "before": null,
+      "after": "01 原日期保留。45 个工作日作为对照，单列是否超出。"
+    },
+    {
+      "sheet": "08说明",
+      "address": "A34",
+      "before": null,
+      "after": "利用率验收"
+    },
+    {
+      "sheet": "08说明",
+      "address": "B34",
+      "before": null,
+      "after": "前三组 80–90% 目标与当前负荷及用工下限不相容。探针只用于诊断。"
+    }
+  ],
+  "simulation_roster_removed": [
+    "B4",
+    "B5",
+    "B6",
+    "E6"
+  ]
+}

@@ -1,0 +1,2166 @@
+{
+  "site": {
+    "time": 2570.0,
+    "dispatch": 1063,
+    "high": "O005/u1/GX029:1",
+    "low": "O001/u1/GX013:1",
+    "risk_gap": 4764.549999999999,
+    "equipment": "设备1",
+    "unit": 0,
+    "last_model": "X1",
+    "high_model": "X1",
+    "low_model": "X2",
+    "high_setup_minutes": 0,
+    "low_setup_minutes": 30,
+    "ordinal": 2,
+    "load": 12,
+    "case_seed": 380300,
+    "event_seeds": [
+      319006,
+      319007,
+      319008
+    ]
+  },
+  "commitments": [
+    "O001",
+    "O002",
+    "O003",
+    "O004",
+    "O005",
+    "O007",
+    "O008",
+    "O009",
+    "O010",
+    "O011",
+    "O012"
+  ],
+  "draws": [
+    {
+      "seed": 319006,
+      "duration": 120,
+      "class": "tie_nonzero",
+      "completion_equal": true,
+      "legacy_winner": null,
+      "branches": {
+        "high": {
+          "valid": true,
+          "errors": [],
+          "ttc": 1508.0,
+          "late": 5,
+          "orders": [
+            {
+              "id": "O001",
+              "urgent": false,
+              "quantity": 4,
+              "delivered": 4,
+              "complete": true,
+              "completion_minutes": 12590.0,
+              "effective_due_minutes": 12852.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O002",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 4560.0,
+              "effective_due_minutes": 4670.400000000001,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O003",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 7789.0,
+              "effective_due_minutes": 7906.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O004",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 2305.0,
+              "effective_due_minutes": 2362.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O005",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 6819.0,
+              "effective_due_minutes": 6973.05,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O006",
+              "urgent": true,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 10360.0,
+              "effective_due_minutes": 10057.0,
+              "on_time": false,
+              "tardiness_minutes": 303.0,
+              "weighted_tardiness_lower_bound": 606.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 5997.0,
+              "expedite_response_minutes": 5997.0,
+              "release_after_due": false
+            },
+            {
+              "id": "O007",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 9249.0,
+              "effective_due_minutes": 8964.0,
+              "on_time": false,
+              "tardiness_minutes": 285.0,
+              "weighted_tardiness_lower_bound": 285.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O008",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 3408.0,
+              "effective_due_minutes": 3343.0,
+              "on_time": false,
+              "tardiness_minutes": 65.0,
+              "weighted_tardiness_lower_bound": 130.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O009",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 8340.0,
+              "effective_due_minutes": 8478.75,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O010",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5130.0,
+              "effective_due_minutes": 5250.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O011",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 1745.0,
+              "effective_due_minutes": 1695.0,
+              "on_time": false,
+              "tardiness_minutes": 50.0,
+              "weighted_tardiness_lower_bound": 100.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O012",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5680.0,
+              "effective_due_minutes": 5551.0,
+              "on_time": false,
+              "tardiness_minutes": 129.0,
+              "weighted_tardiness_lower_bound": 387.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            }
+          ],
+          "nodes": [
+            {
+              "model": "X1",
+              "operation": "GX056",
+              "due_minutes": 6030.0,
+              "quantity": 6,
+              "source_node_date": "2026-05-31",
+              "source_node_quantity": 6,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X1",
+              "operation": "GX149",
+              "due_minutes": 10048.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-30",
+              "source_node_quantity": 6,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X2",
+              "operation": "GX056",
+              "due_minutes": 7192.0,
+              "quantity": 7,
+              "source_node_date": "2026-06-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 7,
+              "deficit": 0
+            },
+            {
+              "model": "X2",
+              "operation": "GX149",
+              "due_minutes": 12231.0,
+              "quantity": 7,
+              "source_node_date": "2026-07-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 6,
+              "deficit": 1
+            },
+            {
+              "model": "X3",
+              "operation": "GX056",
+              "due_minutes": 5424.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X3",
+              "operation": "GX149",
+              "due_minutes": 8955.0,
+              "quantity": 6,
+              "source_node_date": "2026-07-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX056",
+              "due_minutes": 3118.0,
+              "quantity": 3,
+              "source_node_date": "2026-05-13",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX149",
+              "due_minutes": 5542.0,
+              "quantity": 3,
+              "source_node_date": "2026-06-12",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            }
+          ],
+          "outages": [
+            {
+              "id": "EV001",
+              "time": 3936.5,
+              "kind": "failure",
+              "capacity": 2,
+              "occupied_before": 3,
+              "interrupted": [],
+              "setup_interrupted": [
+                "O003/u1/GX051:1"
+              ]
+            },
+            {
+              "id": "EV001",
+              "time": 4056.5,
+              "kind": "recovery",
+              "capacity": 3
+            }
+          ],
+          "schedule_sha256": "e50523b32ce845e87bcdbb83b47f78219148fcb53b6de0349fff88e9d8ccf9e3",
+          "setup_trace_sha256": "f54d5631b77d0b1ddc80382a95dc3c47999db4d3549e5521da4110f300b6d8fc",
+          "resource_audit": {
+            "valid": true,
+            "errors": [],
+            "records": 3621,
+            "makespan_productive_minutes": 12590.0,
+            "external_person_minutes": 11142.0,
+            "setup_segments": 257,
+            "setup_machine_minutes": 4915.0
+          },
+          "forced_action": {
+            "record": {
+              "operation": "O005/u1/GX029:1",
+              "unit": 1,
+              "start": 2570.0,
+              "end": 2575.0,
+              "workers": [
+                "B1",
+                "B2",
+                "B3"
+              ],
+              "equipment": {
+                "设备1": 1
+              },
+              "external_workers": [],
+              "day": 5,
+              "materials": {},
+              "family": "GX029",
+              "order_id": "O005",
+              "product_unit_id": "O005/u1",
+              "equipment_units": {
+                "设备1": [
+                  0
+                ]
+              },
+              "setup_dispatch": 2570.0,
+              "previous_models": [
+                "X1"
+              ]
+            },
+            "setup": []
+          }
+        },
+        "low": {
+          "valid": true,
+          "errors": [],
+          "ttc": 1508.0,
+          "late": 5,
+          "orders": [
+            {
+              "id": "O001",
+              "urgent": false,
+              "quantity": 4,
+              "delivered": 4,
+              "complete": true,
+              "completion_minutes": 12590.0,
+              "effective_due_minutes": 12852.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O002",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 4560.0,
+              "effective_due_minutes": 4670.400000000001,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O003",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 7789.0,
+              "effective_due_minutes": 7906.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O004",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 2305.0,
+              "effective_due_minutes": 2362.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O005",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 6819.0,
+              "effective_due_minutes": 6973.05,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O006",
+              "urgent": true,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 10360.0,
+              "effective_due_minutes": 10057.0,
+              "on_time": false,
+              "tardiness_minutes": 303.0,
+              "weighted_tardiness_lower_bound": 606.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 5997.0,
+              "expedite_response_minutes": 5997.0,
+              "release_after_due": false
+            },
+            {
+              "id": "O007",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 9249.0,
+              "effective_due_minutes": 8964.0,
+              "on_time": false,
+              "tardiness_minutes": 285.0,
+              "weighted_tardiness_lower_bound": 285.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O008",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 3408.0,
+              "effective_due_minutes": 3343.0,
+              "on_time": false,
+              "tardiness_minutes": 65.0,
+              "weighted_tardiness_lower_bound": 130.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O009",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 8340.0,
+              "effective_due_minutes": 8478.75,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O010",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5130.0,
+              "effective_due_minutes": 5250.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O011",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 1745.0,
+              "effective_due_minutes": 1695.0,
+              "on_time": false,
+              "tardiness_minutes": 50.0,
+              "weighted_tardiness_lower_bound": 100.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O012",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5680.0,
+              "effective_due_minutes": 5551.0,
+              "on_time": false,
+              "tardiness_minutes": 129.0,
+              "weighted_tardiness_lower_bound": 387.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            }
+          ],
+          "nodes": [
+            {
+              "model": "X1",
+              "operation": "GX056",
+              "due_minutes": 6030.0,
+              "quantity": 6,
+              "source_node_date": "2026-05-31",
+              "source_node_quantity": 6,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X1",
+              "operation": "GX149",
+              "due_minutes": 10048.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-30",
+              "source_node_quantity": 6,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X2",
+              "operation": "GX056",
+              "due_minutes": 7192.0,
+              "quantity": 7,
+              "source_node_date": "2026-06-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 7,
+              "deficit": 0
+            },
+            {
+              "model": "X2",
+              "operation": "GX149",
+              "due_minutes": 12231.0,
+              "quantity": 7,
+              "source_node_date": "2026-07-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 6,
+              "deficit": 1
+            },
+            {
+              "model": "X3",
+              "operation": "GX056",
+              "due_minutes": 5424.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X3",
+              "operation": "GX149",
+              "due_minutes": 8955.0,
+              "quantity": 6,
+              "source_node_date": "2026-07-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX056",
+              "due_minutes": 3118.0,
+              "quantity": 3,
+              "source_node_date": "2026-05-13",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX149",
+              "due_minutes": 5542.0,
+              "quantity": 3,
+              "source_node_date": "2026-06-12",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            }
+          ],
+          "outages": [
+            {
+              "id": "EV001",
+              "time": 3936.5,
+              "kind": "failure",
+              "capacity": 2,
+              "occupied_before": 3,
+              "interrupted": [],
+              "setup_interrupted": [
+                "O003/u1/GX051:1"
+              ]
+            },
+            {
+              "id": "EV001",
+              "time": 4056.5,
+              "kind": "recovery",
+              "capacity": 3
+            }
+          ],
+          "schedule_sha256": "792122cb49a7fa55dde169ca379dc4de180a0447862ac381231ba1efb64f4406",
+          "setup_trace_sha256": "5c5de62b53c0d19bacec96afc5d8846e7741efa0f33ae49b9efa82b73bf1ef69",
+          "resource_audit": {
+            "valid": true,
+            "errors": [],
+            "records": 3621,
+            "makespan_productive_minutes": 12590.0,
+            "external_person_minutes": 11142.0,
+            "setup_segments": 259,
+            "setup_machine_minutes": 4975.0
+          },
+          "forced_action": {
+            "record": {
+              "operation": "O001/u1/GX013:1",
+              "unit": 1,
+              "start": 2601.0,
+              "end": 2607.0,
+              "workers": [
+                "B1",
+                "B2",
+                "B3"
+              ],
+              "equipment": {
+                "设备1": 1
+              },
+              "external_workers": [],
+              "day": 5,
+              "materials": {},
+              "family": "GX013",
+              "order_id": "O001",
+              "product_unit_id": "O001/u1",
+              "equipment_units": {
+                "设备1": [
+                  0
+                ]
+              },
+              "setup_dispatch": 2570.0,
+              "previous_models": [
+                "X1"
+              ]
+            },
+            "setup": [
+              {
+                "kind": "setup",
+                "operation": "O001/u1/GX013:1",
+                "resource": "设备1",
+                "unit": 0,
+                "from_model": "X1",
+                "to_model": "X2",
+                "start": 2570.0,
+                "end": 2600.0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 319007,
+      "duration": 60,
+      "class": "tie_nonzero",
+      "completion_equal": true,
+      "legacy_winner": null,
+      "branches": {
+        "high": {
+          "valid": true,
+          "errors": [],
+          "ttc": 1376.0,
+          "late": 5,
+          "orders": [
+            {
+              "id": "O001",
+              "urgent": false,
+              "quantity": 4,
+              "delivered": 4,
+              "complete": true,
+              "completion_minutes": 12528.0,
+              "effective_due_minutes": 12852.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O002",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 4560.0,
+              "effective_due_minutes": 4670.400000000001,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O003",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 7728.0,
+              "effective_due_minutes": 7906.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O004",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 2305.0,
+              "effective_due_minutes": 2362.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O005",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 6819.0,
+              "effective_due_minutes": 6973.05,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O006",
+              "urgent": true,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 10310.0,
+              "effective_due_minutes": 10057.0,
+              "on_time": false,
+              "tardiness_minutes": 253.0,
+              "weighted_tardiness_lower_bound": 506.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 5947.0,
+              "expedite_response_minutes": 5947.0,
+              "release_after_due": false
+            },
+            {
+              "id": "O007",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 9199.0,
+              "effective_due_minutes": 8964.0,
+              "on_time": false,
+              "tardiness_minutes": 235.0,
+              "weighted_tardiness_lower_bound": 235.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O008",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 3408.0,
+              "effective_due_minutes": 3343.0,
+              "on_time": false,
+              "tardiness_minutes": 65.0,
+              "weighted_tardiness_lower_bound": 130.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O009",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 8288.0,
+              "effective_due_minutes": 8478.75,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O010",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5130.0,
+              "effective_due_minutes": 5250.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O011",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 1745.0,
+              "effective_due_minutes": 1695.0,
+              "on_time": false,
+              "tardiness_minutes": 50.0,
+              "weighted_tardiness_lower_bound": 100.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O012",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5686.0,
+              "effective_due_minutes": 5551.0,
+              "on_time": false,
+              "tardiness_minutes": 135.0,
+              "weighted_tardiness_lower_bound": 405.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            }
+          ],
+          "nodes": [
+            {
+              "model": "X1",
+              "operation": "GX056",
+              "due_minutes": 6030.0,
+              "quantity": 6,
+              "source_node_date": "2026-05-31",
+              "source_node_quantity": 6,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X1",
+              "operation": "GX149",
+              "due_minutes": 10048.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-30",
+              "source_node_quantity": 6,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X2",
+              "operation": "GX056",
+              "due_minutes": 7192.0,
+              "quantity": 7,
+              "source_node_date": "2026-06-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 7,
+              "deficit": 0
+            },
+            {
+              "model": "X2",
+              "operation": "GX149",
+              "due_minutes": 12231.0,
+              "quantity": 7,
+              "source_node_date": "2026-07-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 6,
+              "deficit": 1
+            },
+            {
+              "model": "X3",
+              "operation": "GX056",
+              "due_minutes": 5424.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X3",
+              "operation": "GX149",
+              "due_minutes": 8955.0,
+              "quantity": 6,
+              "source_node_date": "2026-07-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX056",
+              "due_minutes": 3118.0,
+              "quantity": 3,
+              "source_node_date": "2026-05-13",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX149",
+              "due_minutes": 5542.0,
+              "quantity": 3,
+              "source_node_date": "2026-06-12",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            }
+          ],
+          "outages": [
+            {
+              "id": "EV001",
+              "time": 3936.5,
+              "kind": "failure",
+              "capacity": 2,
+              "occupied_before": 3,
+              "interrupted": [],
+              "setup_interrupted": [
+                "O003/u1/GX051:1"
+              ]
+            },
+            {
+              "id": "EV001",
+              "time": 3996.5,
+              "kind": "recovery",
+              "capacity": 3
+            }
+          ],
+          "schedule_sha256": "9ba1102b1ea11c435e2c122743d3d52794140b9f9c4552bf24170c0d4bf19751",
+          "setup_trace_sha256": "35658a6123a80a8d0233ff91f759a6bbffcf20b1bbc742295d052ef12ef8699b",
+          "resource_audit": {
+            "valid": true,
+            "errors": [],
+            "records": 3621,
+            "makespan_productive_minutes": 12528.0,
+            "external_person_minutes": 11277.0,
+            "setup_segments": 255,
+            "setup_machine_minutes": 4875.0
+          },
+          "forced_action": {
+            "record": {
+              "operation": "O005/u1/GX029:1",
+              "unit": 1,
+              "start": 2570.0,
+              "end": 2575.0,
+              "workers": [
+                "B1",
+                "B2",
+                "B3"
+              ],
+              "equipment": {
+                "设备1": 1
+              },
+              "external_workers": [],
+              "day": 5,
+              "materials": {},
+              "family": "GX029",
+              "order_id": "O005",
+              "product_unit_id": "O005/u1",
+              "equipment_units": {
+                "设备1": [
+                  0
+                ]
+              },
+              "setup_dispatch": 2570.0,
+              "previous_models": [
+                "X1"
+              ]
+            },
+            "setup": []
+          }
+        },
+        "low": {
+          "valid": true,
+          "errors": [],
+          "ttc": 1376.0,
+          "late": 5,
+          "orders": [
+            {
+              "id": "O001",
+              "urgent": false,
+              "quantity": 4,
+              "delivered": 4,
+              "complete": true,
+              "completion_minutes": 12528.0,
+              "effective_due_minutes": 12852.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O002",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 4560.0,
+              "effective_due_minutes": 4670.400000000001,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O003",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 7728.0,
+              "effective_due_minutes": 7906.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O004",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 2305.0,
+              "effective_due_minutes": 2362.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O005",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 6819.0,
+              "effective_due_minutes": 6973.05,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O006",
+              "urgent": true,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 10310.0,
+              "effective_due_minutes": 10057.0,
+              "on_time": false,
+              "tardiness_minutes": 253.0,
+              "weighted_tardiness_lower_bound": 506.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 5947.0,
+              "expedite_response_minutes": 5947.0,
+              "release_after_due": false
+            },
+            {
+              "id": "O007",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 9199.0,
+              "effective_due_minutes": 8964.0,
+              "on_time": false,
+              "tardiness_minutes": 235.0,
+              "weighted_tardiness_lower_bound": 235.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O008",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 3408.0,
+              "effective_due_minutes": 3343.0,
+              "on_time": false,
+              "tardiness_minutes": 65.0,
+              "weighted_tardiness_lower_bound": 130.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O009",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 8288.0,
+              "effective_due_minutes": 8478.75,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O010",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5130.0,
+              "effective_due_minutes": 5250.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O011",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 1745.0,
+              "effective_due_minutes": 1695.0,
+              "on_time": false,
+              "tardiness_minutes": 50.0,
+              "weighted_tardiness_lower_bound": 100.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O012",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5686.0,
+              "effective_due_minutes": 5551.0,
+              "on_time": false,
+              "tardiness_minutes": 135.0,
+              "weighted_tardiness_lower_bound": 405.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            }
+          ],
+          "nodes": [
+            {
+              "model": "X1",
+              "operation": "GX056",
+              "due_minutes": 6030.0,
+              "quantity": 6,
+              "source_node_date": "2026-05-31",
+              "source_node_quantity": 6,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X1",
+              "operation": "GX149",
+              "due_minutes": 10048.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-30",
+              "source_node_quantity": 6,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X2",
+              "operation": "GX056",
+              "due_minutes": 7192.0,
+              "quantity": 7,
+              "source_node_date": "2026-06-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 7,
+              "deficit": 0
+            },
+            {
+              "model": "X2",
+              "operation": "GX149",
+              "due_minutes": 12231.0,
+              "quantity": 7,
+              "source_node_date": "2026-07-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 6,
+              "deficit": 1
+            },
+            {
+              "model": "X3",
+              "operation": "GX056",
+              "due_minutes": 5424.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X3",
+              "operation": "GX149",
+              "due_minutes": 8955.0,
+              "quantity": 6,
+              "source_node_date": "2026-07-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX056",
+              "due_minutes": 3118.0,
+              "quantity": 3,
+              "source_node_date": "2026-05-13",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX149",
+              "due_minutes": 5542.0,
+              "quantity": 3,
+              "source_node_date": "2026-06-12",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            }
+          ],
+          "outages": [
+            {
+              "id": "EV001",
+              "time": 3936.5,
+              "kind": "failure",
+              "capacity": 2,
+              "occupied_before": 3,
+              "interrupted": [],
+              "setup_interrupted": [
+                "O003/u1/GX051:1"
+              ]
+            },
+            {
+              "id": "EV001",
+              "time": 3996.5,
+              "kind": "recovery",
+              "capacity": 3
+            }
+          ],
+          "schedule_sha256": "6c37ad52236451a747e93d7c4c08b30bb547377f93a28c63e46a210b3ebb4c36",
+          "setup_trace_sha256": "05de518058e5365e7caecbc9c36f70b409004845c7930b61985a89100c27d847",
+          "resource_audit": {
+            "valid": true,
+            "errors": [],
+            "records": 3621,
+            "makespan_productive_minutes": 12528.0,
+            "external_person_minutes": 11277.0,
+            "setup_segments": 257,
+            "setup_machine_minutes": 4935.0
+          },
+          "forced_action": {
+            "record": {
+              "operation": "O001/u1/GX013:1",
+              "unit": 1,
+              "start": 2601.0,
+              "end": 2607.0,
+              "workers": [
+                "B1",
+                "B2",
+                "B3"
+              ],
+              "equipment": {
+                "设备1": 1
+              },
+              "external_workers": [],
+              "day": 5,
+              "materials": {},
+              "family": "GX013",
+              "order_id": "O001",
+              "product_unit_id": "O001/u1",
+              "equipment_units": {
+                "设备1": [
+                  0
+                ]
+              },
+              "setup_dispatch": 2570.0,
+              "previous_models": [
+                "X1"
+              ]
+            },
+            "setup": [
+              {
+                "kind": "setup",
+                "operation": "O001/u1/GX013:1",
+                "resource": "设备1",
+                "unit": 0,
+                "from_model": "X1",
+                "to_model": "X2",
+                "start": 2570.0,
+                "end": 2600.0
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "seed": 319008,
+      "duration": 60,
+      "class": "tie_nonzero",
+      "completion_equal": true,
+      "legacy_winner": null,
+      "branches": {
+        "high": {
+          "valid": true,
+          "errors": [],
+          "ttc": 1376.0,
+          "late": 5,
+          "orders": [
+            {
+              "id": "O001",
+              "urgent": false,
+              "quantity": 4,
+              "delivered": 4,
+              "complete": true,
+              "completion_minutes": 12528.0,
+              "effective_due_minutes": 12852.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O002",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 4560.0,
+              "effective_due_minutes": 4670.400000000001,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O003",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 7728.0,
+              "effective_due_minutes": 7906.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O004",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 2305.0,
+              "effective_due_minutes": 2362.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O005",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 6819.0,
+              "effective_due_minutes": 6973.05,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O006",
+              "urgent": true,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 10310.0,
+              "effective_due_minutes": 10057.0,
+              "on_time": false,
+              "tardiness_minutes": 253.0,
+              "weighted_tardiness_lower_bound": 506.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 5947.0,
+              "expedite_response_minutes": 5947.0,
+              "release_after_due": false
+            },
+            {
+              "id": "O007",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 9199.0,
+              "effective_due_minutes": 8964.0,
+              "on_time": false,
+              "tardiness_minutes": 235.0,
+              "weighted_tardiness_lower_bound": 235.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O008",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 3408.0,
+              "effective_due_minutes": 3343.0,
+              "on_time": false,
+              "tardiness_minutes": 65.0,
+              "weighted_tardiness_lower_bound": 130.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O009",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 8288.0,
+              "effective_due_minutes": 8478.75,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O010",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5130.0,
+              "effective_due_minutes": 5250.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O011",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 1745.0,
+              "effective_due_minutes": 1695.0,
+              "on_time": false,
+              "tardiness_minutes": 50.0,
+              "weighted_tardiness_lower_bound": 100.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O012",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5686.0,
+              "effective_due_minutes": 5551.0,
+              "on_time": false,
+              "tardiness_minutes": 135.0,
+              "weighted_tardiness_lower_bound": 405.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            }
+          ],
+          "nodes": [
+            {
+              "model": "X1",
+              "operation": "GX056",
+              "due_minutes": 6030.0,
+              "quantity": 6,
+              "source_node_date": "2026-05-31",
+              "source_node_quantity": 6,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X1",
+              "operation": "GX149",
+              "due_minutes": 10048.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-30",
+              "source_node_quantity": 6,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X2",
+              "operation": "GX056",
+              "due_minutes": 7192.0,
+              "quantity": 7,
+              "source_node_date": "2026-06-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 7,
+              "deficit": 0
+            },
+            {
+              "model": "X2",
+              "operation": "GX149",
+              "due_minutes": 12231.0,
+              "quantity": 7,
+              "source_node_date": "2026-07-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 6,
+              "deficit": 1
+            },
+            {
+              "model": "X3",
+              "operation": "GX056",
+              "due_minutes": 5424.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X3",
+              "operation": "GX149",
+              "due_minutes": 8955.0,
+              "quantity": 6,
+              "source_node_date": "2026-07-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX056",
+              "due_minutes": 3118.0,
+              "quantity": 3,
+              "source_node_date": "2026-05-13",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX149",
+              "due_minutes": 5542.0,
+              "quantity": 3,
+              "source_node_date": "2026-06-12",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            }
+          ],
+          "outages": [
+            {
+              "id": "EV001",
+              "time": 3936.5,
+              "kind": "failure",
+              "capacity": 2,
+              "occupied_before": 3,
+              "interrupted": [],
+              "setup_interrupted": [
+                "O003/u1/GX051:1"
+              ]
+            },
+            {
+              "id": "EV001",
+              "time": 3996.5,
+              "kind": "recovery",
+              "capacity": 3
+            }
+          ],
+          "schedule_sha256": "9ba1102b1ea11c435e2c122743d3d52794140b9f9c4552bf24170c0d4bf19751",
+          "setup_trace_sha256": "35658a6123a80a8d0233ff91f759a6bbffcf20b1bbc742295d052ef12ef8699b",
+          "resource_audit": {
+            "valid": true,
+            "errors": [],
+            "records": 3621,
+            "makespan_productive_minutes": 12528.0,
+            "external_person_minutes": 11277.0,
+            "setup_segments": 255,
+            "setup_machine_minutes": 4875.0
+          },
+          "forced_action": {
+            "record": {
+              "operation": "O005/u1/GX029:1",
+              "unit": 1,
+              "start": 2570.0,
+              "end": 2575.0,
+              "workers": [
+                "B1",
+                "B2",
+                "B3"
+              ],
+              "equipment": {
+                "设备1": 1
+              },
+              "external_workers": [],
+              "day": 5,
+              "materials": {},
+              "family": "GX029",
+              "order_id": "O005",
+              "product_unit_id": "O005/u1",
+              "equipment_units": {
+                "设备1": [
+                  0
+                ]
+              },
+              "setup_dispatch": 2570.0,
+              "previous_models": [
+                "X1"
+              ]
+            },
+            "setup": []
+          }
+        },
+        "low": {
+          "valid": true,
+          "errors": [],
+          "ttc": 1376.0,
+          "late": 5,
+          "orders": [
+            {
+              "id": "O001",
+              "urgent": false,
+              "quantity": 4,
+              "delivered": 4,
+              "complete": true,
+              "completion_minutes": 12528.0,
+              "effective_due_minutes": 12852.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O002",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 4560.0,
+              "effective_due_minutes": 4670.400000000001,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O003",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 7728.0,
+              "effective_due_minutes": 7906.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O004",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 2305.0,
+              "effective_due_minutes": 2362.5,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O005",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 6819.0,
+              "effective_due_minutes": 6973.05,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O006",
+              "urgent": true,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 10310.0,
+              "effective_due_minutes": 10057.0,
+              "on_time": false,
+              "tardiness_minutes": 253.0,
+              "weighted_tardiness_lower_bound": 506.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 5947.0,
+              "expedite_response_minutes": 5947.0,
+              "release_after_due": false
+            },
+            {
+              "id": "O007",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 9199.0,
+              "effective_due_minutes": 8964.0,
+              "on_time": false,
+              "tardiness_minutes": 235.0,
+              "weighted_tardiness_lower_bound": 235.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O008",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 3408.0,
+              "effective_due_minutes": 3343.0,
+              "on_time": false,
+              "tardiness_minutes": 65.0,
+              "weighted_tardiness_lower_bound": 130.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O009",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 8288.0,
+              "effective_due_minutes": 8478.75,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O010",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5130.0,
+              "effective_due_minutes": 5250.0,
+              "on_time": true,
+              "tardiness_minutes": 0.0,
+              "weighted_tardiness_lower_bound": 0.0,
+              "overdue": false,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O011",
+              "urgent": false,
+              "quantity": 2,
+              "delivered": 2,
+              "complete": true,
+              "completion_minutes": 1745.0,
+              "effective_due_minutes": 1695.0,
+              "on_time": false,
+              "tardiness_minutes": 50.0,
+              "weighted_tardiness_lower_bound": 100.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            },
+            {
+              "id": "O012",
+              "urgent": false,
+              "quantity": 1,
+              "delivered": 1,
+              "complete": true,
+              "completion_minutes": 5686.0,
+              "effective_due_minutes": 5551.0,
+              "on_time": false,
+              "tardiness_minutes": 135.0,
+              "weighted_tardiness_lower_bound": 405.0,
+              "overdue": true,
+              "expedite_response_lower_bound": 0.0,
+              "expedite_response_minutes": null,
+              "release_after_due": false
+            }
+          ],
+          "nodes": [
+            {
+              "model": "X1",
+              "operation": "GX056",
+              "due_minutes": 6030.0,
+              "quantity": 6,
+              "source_node_date": "2026-05-31",
+              "source_node_quantity": 6,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X1",
+              "operation": "GX149",
+              "due_minutes": 10048.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-30",
+              "source_node_quantity": 6,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X2",
+              "operation": "GX056",
+              "due_minutes": 7192.0,
+              "quantity": 7,
+              "source_node_date": "2026-06-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 7,
+              "deficit": 0
+            },
+            {
+              "model": "X2",
+              "operation": "GX149",
+              "due_minutes": 12231.0,
+              "quantity": 7,
+              "source_node_date": "2026-07-15",
+              "source_node_quantity": 7,
+              "completed_on_time": 6,
+              "deficit": 1
+            },
+            {
+              "model": "X3",
+              "operation": "GX056",
+              "due_minutes": 5424.0,
+              "quantity": 6,
+              "source_node_date": "2026-06-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 6,
+              "deficit": 0
+            },
+            {
+              "model": "X3",
+              "operation": "GX149",
+              "due_minutes": 8955.0,
+              "quantity": 6,
+              "source_node_date": "2026-07-22",
+              "source_node_quantity": 5,
+              "completed_on_time": 5,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX056",
+              "due_minutes": 3118.0,
+              "quantity": 3,
+              "source_node_date": "2026-05-13",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            },
+            {
+              "model": "X4",
+              "operation": "GX149",
+              "due_minutes": 5542.0,
+              "quantity": 3,
+              "source_node_date": "2026-06-12",
+              "source_node_quantity": 5,
+              "completed_on_time": 2,
+              "deficit": 1
+            }
+          ],
+          "outages": [
+            {
+              "id": "EV001",
+              "time": 3936.5,
+              "kind": "failure",
+              "capacity": 2,
+              "occupied_before": 3,
+              "interrupted": [],
+              "setup_interrupted": [
+                "O003/u1/GX051:1"
+              ]
+            },
+            {
+              "id": "EV001",
+              "time": 3996.5,
+              "kind": "recovery",
+              "capacity": 3
+            }
+          ],
+          "schedule_sha256": "6c37ad52236451a747e93d7c4c08b30bb547377f93a28c63e46a210b3ebb4c36",
+          "setup_trace_sha256": "05de518058e5365e7caecbc9c36f70b409004845c7930b61985a89100c27d847",
+          "resource_audit": {
+            "valid": true,
+            "errors": [],
+            "records": 3621,
+            "makespan_productive_minutes": 12528.0,
+            "external_person_minutes": 11277.0,
+            "setup_segments": 257,
+            "setup_machine_minutes": 4935.0
+          },
+          "forced_action": {
+            "record": {
+              "operation": "O001/u1/GX013:1",
+              "unit": 1,
+              "start": 2601.0,
+              "end": 2607.0,
+              "workers": [
+                "B1",
+                "B2",
+                "B3"
+              ],
+              "equipment": {
+                "设备1": 1
+              },
+              "external_workers": [],
+              "day": 5,
+              "materials": {},
+              "family": "GX013",
+              "order_id": "O001",
+              "product_unit_id": "O001/u1",
+              "equipment_units": {
+                "设备1": [
+                  0
+                ]
+              },
+              "setup_dispatch": 2570.0,
+              "previous_models": [
+                "X1"
+              ]
+            },
+            "setup": [
+              {
+                "kind": "setup",
+                "operation": "O001/u1/GX013:1",
+                "resource": "设备1",
+                "unit": 0,
+                "from_model": "X1",
+                "to_model": "X2",
+                "start": 2570.0,
+                "end": 2600.0
+              }
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "vote": null,
+  "strict_3_of_3_vote": null,
+  "site_class": "tie_nonzero"
+}

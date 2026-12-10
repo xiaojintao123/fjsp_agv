@@ -1,0 +1,648 @@
+{
+  "phase": "BC_heldout_gate_failed",
+  "formal_test_cases_read": 0,
+  "formal_training_episodes": 0,
+  "ppo_episodes": 0,
+  "CMA_ES_evaluations": 0,
+  "passed": false,
+  "heldout_gates": {
+    "380300": false,
+    "380400": false,
+    "380500": false
+  },
+  "training_demonstrations": 35,
+  "BC_epochs": 10,
+  "lock_sha256": "f4e2b999fa6b44395daf66c1a79489423c9d3111fce904d3f5fadd73af8d9878",
+  "checkpoint_sha256": "1dd47bc95c9dd4c8ab605c293a191b40c3dd8e233b39b27e8f90fb7c1e008eef",
+  "report_sha256": "761cab327a52a0a9f78125bece981f7b9e613dadfab8d9cfcdb966dc5a06682c",
+  "cases": {
+    "380300": {
+      "split": "heldout",
+      "R0_TWT": 1561.0,
+      "SA_TWT": 1435.0,
+      "kendall_to_each_SA": [
+        {
+          "source": "EDD_anneal_010",
+          "teacher_TWT": 1435.0,
+          "tau": 0.9461132955244194,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 10839,
+            "agreement": 0.8054248546913922,
+            "tau": 0.6108497093827845
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9461132955244194,
+      "mean_contested_tau": 0.6108497093827845,
+      "lots": 3621,
+      "physical_case_sha256": "1fc80ab63764574bfd65aab9de320ae5e304841ad95642b00789cff26555ebd0",
+      "B3_TWT": 4426.949999999998,
+      "node_deficit": 8,
+      "valid": true,
+      "TWT_over_SA": 3.084982578397211,
+      "TWT_over_R0": 2.8359705317104407,
+      "heldout_cutoff": 1482.9499999999998,
+      "heldout_pass": false,
+      "rollout_sha256": "5bda5adc8a1be325c0c95c828acf94d2e0fda76f3d9eda1c2241cde255566d04",
+      "schedule_sha256": "9cf4e8bac08ecb33ee6d1130a0dcd738aae9f5adff54d9dee7ce4cca7f676980",
+      "audit_errors": []
+    },
+    "380400": {
+      "split": "heldout",
+      "R0_TWT": 5744.0,
+      "SA_TWT": 4166.0,
+      "kendall_to_each_SA": [
+        {
+          "source": "R0_anneal_097",
+          "teacher_TWT": 4166.0,
+          "tau": 0.9343413707157657,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 26204,
+            "agreement": 0.704816058617005,
+            "tau": 0.40963211723401005
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9343413707157657,
+      "mean_contested_tau": 0.40963211723401005,
+      "lots": 8617,
+      "physical_case_sha256": "da478d11737b2c1b468c301c295e75e6859e657b1ad2ac7e327a2e0a2d938ec0",
+      "B3_TWT": 35338.34999999999,
+      "node_deficit": 18,
+      "valid": true,
+      "TWT_over_SA": 8.482561209793564,
+      "TWT_over_R0": 6.1522197075208895,
+      "heldout_cutoff": 5456.8,
+      "heldout_pass": false,
+      "rollout_sha256": "8f2c4feccc498bdffabc7631ca2f9cfcd0a362ac056af4ea1944436f6a15198d",
+      "schedule_sha256": "90a3ca420faff5b845e59527ca8a9e326015fb30ab0dfafe36fdd0d0601eab90",
+      "audit_errors": []
+    },
+    "380500": {
+      "split": "heldout",
+      "R0_TWT": 6612.0,
+      "SA_TWT": 6273.0,
+      "kendall_to_each_SA": [
+        {
+          "source": "R0_anneal_018",
+          "teacher_TWT": 6273.0,
+          "tau": 0.9469370625369833,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 23098,
+            "agreement": 0.7207983375183998,
+            "tau": 0.44159667503679967
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9469370625369833,
+      "mean_contested_tau": 0.44159667503679967,
+      "lots": 7563,
+      "physical_case_sha256": "4a931dbc2f660c4dd1dba572b2033c9ad190e8208c7b951b85a46aa990b85045",
+      "B3_TWT": 33029.049999999996,
+      "node_deficit": 12,
+      "valid": true,
+      "TWT_over_SA": 5.265271799776821,
+      "TWT_over_R0": 4.99531911675741,
+      "heldout_cutoff": 6281.4,
+      "heldout_pass": false,
+      "rollout_sha256": "dccbfb17c381d8a43594d2b63159e190c5b9ef2ae22f8de587eabac9b536812c",
+      "schedule_sha256": "b7d52827aec02c8e89d2a704a1c8bd4eff36b52f4f2c698158c20c98ae9c8df0",
+      "audit_errors": []
+    },
+    "381502": {
+      "split": "train",
+      "R0_TWT": 1444.0,
+      "SA_TWT": 1040.0,
+      "kendall_to_each_SA": [
+        {
+          "source": "R0_043",
+          "teacher_TWT": 1040.0,
+          "tau": 0.9459511489975807,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 13539,
+            "agreement": 0.7605436147425955,
+            "tau": 0.5210872294851909
+          }
+        },
+        {
+          "source": "R0_054",
+          "teacher_TWT": 1048.0,
+          "tau": 0.9458816360111726,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 13539,
+            "agreement": 0.7618731073195952,
+            "tau": 0.5237462146391905
+          }
+        },
+        {
+          "source": "R0_048",
+          "teacher_TWT": 1048.0,
+          "tau": 0.9459487450902697,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 13539,
+            "agreement": 0.7620208287170397,
+            "tau": 0.5240416574340794
+          }
+        },
+        {
+          "source": "R0_053",
+          "teacher_TWT": 1048.0,
+          "tau": 0.9458802337319079,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 13539,
+            "agreement": 0.7613560824285398,
+            "tau": 0.5227121648570796
+          }
+        },
+        {
+          "source": "R0_046",
+          "teacher_TWT": 1048.0,
+          "tau": 0.9459495463927067,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 13539,
+            "agreement": 0.7623162715119285,
+            "tau": 0.524632543023857
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9459222620447275,
+      "mean_contested_tau": 0.5232439618878795,
+      "lots": 4469,
+      "physical_case_sha256": "ffb1df1db64e72353e83951dbd176342bfa0868c4f2b3aa29a7fc00a3c256ca4",
+      "B3_TWT": 6295.949999999997,
+      "node_deficit": 12,
+      "valid": true,
+      "TWT_over_SA": 6.053798076923074,
+      "TWT_over_R0": 4.3600761772853165,
+      "heldout_cutoff": null,
+      "heldout_pass": null,
+      "rollout_sha256": "b7f7096c111dbd10ee41f80ef1046663645c152ca7c0caf95834263df0300b02",
+      "schedule_sha256": "b51d33cde17df33831fa720613d35278f2656ee04929f9470d5a448312730ecb",
+      "audit_errors": []
+    },
+    "381503": {
+      "split": "train",
+      "R0_TWT": 4215.0,
+      "SA_TWT": 3711.0,
+      "kendall_to_each_SA": [
+        {
+          "source": "R0_014",
+          "teacher_TWT": 3711.0,
+          "tau": 0.9529669996662496,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 23448,
+            "agreement": 0.7415984305697714,
+            "tau": 0.48319686113954274
+          }
+        },
+        {
+          "source": "R0",
+          "teacher_TWT": 4215.0,
+          "tau": 0.9529864513738024,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 23448,
+            "agreement": 0.7427925622654384,
+            "tau": 0.4855851245308769
+          }
+        },
+        {
+          "source": "R0_002",
+          "teacher_TWT": 4320.0,
+          "tau": 0.9529747120976653,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 23448,
+            "agreement": 0.7424513817809621,
+            "tau": 0.4849027635619243
+          }
+        },
+        {
+          "source": "R0_009",
+          "teacher_TWT": 4320.0,
+          "tau": 0.952972528046291,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 23448,
+            "agreement": 0.742366086659843,
+            "tau": 0.4847321733196861
+          }
+        },
+        {
+          "source": "R0_004",
+          "teacher_TWT": 4320.0,
+          "tau": 0.9529743025880326,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 23448,
+            "agreement": 0.742195496417605,
+            "tau": 0.4843909928352099
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9529749987544082,
+      "mean_contested_tau": 0.484561583077448,
+      "lots": 7656,
+      "physical_case_sha256": "45d36e4cf9643662eb6dc8025b73c03598558ee24b0d1ba2361bc9a918fc6d83",
+      "B3_TWT": 20989.09999999999,
+      "node_deficit": 14,
+      "valid": true,
+      "TWT_over_SA": 5.65591484774993,
+      "TWT_over_R0": 4.979620403321469,
+      "heldout_cutoff": null,
+      "heldout_pass": null,
+      "rollout_sha256": "fc8c85df7d58112293fa3116525264b072862af250729052ba0d2738ac122436",
+      "schedule_sha256": "12d0e821b97510602248a32f76fa4988dfb2a5778564763365a27d28b15893cf",
+      "audit_errors": []
+    },
+    "381506": {
+      "split": "train",
+      "R0_TWT": 873.0,
+      "SA_TWT": 616.0,
+      "kendall_to_each_SA": [
+        {
+          "source": "EDD_146",
+          "teacher_TWT": 616.0,
+          "tau": 0.9528804421441013,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 11724,
+            "agreement": 0.7494882292732856,
+            "tau": 0.49897645854657124
+          }
+        },
+        {
+          "source": "EDD_142",
+          "teacher_TWT": 616.0,
+          "tau": 0.9529346227295187,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 11724,
+            "agreement": 0.7499147048788809,
+            "tau": 0.4998294097577618
+          }
+        },
+        {
+          "source": "EDD_143",
+          "teacher_TWT": 616.0,
+          "tau": 0.9528814596198838,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 11724,
+            "agreement": 0.7498294097577619,
+            "tau": 0.4996588195155238
+          }
+        },
+        {
+          "source": "EDD_144",
+          "teacher_TWT": 616.0,
+          "tau": 0.9528801877751557,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 11724,
+            "agreement": 0.7494029341521665,
+            "tau": 0.49880586830433304
+          }
+        },
+        {
+          "source": "EDD_148",
+          "teacher_TWT": 616.0,
+          "tau": 0.9528806965130469,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 11724,
+            "agreement": 0.7495735243944046,
+            "tau": 0.4991470487888092
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9528914817563413,
+      "mean_contested_tau": 0.4992835209825998,
+      "lots": 3966,
+      "physical_case_sha256": "c3141019e14df9abda1d87cbbc40837a24e9c21f403f3b0ca3d5db33ef64c570",
+      "B3_TWT": 2817.699999999999,
+      "node_deficit": 8,
+      "valid": true,
+      "TWT_over_SA": 4.57418831168831,
+      "TWT_over_R0": 3.2276059564719346,
+      "heldout_cutoff": null,
+      "heldout_pass": null,
+      "rollout_sha256": "c519565125f7b02a23f2c4934f85144ecaabea681f6be5230f77c14ccfcd9966",
+      "schedule_sha256": "40c71eaebdc31c12ad090600470d8251e6d3e4d8c111d0c1b827f40ab0e1d33c",
+      "audit_errors": []
+    },
+    "381507": {
+      "split": "train",
+      "R0_TWT": 5126.0,
+      "SA_TWT": 3996.0,
+      "kendall_to_each_SA": [
+        {
+          "source": "R0_021",
+          "teacher_TWT": 3996.0,
+          "tau": 0.9489792859610685,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 19697,
+            "agreement": 0.7515865360207138,
+            "tau": 0.5031730720414276
+          }
+        },
+        {
+          "source": "R0_024",
+          "teacher_TWT": 3996.0,
+          "tau": 0.948949732340363,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 19697,
+            "agreement": 0.7494542316088745,
+            "tau": 0.49890846321774895
+          }
+        },
+        {
+          "source": "R0_023",
+          "teacher_TWT": 3996.0,
+          "tau": 0.9489496385193449,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 19697,
+            "agreement": 0.7494034624562116,
+            "tau": 0.4988069249124232
+          }
+        },
+        {
+          "source": "R0_022",
+          "teacher_TWT": 3996.0,
+          "tau": 0.9489562998116309,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 19697,
+            "agreement": 0.7509265370360969,
+            "tau": 0.5018530740721938
+          }
+        },
+        {
+          "source": "EDD_078",
+          "teacher_TWT": 4484.25,
+          "tau": 0.9432152040712692,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 19697,
+            "agreement": 0.716809666446667,
+            "tau": 0.433619332893334
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9478100321407353,
+      "mean_contested_tau": 0.4872721734274255,
+      "lots": 6530,
+      "physical_case_sha256": "33a867fa27dd3c6fd92ff7ed28dacc6fe98384e0ab4bde6eeb203ab92aabd4d1",
+      "B3_TWT": 17895.799999999996,
+      "node_deficit": 18,
+      "valid": true,
+      "TWT_over_SA": 4.478428428428427,
+      "TWT_over_R0": 3.4911822083495894,
+      "heldout_cutoff": null,
+      "heldout_pass": null,
+      "rollout_sha256": "12d74cf21b21b834dd785487c0bbc2d297b75dbeaec65f572f6f7b6607ea4a35",
+      "schedule_sha256": "697060d5c4be3a705ac7e86eae9e619e16b714af3fbe43e128b2ef33e83e73fc",
+      "audit_errors": []
+    },
+    "381508": {
+      "split": "train",
+      "R0_TWT": 1218.0,
+      "SA_TWT": 973.0,
+      "kendall_to_each_SA": [
+        {
+          "source": "EDD_008",
+          "teacher_TWT": 973.0,
+          "tau": 0.917172207293666,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 9179,
+            "agreement": 0.7779714565856847,
+            "tau": 0.5559429131713693
+          }
+        },
+        {
+          "source": "EDD_007",
+          "teacher_TWT": 973.0,
+          "tau": 0.917172616762636,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 9179,
+            "agreement": 0.7780804009151324,
+            "tau": 0.5561608018302648
+          }
+        },
+        {
+          "source": "EDD_009",
+          "teacher_TWT": 973.0,
+          "tau": 0.9171480486244402,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 9179,
+            "agreement": 0.7750299596905981,
+            "tau": 0.5500599193811961
+          }
+        },
+        {
+          "source": "EDD_004",
+          "teacher_TWT": 1008.0,
+          "tau": 0.9172553294945618,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 9179,
+            "agreement": 0.778516178232923,
+            "tau": 0.5570323564658459
+          }
+        },
+        {
+          "source": "EDD_006",
+          "teacher_TWT": 1008.0,
+          "tau": 0.9172549200255918,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 9179,
+            "agreement": 0.7784072339034753,
+            "tau": 0.5568144678069507
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9172006244401791,
+      "mean_contested_tau": 0.5552020917311253,
+      "lots": 3126,
+      "physical_case_sha256": "154fd801f0800ccd4c1391be72d06974b93d74a79ebc4e5896bb3de894aba6d8",
+      "B3_TWT": 3117.0499999999965,
+      "node_deficit": 5,
+      "valid": true,
+      "TWT_over_SA": 3.2035457348406955,
+      "TWT_over_R0": 2.559154351395728,
+      "heldout_cutoff": null,
+      "heldout_pass": null,
+      "rollout_sha256": "7cc27a0ce22f2e02db2f02792372699c7905eac56f4cb6e1c33c2d175f563c42",
+      "schedule_sha256": "600ecf3f40371fecf8a5fe0872e2ae8c1b6e6c503a9f975cb6684f70ea00b1f7",
+      "audit_errors": []
+    },
+    "381509": {
+      "split": "train",
+      "R0_TWT": 6614.0,
+      "SA_TWT": 5363.9,
+      "kendall_to_each_SA": [
+        {
+          "source": "R0_022",
+          "teacher_TWT": 5363.9,
+          "tau": 0.9520041026888596,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 24697,
+            "agreement": 0.7248248775154877,
+            "tau": 0.4496497550309755
+          }
+        },
+        {
+          "source": "R0_023",
+          "teacher_TWT": 5363.9,
+          "tau": 0.9519903496347265,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 24697,
+            "agreement": 0.7246224237761671,
+            "tau": 0.4492448475523343
+          }
+        },
+        {
+          "source": "R0_027",
+          "teacher_TWT": 5363.9,
+          "tau": 0.9519770855780737,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 24697,
+            "agreement": 0.7241770255496619,
+            "tau": 0.4483540510993238
+          }
+        },
+        {
+          "source": "R0_019",
+          "teacher_TWT": 5385.9,
+          "tau": 0.9520093594117727,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 24697,
+            "agreement": 0.7255537109770418,
+            "tau": 0.4511074219540836
+          }
+        },
+        {
+          "source": "R0_018",
+          "teacher_TWT": 5385.9,
+          "tau": 0.9520094205364578,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 24697,
+            "agreement": 0.7258776369599547,
+            "tau": 0.45175527391990933
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9519980635699781,
+      "mean_contested_tau": 0.4500222699113253,
+      "lots": 8090,
+      "physical_case_sha256": "a7cf5ea24d22af1572f21f243f0fbdcfed39e8566f6bc31591e5a433cef76e1c",
+      "B3_TWT": 20768.799999999996,
+      "node_deficit": 15,
+      "valid": true,
+      "TWT_over_SA": 3.8719588359216237,
+      "TWT_over_R0": 3.140127003326277,
+      "heldout_cutoff": null,
+      "heldout_pass": null,
+      "rollout_sha256": "b757412cedd3209d42e22083a68b0a400e795c5468364e73a1563b2369214f92",
+      "schedule_sha256": "2cfd216fed350196e2182782de6c2b6b073cfb242a12153519fd56123dbe2457",
+      "audit_errors": []
+    },
+    "381510": {
+      "split": "train",
+      "R0_TWT": 1965.0,
+      "SA_TWT": 1641.0,
+      "kendall_to_each_SA": [
+        {
+          "source": "R0_150",
+          "teacher_TWT": 1641.0,
+          "tau": 0.9413100904714252,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 12457,
+            "agreement": 0.7221642450028096,
+            "tau": 0.44432849000561925
+          }
+        },
+        {
+          "source": "R0_149",
+          "teacher_TWT": 1641.0,
+          "tau": 0.9415755373109189,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 12457,
+            "agreement": 0.7225656257525889,
+            "tau": 0.44513125150517774
+          }
+        },
+        {
+          "source": "R0_068",
+          "teacher_TWT": 1653.0,
+          "tau": 0.9469472533019073,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 12457,
+            "agreement": 0.74207273019186,
+            "tau": 0.4841454603837201
+          }
+        },
+        {
+          "source": "R0_132",
+          "teacher_TWT": 1659.0,
+          "tau": 0.9417529567923286,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 12457,
+            "agreement": 0.7292285461989243,
+            "tau": 0.4584570923978486
+          }
+        },
+        {
+          "source": "R0_144",
+          "teacher_TWT": 1665.0,
+          "tau": 0.9417777500275512,
+          "same_exact_list": false,
+          "contested": {
+            "pairs": 12457,
+            "agreement": 0.7293088223488802,
+            "tau": 0.45861764469776034
+          }
+        }
+      ],
+      "mean_kendall_tau": 0.9426727175808263,
+      "mean_contested_tau": 0.4581359877980252,
+      "lots": 4194,
+      "physical_case_sha256": "ce2cf133712d58c35228869227159b2d3c2da6682483fcd0f2684d21caae4b5d",
+      "B3_TWT": 10096.649999999994,
+      "node_deficit": 9,
+      "valid": true,
+      "TWT_over_SA": 6.152742230347346,
+      "TWT_over_R0": 5.138244274809157,
+      "heldout_cutoff": null,
+      "heldout_pass": null,
+      "rollout_sha256": "c860c8ef59578791ce6df35b2e0f004c78ceafa345b92c754c510e18318daac4",
+      "schedule_sha256": "2e390fe2d5ca1aeb306061ab350561dd0f0b64731b41da8fcc212d6bde7710c5",
+      "audit_errors": []
+    }
+  }
+}

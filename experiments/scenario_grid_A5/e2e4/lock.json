@@ -1,0 +1,602 @@
+{
+  "experiment": "B4_A5_bounded_rollout",
+  "formal_test_cases_read": 0,
+  "training_episodes": 0,
+  "references": {
+    "380300": {
+      "seed": "380300",
+      "load": 12,
+      "path": "experiments/scenario_grid_A5/frontier_search_fix/cases/380300/case.json",
+      "sha256": "1fc80ab63764574bfd65aab9de320ae5e304841ad95642b00789cff26555ebd0",
+      "original_R0_TWT": 1561.0,
+      "original_R0_deficit": 0,
+      "historical_deficit": 7,
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 3621,
+        "makespan_productive_minutes": 12558.0,
+        "external_person_minutes": 11192.0,
+        "setup_segments": 257,
+        "setup_machine_minutes": 4915.0
+      },
+      "schedule_sha256": "03bcb918da6ccbffc1c5d1a42fe64124a23f49a721a36b21573cf4fe820f6013",
+      "parent_case_sha256": "8213c8e768540f088105f7f802e52b4bf581842eff716ee391c66911ce4b0b8d",
+      "node_changes": [
+        {
+          "model": "X1",
+          "operation": "GX056",
+          "old_due": 6030.0,
+          "new_due": 6038.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O008/u1": 1535.0,
+            "O008/u2": 1823.0,
+            "O005/u1": 3479.0,
+            "O005/u2": 3750.0,
+            "O006/u1": 5755.0,
+            "O006/u2": 6038.0
+          }
+        },
+        {
+          "model": "X1",
+          "operation": "GX149",
+          "old_due": 10048.0,
+          "new_due": 10332.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O008/u1": 2843.0,
+            "O008/u2": 3399.0,
+            "O005/u1": 6269.0,
+            "O005/u2": 6850.0,
+            "O006/u1": 9771.0,
+            "O006/u2": 10332.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX056",
+          "old_due": 7192.0,
+          "new_due": 7211.0,
+          "quantity": 7,
+          "per_unit_completion": {
+            "O004/u1": 1191.0,
+            "O010/u1": 2778.0,
+            "O009/u1": 4848.0,
+            "O001/u1": 6409.0,
+            "O001/u2": 6669.0,
+            "O001/u3": 6936.0,
+            "O001/u4": 7211.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX149",
+          "old_due": 12231.0,
+          "new_due": 12549.0,
+          "quantity": 7,
+          "per_unit_completion": {
+            "O004/u1": 2296.0,
+            "O010/u1": 5121.0,
+            "O009/u1": 8309.0,
+            "O001/u1": 10881.0,
+            "O001/u2": 11437.0,
+            "O001/u3": 11992.0,
+            "O001/u4": 12549.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX056",
+          "old_due": 5424.0,
+          "new_due": 5353.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O011/u1": 632.0,
+            "O011/u2": 881.0,
+            "O003/u1": 4261.0,
+            "O003/u2": 4404.0,
+            "O007/u1": 5204.0,
+            "O007/u2": 5353.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX149",
+          "old_due": 8955.0,
+          "new_due": 9220.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O011/u1": 1281.0,
+            "O011/u2": 1736.0,
+            "O003/u1": 7309.0,
+            "O003/u2": 7761.0,
+            "O007/u1": 8770.0,
+            "O007/u2": 9220.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX056",
+          "old_due": 3118.0,
+          "new_due": 3130.0,
+          "quantity": 3,
+          "per_unit_completion": {
+            "O002/u1": 2152.0,
+            "O002/u2": 2321.0,
+            "O012/u1": 3130.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX149",
+          "old_due": 5542.0,
+          "new_due": 5708.0,
+          "quantity": 3,
+          "per_unit_completion": {
+            "O002/u1": 3970.0,
+            "O002/u2": 4551.0,
+            "O012/u1": 5708.0
+          }
+        }
+      ],
+      "R0": 1561.0,
+      "SA": 1435.0,
+      "B3": 4426.949999999998,
+      "B3_deficit": 8,
+      "B3_priority_sha256": "6622f1417f2598159f290b7be4fba952b842ebcb5b119af069ffa7d01a8b079c",
+      "cutoff": 1441.3
+    },
+    "380400": {
+      "seed": "380400",
+      "load": 24,
+      "path": "experiments/scenario_grid_A5/frontier_search_fix/cases/380400/case.json",
+      "sha256": "da478d11737b2c1b468c301c295e75e6859e657b1ad2ac7e327a2e0a2d938ec0",
+      "original_R0_TWT": 5744.0,
+      "original_R0_deficit": 0,
+      "historical_deficit": 12,
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 8617,
+        "makespan_productive_minutes": 28540.0,
+        "external_person_minutes": 26430.0,
+        "setup_segments": 401,
+        "setup_machine_minutes": 7435.0
+      },
+      "schedule_sha256": "829b1309cdb52ba3a000255c608f17093fdea090577018ceb7e7e929b1bc041f",
+      "parent_case_sha256": "7a8eb6349bc71ea18424ae1dae6e564536dcd15c34f78dfec6aa02bb691d1a75",
+      "node_changes": [
+        {
+          "model": "X1",
+          "operation": "GX056",
+          "old_due": 13113.0,
+          "new_due": 13173.0,
+          "quantity": 14,
+          "per_unit_completion": {
+            "O003/u1": 312.0,
+            "O003/u2": 1263.0,
+            "O006/u1": 1949.0,
+            "O006/u2": 2138.0,
+            "O017/u1": 2411.0,
+            "O017/u2": 2670.0,
+            "O001/u1": 6115.0,
+            "O001/u2": 6430.0,
+            "O021/u1": 7514.0,
+            "O021/u2": 7667.0,
+            "O002/u1": 12422.0,
+            "O002/u2": 12673.0,
+            "O016/u1": 12899.0,
+            "O016/u2": 13173.0
+          }
+        },
+        {
+          "model": "X1",
+          "operation": "GX149",
+          "old_due": 23151.0,
+          "new_due": 23730.0,
+          "quantity": 14,
+          "per_unit_completion": {
+            "O003/u1": 2216.0,
+            "O003/u2": 2761.0,
+            "O006/u1": 3776.0,
+            "O006/u2": 4330.0,
+            "O017/u1": 4890.0,
+            "O017/u2": 5441.0,
+            "O001/u1": 11422.0,
+            "O001/u2": 11997.0,
+            "O021/u1": 13490.0,
+            "O021/u2": 14050.0,
+            "O002/u1": 22058.0,
+            "O002/u2": 22619.0,
+            "O016/u1": 23180.0,
+            "O016/u2": 23730.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX056",
+          "old_due": 14682.0,
+          "new_due": 14750.0,
+          "quantity": 22,
+          "per_unit_completion": {
+            "O015/u1": 3018.0,
+            "O015/u2": 3340.0,
+            "O015/u3": 3625.0,
+            "O015/u4": 3920.0,
+            "O014/u1": 4195.0,
+            "O014/u2": 4532.0,
+            "O020/u1": 5888.0,
+            "O009/u1": 8128.0,
+            "O009/u2": 8438.0,
+            "O009/u3": 8729.0,
+            "O009/u4": 9057.0,
+            "O008/u1": 10029.0,
+            "O008/u2": 10344.0,
+            "O018/u1": 10629.0,
+            "O018/u2": 10914.0,
+            "O018/u3": 11199.0,
+            "O018/u4": 11531.0,
+            "O024/u1": 13538.0,
+            "O012/u1": 13848.0,
+            "O012/u2": 14137.0,
+            "O012/u3": 14422.0,
+            "O012/u4": 14750.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX149",
+          "old_due": 26981.0,
+          "new_due": 27631.0,
+          "quantity": 22,
+          "per_unit_completion": {
+            "O015/u1": 6000.0,
+            "O015/u2": 6552.0,
+            "O015/u3": 7106.0,
+            "O015/u4": 7666.0,
+            "O014/u1": 8229.0,
+            "O014/u2": 8789.0,
+            "O020/u1": 10829.0,
+            "O009/u1": 14671.0,
+            "O009/u2": 15237.0,
+            "O009/u3": 15797.5,
+            "O009/u4": 16359.0,
+            "O008/u1": 17819.0,
+            "O008/u2": 18380.0,
+            "O018/u1": 18930.0,
+            "O018/u2": 19486.0,
+            "O018/u3": 20043.0,
+            "O018/u4": 20597.0,
+            "O024/u1": 25397.0,
+            "O012/u1": 25959.0,
+            "O012/u2": 26519.0,
+            "O012/u3": 27071.0,
+            "O012/u4": 27631.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX056",
+          "old_due": 15249.0,
+          "new_due": 15320.0,
+          "quantity": 11,
+          "per_unit_completion": {
+            "O007/u1": 1588.0,
+            "O013/u1": 5220.0,
+            "O013/u2": 5494.0,
+            "O011/u1": 6769.0,
+            "O011/u2": 6909.0,
+            "O022/u1": 9400.0,
+            "O022/u2": 9672.0,
+            "O019/u1": 11829.0,
+            "O019/u2": 12124.0,
+            "O005/u1": 15075.0,
+            "O005/u2": 15320.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX149",
+          "old_due": 27869.0,
+          "new_due": 28531.0,
+          "quantity": 11,
+          "per_unit_completion": {
+            "O007/u1": 3216.0,
+            "O013/u1": 9798.0,
+            "O013/u2": 10250.0,
+            "O011/u1": 12452.0,
+            "O011/u2": 12914.0,
+            "O022/u1": 16818.0,
+            "O022/u2": 17264.0,
+            "O019/u1": 21049.0,
+            "O019/u2": 21502.0,
+            "O005/u1": 28078.0,
+            "O005/u2": 28531.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX056",
+          "old_due": 15921.0,
+          "new_due": 15979.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O023/u1": 739.0,
+            "O023/u2": 1022.0,
+            "O004/u1": 4829.0,
+            "O010/u1": 15694.5,
+            "O010/u2": 15979.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX149",
+          "old_due": 24240.0,
+          "new_due": 24843.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O023/u1": 1541.0,
+            "O023/u2": 2130.0,
+            "O004/u1": 9341.0,
+            "O010/u1": 24286.0,
+            "O010/u2": 24843.0
+          }
+        }
+      ],
+      "R0": 5744.0,
+      "SA": 4166.0,
+      "B3": 35338.34999999999,
+      "B3_deficit": 18,
+      "B3_priority_sha256": "1bd4e4fac49945d43993a9873d8214a06fc9391400d6e493f54e6673e180448e",
+      "cutoff": 4244.9
+    },
+    "380500": {
+      "seed": "380500",
+      "load": 24,
+      "path": "experiments/scenario_grid_A5/frontier_search_fix/cases/380500/case.json",
+      "sha256": "4a931dbc2f660c4dd1dba572b2033c9ad190e8208c7b951b85a46aa990b85045",
+      "original_R0_TWT": 6612.0,
+      "original_R0_deficit": 0,
+      "historical_deficit": 6,
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 7563,
+        "makespan_productive_minutes": 24871.0,
+        "external_person_minutes": 23631.0,
+        "setup_segments": 383,
+        "setup_machine_minutes": 7260.0
+      },
+      "schedule_sha256": "4e5b77fb9741d637ebdba5c7b95a6f15f9c05764382e380b7cbd178eecae23b1",
+      "parent_case_sha256": "efed5fd846f503cf180a84295f04ec623b96d1986ccec8f811141856f82278ad",
+      "node_changes": [
+        {
+          "model": "X1",
+          "operation": "GX056",
+          "old_due": 13765.0,
+          "new_due": 13731.0,
+          "quantity": 16,
+          "per_unit_completion": {
+            "O012/u1": 2677.0,
+            "O012/u2": 2934.0,
+            "O018/u1": 3160.0,
+            "O018/u2": 3441.0,
+            "O002/u1": 7720.0,
+            "O002/u2": 8014.0,
+            "O008/u1": 9435.0,
+            "O008/u2": 9575.0,
+            "O022/u1": 10381.0,
+            "O022/u2": 10521.0,
+            "O015/u1": 10813.0,
+            "O015/u2": 11039.0,
+            "O005/u1": 11266.0,
+            "O005/u2": 11539.0,
+            "O004/u1": 13591.0,
+            "O004/u2": 13731.0
+          }
+        },
+        {
+          "model": "X1",
+          "operation": "GX149",
+          "old_due": 24347.0,
+          "new_due": 24862.0,
+          "quantity": 16,
+          "per_unit_completion": {
+            "O012/u1": 4919.0,
+            "O012/u2": 5481.0,
+            "O018/u1": 6031.0,
+            "O018/u2": 6587.0,
+            "O002/u1": 13490.0,
+            "O002/u2": 14050.0,
+            "O008/u1": 16839.0,
+            "O008/u2": 17391.0,
+            "O022/u1": 18502.0,
+            "O022/u2": 19056.0,
+            "O015/u1": 19606.0,
+            "O015/u2": 20170.0,
+            "O005/u1": 20721.0,
+            "O005/u2": 21281.0,
+            "O004/u1": 24306.0,
+            "O004/u2": 24862.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX056",
+          "old_due": 12668.0,
+          "new_due": 12632.0,
+          "quantity": 13,
+          "per_unit_completion": {
+            "O023/u1": 1462.0,
+            "O023/u2": 1765.0,
+            "O011/u1": 4400.0,
+            "O011/u2": 4890.0,
+            "O011/u3": 5175.0,
+            "O011/u4": 5503.0,
+            "O006/u1": 6472.0,
+            "O006/u2": 6800.0,
+            "O006/u3": 7085.0,
+            "O006/u4": 7422.0,
+            "O003/u1": 10016.0,
+            "O009/u1": 11891.0,
+            "O020/u1": 12632.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX149",
+          "old_due": 22366.0,
+          "new_due": 22839.0,
+          "quantity": 13,
+          "per_unit_completion": {
+            "O023/u1": 2901.0,
+            "O023/u2": 3461.0,
+            "O011/u1": 8066.0,
+            "O011/u2": 8626.0,
+            "O011/u3": 9189.0,
+            "O011/u4": 9749.0,
+            "O006/u1": 11241.0,
+            "O006/u2": 11806.0,
+            "O006/u3": 12357.0,
+            "O006/u4": 12914.0,
+            "O003/u1": 17942.0,
+            "O009/u1": 21831.0,
+            "O020/u1": 22839.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX056",
+          "old_due": 13291.0,
+          "new_due": 13260.0,
+          "quantity": 12,
+          "per_unit_completion": {
+            "O001/u1": 220.0,
+            "O001/u2": 469.0,
+            "O014/u1": 719.0,
+            "O007/u1": 2073.0,
+            "O007/u2": 2357.0,
+            "O010/u1": 3772.0,
+            "O010/u2": 3988.0,
+            "O016/u1": 5809.0,
+            "O016/u2": 6103.0,
+            "O021/u1": 12251.0,
+            "O024/u1": 12989.0,
+            "O024/u2": 13260.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX149",
+          "old_due": 23260.0,
+          "new_due": 23755.0,
+          "quantity": 12,
+          "per_unit_completion": {
+            "O001/u1": 866.0,
+            "O001/u2": 1323.0,
+            "O014/u1": 1782.0,
+            "O007/u1": 3910.0,
+            "O007/u2": 4368.0,
+            "O010/u1": 7039.0,
+            "O010/u2": 7511.0,
+            "O016/u1": 10200.0,
+            "O016/u2": 10660.0,
+            "O021/u1": 22285.0,
+            "O024/u1": 23296.0,
+            "O024/u2": 23755.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX056",
+          "old_due": 9037.0,
+          "new_due": 9065.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O019/u1": 1009.0,
+            "O017/u1": 8313.0,
+            "O017/u2": 8503.0,
+            "O013/u1": 8759.0,
+            "O013/u2": 9065.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX149",
+          "old_due": 15921.0,
+          "new_due": 16277.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O019/u1": 2340.0,
+            "O017/u1": 14610.0,
+            "O017/u2": 15166.0,
+            "O013/u1": 15723.0,
+            "O013/u2": 16277.0
+          }
+        }
+      ],
+      "R0": 6612.0,
+      "SA": 6273.0,
+      "B3": 33029.049999999996,
+      "B3_deficit": 12,
+      "B3_priority_sha256": "716f2b410f3e8e881261e2379e6e5dcec52bf611c7320c8dca5609de36a6d56e",
+      "cutoff": 6289.95
+    }
+  },
+  "sha256": {
+    "experiments/scenario_grid_A5/e2e4/protocol.json": "99a4b7707c89294eef72b0d0af38bb481a4fcd555e049925e5122f811369ff68",
+    "experiments/scenario_grid_A5/e2e4/run_b4.py": "c797d24d478cc9dcc6ec6bca783e3f7dfbd28f14a4dcb4589b41b5148df024eb",
+    "experiments/scenario_grid_A5/e2e4/rollout_b4.py": "3b90eee7ac952b58af82a5349b211eadfb9f71027517097ad24aae2e4a3027f6",
+    "experiments/scenario_grid_A5/decision.json": "6b966cb5b761d3a360b0b49289175cc86d8eb453d594746932543c45a96e7bd3",
+    "experiments/scenario_grid_A5/A5.lock.json": "beba738fffcf5bb4c2cdc4177a238652983509be389783cc2cfbf3e44e00a8b0",
+    "experiments/scenario_grid_A5/calibration.json": "23d1ce343488e9af469ecc29cdcf90264df115ac580e263f3058b6afcd638428",
+    "experiments/scenario_grid_A5/capacity_variant.xlsx": "56e919a665fbcabfd3934b481dbcc78f0d3457f4fc7d7696e781d5fcfb5a0510",
+    "experiments/scenario_grid_A5/scenario_freeze.json": "518b7ceebf4be3812e046184455bc801646493dbb818c317c5ce963fba81ae99",
+    "experiments/scenario_grid_A4/sequence_setup/source_workbook.xlsx": "b17de4e27e44198e4901f46056356d946695c2ee74742d2468de634c8f66a606",
+    "experiments/scenario_grid_A5/frontier_search_fix/decision.json": "8766fac9bc7d187be62299a212317a45db2e5ddcf67cea9b945c91c548d56fe2",
+    "experiments/scenario_grid_A5/frontier_search_fix/case_freeze.json": "84024a22fcb83d0095c5be2e53fa270750388734e24200fef8f4aff42f2a553b",
+    "experiments/scenario_grid_A5/frontier_search_fix/best.json": "3f3d51dec08effeb8e2495348a79651d36b2926d34310e5c884513141cd44c03",
+    "experiments/scenario_grid_A5/e2e3/decision.json": "14115589652d56d1e0aa5c9f0227bf7b84fd250d1a6215162bacfc4038cd737c",
+    "experiments/scenario_grid_A5/e2e3/lock.json": "f4e2b999fa6b44395daf66c1a79489423c9d3111fce904d3f5fadd73af8d9878",
+    "experiments/scenario_grid_A5/e2e3/scorer/checkpoint.pt": "1dd47bc95c9dd4c8ab605c293a191b40c3dd8e233b39b27e8f90fb7c1e008eef",
+    "experiments/scenario_grid_A5/frontier_search_fix/protocol.json": "b5f6330d31e4df8eea004b3f02c0ab0f8bf165f6b622e65622fbbf0c63ee2f07",
+    "experiments/scenario_grid_A5/frontier_search_fix/run_fix.py": "5c124b23b849ee59e8e0394bb795ad77ffe9dc21725dc4761ec3b7d6a834c6b3",
+    "experiments/scenario_grid_A5/frontier_search/best.json": "444b322f15edcfe7cd87be8ae96fab91ae423ae4d2300505d8b72e637ca0f809",
+    "experiments/scenario_grid_A5/frontier_search/decision.json": "7c0afd1738e073ea7c87a1fb2ed53c0f6b799716febc63340d966aa32e86e4e4",
+    "experiments/scenario_grid_A5/frontier_search/status.json": "7c0afd1738e073ea7c87a1fb2ed53c0f6b799716febc63340d966aa32e86e4e4",
+    "experiments/scenario_grid_A5/frontier_search/lock.json": "a55966ffaa5ca713501aa64da35322da6c54bb3c7fb16374be09c30d0d29e007",
+    "experiments/scenario_grid_A5/frontier_search/protocol.json": "7c78c5697e3345526e2b8194e8b7b2b5dac5e916ee1767c573b00dd28272ce63",
+    "experiments/scenario_grid_A5/frontier_search/run_b0.py": "505fae4531c51e75c981fb641e4364b728d749665d4a62b37a567c75667818c2",
+    "experiments/scenario_grid_A5/frontier_search/runtime_b0.py": "67130f881e6383eefe191852816f2746890ca169b11d6b3d16f5f55b1e89077b",
+    "experiments/scenario_grid_A4/sequence_setup/A4.setup.lock.json": "00fb1935247b9667f6751591625b3ce70c9aef1509cb42dedf31f46cca690069",
+    "experiments/scenario_grid_M9_20261209/search_m9.py": "1efa3e31bfa1f53be09b4130c4edfc84dc3d2769a4ca8328e4b8b1233a42d83a",
+    "experiments/scenario_grid_M9_20261209/list_scheduler.py": "ea7d0c197a06fb8f7244e2fd33dbddf7ed168ba92a85a8be2dbde36391ebdaae",
+    "experiments/scenario_grid_M9_20261209/search.md": "c6922cc1b4b3a62e46b980496836106d7fb03779d2c212975b239a9fba407a22",
+    "experiments/scenario_grid_M10_20261209/curve.md": "1525eeeef809140a237c5cc496bd0a1d6e6e29a9b579d15fd914bba30b9979b9",
+    "experiments/scenario_grid_M7_20261209/search.py": "107baf7d1a4190556151c2361f0b31658e09973f5f21db8f04a2405c3fe78fcc",
+    "experiments/scenario_grid_L1_20261208/indexed_runtime.py": "bd5c837905d2d198451f863f5c62fbcf47deeb83d1e57a04471e1ce4a318f222",
+    "experiments/scenario_grid_L1_20261208/runtime.py": "323b2965bd20b26d0c4e14c817c3dfc89baa3517ce61a5e83972a19f031725d0",
+    "experiments/scenario_grid_A5/development/proposed/380300/case.json": "8213c8e768540f088105f7f802e52b4bf581842eff716ee391c66911ce4b0b8d",
+    "experiments/scenario_grid_A5/development/proposed/380400/case.json": "7a8eb6349bc71ea18424ae1dae6e564536dcd15c34f78dfec6aa02bb691d1a75",
+    "experiments/scenario_grid_A5/development/proposed/380500/case.json": "efed5fd846f503cf180a84295f04ec623b96d1986ccec8f811141856f82278ad",
+    "experiments/scenario_grid_A5/development/proposed/380300/witness.jsonl.gz": "1bafba46502df470e7a3aaaa815955407349b9482482551f8b5d847d2519f8f2",
+    "experiments/scenario_grid_A5/development/proposed/380300/witness_setup.jsonl.gz": "55dea8a507a52b4efa78a19a3c424986a5059ce29b44b29648680e880e6bcf29",
+    "experiments/scenario_grid_A5/development/proposed/380300/receipt.json": "01d6c39e0fb7430b10c9afb319e5ee4f8874e0544920a7140093e7d38661107f",
+    "experiments/scenario_grid_A5/development/proposed/380400/witness.jsonl.gz": "e30aad7d4f42d03c0002a083c28c6ec5ad37a746fc8adeda5bd3902c8baf872c",
+    "experiments/scenario_grid_A5/development/proposed/380400/witness_setup.jsonl.gz": "bd087cbe226315167e020f51c19b9b5ca59dcb204a291a270f6e68050fd46fdf",
+    "experiments/scenario_grid_A5/development/proposed/380400/receipt.json": "a0c7492368be28b1e9d8c93e97ad64370fb05fe377c3f5333ca428bfc58d3458",
+    "experiments/scenario_grid_A5/development/proposed/380500/witness.jsonl.gz": "8eea110b6ae2088a4ee4761778e068e29c314a8495247135a46e457124b33134",
+    "experiments/scenario_grid_A5/development/proposed/380500/witness_setup.jsonl.gz": "c9f978445d041c348b56097fc104fc5ba56f60dfddc3741a02d8039711c54fea",
+    "experiments/scenario_grid_A5/development/proposed/380500/receipt.json": "dcbce9327b4d5cff0d5cf395cccd771eafb2e91d91e50c706f740e86a7c424fb",
+    "experiments/scenario_grid_A5/frontier_search_fix/cases/380300/case.json": "1fc80ab63764574bfd65aab9de320ae5e304841ad95642b00789cff26555ebd0",
+    "experiments/scenario_grid_A5/e2e3/eval/380300.json": "5bda5adc8a1be325c0c95c828acf94d2e0fda76f3d9eda1c2241cde255566d04",
+    "experiments/scenario_grid_A5/e2e3/scorer/380300_priority.json": "6622f1417f2598159f290b7be4fba952b842ebcb5b119af069ffa7d01a8b079c",
+    "experiments/scenario_grid_A5/frontier_search_fix/cases/380400/case.json": "da478d11737b2c1b468c301c295e75e6859e657b1ad2ac7e327a2e0a2d938ec0",
+    "experiments/scenario_grid_A5/e2e3/eval/380400.json": "8f2c4feccc498bdffabc7631ca2f9cfcd0a362ac056af4ea1944436f6a15198d",
+    "experiments/scenario_grid_A5/e2e3/scorer/380400_priority.json": "1bd4e4fac49945d43993a9873d8214a06fc9391400d6e493f54e6673e180448e",
+    "experiments/scenario_grid_A5/frontier_search_fix/cases/380500/case.json": "4a931dbc2f660c4dd1dba572b2033c9ad190e8208c7b951b85a46aa990b85045",
+    "experiments/scenario_grid_A5/e2e3/eval/380500.json": "dccbfb17c381d8a43594d2b63159e190c5b9ef2ae22f8de587eabac9b536812c",
+    "experiments/scenario_grid_A5/e2e3/scorer/380500_priority.json": "716f2b410f3e8e881261e2379e6e5dcec52bf611c7320c8dca5609de36a6d56e"
+  }
+}

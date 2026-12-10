@@ -1,0 +1,1558 @@
+{
+  "accepted": false,
+  "headcounts": {
+    "001": 7,
+    "002": 3,
+    "003": 10,
+    "004": 10,
+    "005": 5,
+    "006": 4
+  },
+  "original_headcounts": {
+    "001": 7,
+    "002": 6,
+    "003": 10,
+    "004": 10,
+    "005": 6,
+    "006": 4
+  },
+  "internals_floor": {
+    "002": 3,
+    "003": 5,
+    "004": 5,
+    "005": 4,
+    "001": 0,
+    "006": 4
+  },
+  "max_pure_crew_request": {
+    "002": 3,
+    "003": 5,
+    "004": 5,
+    "005": 4,
+    "001": 1,
+    "006": 4
+  },
+  "retained_absence_workers": [
+    "E2",
+    "E3"
+  ],
+  "utilization_accepted": {
+    "380300": false,
+    "380400": false,
+    "380500": false
+  },
+  "source_order_windows_days": [
+    [
+      "1",
+      62
+    ],
+    [
+      "2",
+      132
+    ],
+    [
+      "3",
+      84
+    ],
+    [
+      "4",
+      125
+    ],
+    [
+      "5",
+      13
+    ],
+    [
+      "6",
+      31
+    ],
+    [
+      "7",
+      99
+    ],
+    [
+      "8",
+      63
+    ],
+    [
+      "9",
+      105
+    ],
+    [
+      "10",
+      59
+    ],
+    [
+      "11",
+      42
+    ],
+    [
+      "12",
+      23
+    ]
+  ],
+  "attempts": [
+    {
+      "stage": "proposed",
+      "headcounts": {
+        "001": 7,
+        "002": 3,
+        "003": 10,
+        "004": 10,
+        "005": 5,
+        "006": 4
+      },
+      "witnesses": [
+        {
+          "seed": 380300,
+          "group": {
+            "id": "12",
+            "load": 12,
+            "case_seeds": [
+              380300,
+              380399
+            ],
+            "sample_seed": 319901,
+            "target_sites": 4
+          },
+          "valid": true,
+          "case": "development/proposed/380300/case.json",
+          "case_sha256": "8213c8e768540f088105f7f802e52b4bf581842eff716ee391c66911ce4b0b8d",
+          "witness_sha256": "1bafba46502df470e7a3aaaa815955407349b9482482551f8b5d847d2519f8f2",
+          "setup_trace_sha256": "55dea8a507a52b4efa78a19a3c424986a5059ce29b44b29648680e880e6bcf29",
+          "resource_audit": {
+            "valid": true,
+            "errors": [],
+            "records": 3621,
+            "makespan_productive_minutes": 12558.0,
+            "external_person_minutes": 11192.0,
+            "setup_segments": 257,
+            "setup_machine_minutes": 4915.0
+          },
+          "utilization": {
+            "days": 27,
+            "crews": {
+              "001": {
+                "busy_minutes": 1408.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 7,
+                "nominal_person_minutes": 90720.0,
+                "effective_person_minutes": 90720.0,
+                "utilization": 0.015520282186948854,
+                "effective_utilization": 0.015520282186948854,
+                "work_over_45_day_capacity": 0.009312169312169312
+              },
+              "002": {
+                "busy_minutes": 15246.0,
+                "peak_concurrent": 3,
+                "minutes_at_full_available_capacity": 5082.0,
+                "count": 3,
+                "nominal_person_minutes": 38880.0,
+                "effective_person_minutes": 38880.0,
+                "utilization": 0.3921296296296296,
+                "effective_utilization": 0.3921296296296296,
+                "work_over_45_day_capacity": 0.23527777777777778
+              },
+              "003": {
+                "busy_minutes": 23713.0,
+                "peak_concurrent": 5,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 10,
+                "nominal_person_minutes": 129600.0,
+                "effective_person_minutes": 129600.0,
+                "utilization": 0.18297067901234568,
+                "effective_utilization": 0.18297067901234568,
+                "work_over_45_day_capacity": 0.10978240740740741
+              },
+              "004": {
+                "busy_minutes": 22110.0,
+                "peak_concurrent": 10,
+                "minutes_at_full_available_capacity": 231.0,
+                "count": 10,
+                "nominal_person_minutes": 129600.0,
+                "effective_person_minutes": 129600.0,
+                "utilization": 0.17060185185185187,
+                "effective_utilization": 0.17060185185185187,
+                "work_over_45_day_capacity": 0.10236111111111111
+              },
+              "005": {
+                "busy_minutes": 49452.0,
+                "peak_concurrent": 5,
+                "minutes_at_full_available_capacity": 3310.0,
+                "count": 5,
+                "nominal_person_minutes": 64800.0,
+                "effective_person_minutes": 64560.0,
+                "utilization": 0.7631481481481481,
+                "effective_utilization": 0.7659851301115241,
+                "work_over_45_day_capacity": 0.4578888888888889
+              },
+              "006": {
+                "busy_minutes": 13564.0,
+                "peak_concurrent": 4,
+                "minutes_at_full_available_capacity": 3243.0,
+                "count": 4,
+                "nominal_person_minutes": 51840.0,
+                "effective_person_minutes": 51840.0,
+                "utilization": 0.26165123456790124,
+                "effective_utilization": 0.26165123456790124,
+                "work_over_45_day_capacity": 0.15699074074074074
+              },
+              "external": {
+                "busy_minutes": 11192.0,
+                "peak_concurrent": 6,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 30,
+                "nominal_person_minutes": 388800.0,
+                "effective_person_minutes": 388800.0,
+                "utilization": 0.028786008230452676,
+                "effective_utilization": 0.028786008230452676,
+                "work_over_45_day_capacity": 0.017271604938271606
+              }
+            },
+            "equipment": {
+              "设备1": {
+                "busy_minutes": 6037.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 533.0,
+                "count": 2,
+                "available_minutes": 25116.0,
+                "utilization": 0.2403647077560121
+              },
+              "设备2": {
+                "busy_minutes": 19387.0,
+                "peak_concurrent": 3,
+                "minutes_at_full_available_capacity": 5424.0,
+                "count": 3,
+                "available_minutes": 37494.0,
+                "utilization": 0.5170693977703099
+              },
+              "设备3": {
+                "busy_minutes": 2981.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 19.0,
+                "count": 2,
+                "available_minutes": 25116.0,
+                "utilization": 0.11868928173276
+              },
+              "设备4": {
+                "busy_minutes": 19752.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 3,
+                "available_minutes": 37674.0,
+                "utilization": 0.5242873068960026
+              },
+              "设备5": {
+                "busy_minutes": 1408.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 1408.0,
+                "count": 1,
+                "available_minutes": 12558.0,
+                "utilization": 0.11211976429367734
+              },
+              "设备6": {
+                "busy_minutes": 0.0,
+                "peak_concurrent": 0,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 80,
+                "available_minutes": 1004640.0,
+                "utilization": 0.0
+              },
+              "设备7": {
+                "busy_minutes": 0.0,
+                "peak_concurrent": 0,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 40,
+                "available_minutes": 502320.0,
+                "utilization": 0.0
+              },
+              "设备8": {
+                "busy_minutes": 3608.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 237.0,
+                "count": 2,
+                "available_minutes": 25116.0,
+                "utilization": 0.14365344800127408
+              },
+              "设备9": {
+                "busy_minutes": 1085.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 1085.0,
+                "count": 1,
+                "available_minutes": 12558.0,
+                "utilization": 0.08639910813823858
+              },
+              "设备10": {
+                "busy_minutes": 550.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 550.0,
+                "count": 1,
+                "available_minutes": 12558.0,
+                "utilization": 0.04379678292721771
+              },
+              "设备11": {
+                "busy_minutes": 0.0,
+                "peak_concurrent": 0,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 20,
+                "available_minutes": 251160.0,
+                "utilization": 0.0
+              },
+              "设备12": {
+                "busy_minutes": 3762.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 1881.0,
+                "count": 2,
+                "available_minutes": 25116.0,
+                "utilization": 0.14978499761108457
+              }
+            }
+          },
+          "labor_bound": {
+            "crew_workload": {
+              "002": 15246,
+              "003": 23713,
+              "004": 22110,
+              "005": 58868,
+              "001": 1408,
+              "006": 15340
+            },
+            "mandatory_internal": {
+              "002": 15246,
+              "003": 23713,
+              "004": 19338,
+              "005": 49100,
+              "001": 0,
+              "006": 13564
+            },
+            "min_shifts": 21,
+            "upper_utilization": {
+              "001": 0.019954648526077097,
+              "002": 0.5041666666666667,
+              "003": 0.2352480158730159,
+              "004": 0.2193452380952381,
+              "005": 1.168015873015873,
+              "006": 0.3804563492063492
+            }
+          },
+          "TWT": 1561.0,
+          "late_orders": 5,
+          "node_deficit": 7,
+          "a4_reference": {
+            "span": 12240.0,
+            "TWT": 0.0
+          }
+        },
+        {
+          "seed": 380400,
+          "group": {
+            "id": "24a",
+            "load": 24,
+            "case_seeds": [
+              380400,
+              380499
+            ],
+            "sample_seed": 319902,
+            "target_sites": 8
+          },
+          "valid": true,
+          "case": "development/proposed/380400/case.json",
+          "case_sha256": "7a8eb6349bc71ea18424ae1dae6e564536dcd15c34f78dfec6aa02bb691d1a75",
+          "witness_sha256": "e30aad7d4f42d03c0002a083c28c6ec5ad37a746fc8adeda5bd3902c8baf872c",
+          "setup_trace_sha256": "bd087cbe226315167e020f51c19b9b5ca59dcb204a291a270f6e68050fd46fdf",
+          "resource_audit": {
+            "valid": true,
+            "errors": [],
+            "records": 8617,
+            "makespan_productive_minutes": 28540.0,
+            "external_person_minutes": 26430.0,
+            "setup_segments": 401,
+            "setup_machine_minutes": 7435.0
+          },
+          "utilization": {
+            "days": 60,
+            "crews": {
+              "001": {
+                "busy_minutes": 3328.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 7,
+                "nominal_person_minutes": 201600.0,
+                "effective_person_minutes": 201600.0,
+                "utilization": 0.01650793650793651,
+                "effective_utilization": 0.01650793650793651,
+                "work_over_45_day_capacity": 0.02201058201058201
+              },
+              "002": {
+                "busy_minutes": 36036.0,
+                "peak_concurrent": 3,
+                "minutes_at_full_available_capacity": 12012.0,
+                "count": 3,
+                "nominal_person_minutes": 86400.0,
+                "effective_person_minutes": 86400.0,
+                "utilization": 0.4170833333333333,
+                "effective_utilization": 0.4170833333333333,
+                "work_over_45_day_capacity": 0.5561111111111111
+              },
+              "003": {
+                "busy_minutes": 57658.0,
+                "peak_concurrent": 5,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 10,
+                "nominal_person_minutes": 288000.0,
+                "effective_person_minutes": 288000.0,
+                "utilization": 0.2002013888888889,
+                "effective_utilization": 0.2002013888888889,
+                "work_over_45_day_capacity": 0.26693518518518516
+              },
+              "004": {
+                "busy_minutes": 52260.0,
+                "peak_concurrent": 10,
+                "minutes_at_full_available_capacity": 202.0,
+                "count": 10,
+                "nominal_person_minutes": 288000.0,
+                "effective_person_minutes": 288000.0,
+                "utilization": 0.18145833333333333,
+                "effective_utilization": 0.18145833333333333,
+                "work_over_45_day_capacity": 0.24194444444444443
+              },
+              "005": {
+                "busy_minutes": 118108.0,
+                "peak_concurrent": 5,
+                "minutes_at_full_available_capacity": 7610.0,
+                "count": 5,
+                "nominal_person_minutes": 144000.0,
+                "effective_person_minutes": 143760.0,
+                "utilization": 0.8201944444444444,
+                "effective_utilization": 0.8215637173066221,
+                "work_over_45_day_capacity": 1.0935925925925927
+              },
+              "006": {
+                "busy_minutes": 31822.0,
+                "peak_concurrent": 4,
+                "minutes_at_full_available_capacity": 7613.0,
+                "count": 4,
+                "nominal_person_minutes": 115200.0,
+                "effective_person_minutes": 115200.0,
+                "utilization": 0.2762326388888889,
+                "effective_utilization": 0.2762326388888889,
+                "work_over_45_day_capacity": 0.3683101851851852
+              },
+              "external": {
+                "busy_minutes": 26430.0,
+                "peak_concurrent": 8,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 30,
+                "nominal_person_minutes": 864000.0,
+                "effective_person_minutes": 864000.0,
+                "utilization": 0.03059027777777778,
+                "effective_utilization": 0.03059027777777778,
+                "work_over_45_day_capacity": 0.04078703703703704
+              }
+            },
+            "equipment": {
+              "设备1": {
+                "busy_minutes": 13214.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 662.0,
+                "count": 2,
+                "available_minutes": 57080.0,
+                "utilization": 0.23149964961457603
+              },
+              "设备2": {
+                "busy_minutes": 43421.0,
+                "peak_concurrent": 3,
+                "minutes_at_full_available_capacity": 12254.0,
+                "count": 3,
+                "available_minutes": 85440.0,
+                "utilization": 0.5082045880149813
+              },
+              "设备3": {
+                "busy_minutes": 6941.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 3.0,
+                "count": 2,
+                "available_minutes": 57080.0,
+                "utilization": 0.12160126138752628
+              },
+              "设备4": {
+                "busy_minutes": 47250.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 3,
+                "available_minutes": 85620.0,
+                "utilization": 0.5518570427470217
+              },
+              "设备5": {
+                "busy_minutes": 3328.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 3328.0,
+                "count": 1,
+                "available_minutes": 28540.0,
+                "utilization": 0.1166082690960056
+              },
+              "设备6": {
+                "busy_minutes": 0.0,
+                "peak_concurrent": 0,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 80,
+                "available_minutes": 2283200.0,
+                "utilization": 0.0
+              },
+              "设备7": {
+                "busy_minutes": 0.0,
+                "peak_concurrent": 0,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 40,
+                "available_minutes": 1141600.0,
+                "utilization": 0.0
+              },
+              "设备8": {
+                "busy_minutes": 8528.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 633.0,
+                "count": 2,
+                "available_minutes": 57080.0,
+                "utilization": 0.14940434477925718
+              },
+              "设备9": {
+                "busy_minutes": 2420.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 2420.0,
+                "count": 1,
+                "available_minutes": 28540.0,
+                "utilization": 0.08479327259985985
+              },
+              "设备10": {
+                "busy_minutes": 1230.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 1230.0,
+                "count": 1,
+                "available_minutes": 28540.0,
+                "utilization": 0.04309740714786265
+              },
+              "设备11": {
+                "busy_minutes": 0.0,
+                "peak_concurrent": 0,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 20,
+                "available_minutes": 570800.0,
+                "utilization": 0.0
+              },
+              "设备12": {
+                "busy_minutes": 8566.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 4283.0,
+                "count": 2,
+                "available_minutes": 57080.0,
+                "utilization": 0.15007007708479328
+              }
+            }
+          },
+          "labor_bound": {
+            "crew_workload": {
+              "002": 36036,
+              "003": 57658,
+              "004": 52260,
+              "005": 140428,
+              "001": 3328,
+              "006": 35932
+            },
+            "mandatory_internal": {
+              "002": 36036,
+              "003": 57658,
+              "004": 45708,
+              "005": 117340,
+              "001": 0,
+              "006": 31822
+            },
+            "min_shifts": 49,
+            "upper_utilization": {
+              "001": 0.02021379980563654,
+              "002": 0.5107142857142857,
+              "003": 0.24514455782312924,
+              "004": 0.2221938775510204,
+              "005": 1.1941156462585034,
+              "006": 0.38193027210884356
+            }
+          },
+          "TWT": 5744.0,
+          "late_orders": 9,
+          "node_deficit": 12,
+          "a4_reference": {
+            "span": 27878.0,
+            "TWT": 0.0
+          }
+        },
+        {
+          "seed": 380500,
+          "group": {
+            "id": "24b",
+            "load": 24,
+            "case_seeds": [
+              380500,
+              380599
+            ],
+            "sample_seed": 319903,
+            "target_sites": 8
+          },
+          "valid": true,
+          "case": "development/proposed/380500/case.json",
+          "case_sha256": "efed5fd846f503cf180a84295f04ec623b96d1986ccec8f811141856f82278ad",
+          "witness_sha256": "8eea110b6ae2088a4ee4761778e068e29c314a8495247135a46e457124b33134",
+          "setup_trace_sha256": "c9f978445d041c348b56097fc104fc5ba56f60dfddc3741a02d8039711c54fea",
+          "resource_audit": {
+            "valid": true,
+            "errors": [],
+            "records": 7563,
+            "makespan_productive_minutes": 24871.0,
+            "external_person_minutes": 23631.0,
+            "setup_segments": 383,
+            "setup_machine_minutes": 7260.0
+          },
+          "utilization": {
+            "days": 52,
+            "crews": {
+              "001": {
+                "busy_minutes": 2944.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 7,
+                "nominal_person_minutes": 174720.0,
+                "effective_person_minutes": 174720.0,
+                "utilization": 0.01684981684981685,
+                "effective_utilization": 0.01684981684981685,
+                "work_over_45_day_capacity": 0.019470899470899472
+              },
+              "002": {
+                "busy_minutes": 31878.0,
+                "peak_concurrent": 3,
+                "minutes_at_full_available_capacity": 10626.0,
+                "count": 3,
+                "nominal_person_minutes": 74880.0,
+                "effective_person_minutes": 74880.0,
+                "utilization": 0.42572115384615383,
+                "effective_utilization": 0.42572115384615383,
+                "work_over_45_day_capacity": 0.49194444444444446
+              },
+              "003": {
+                "busy_minutes": 49099.0,
+                "peak_concurrent": 5,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 10,
+                "nominal_person_minutes": 249600.0,
+                "effective_person_minutes": 249600.0,
+                "utilization": 0.19671073717948717,
+                "effective_utilization": 0.19671073717948717,
+                "work_over_45_day_capacity": 0.2273101851851852
+              },
+              "004": {
+                "busy_minutes": 46230.0,
+                "peak_concurrent": 10,
+                "minutes_at_full_available_capacity": 302.0,
+                "count": 10,
+                "nominal_person_minutes": 249600.0,
+                "effective_person_minutes": 249600.0,
+                "utilization": 0.18521634615384616,
+                "effective_utilization": 0.18521634615384616,
+                "work_over_45_day_capacity": 0.2140277777777778
+              },
+              "005": {
+                "busy_minutes": 103337.0,
+                "peak_concurrent": 5,
+                "minutes_at_full_available_capacity": 6712.5,
+                "count": 5,
+                "nominal_person_minutes": 124800.0,
+                "effective_person_minutes": 124680.0,
+                "utilization": 0.8280208333333333,
+                "effective_utilization": 0.8288177735001604,
+                "work_over_45_day_capacity": 0.9568240740740741
+              },
+              "006": {
+                "busy_minutes": 28216.0,
+                "peak_concurrent": 4,
+                "minutes_at_full_available_capacity": 6749.0,
+                "count": 4,
+                "nominal_person_minutes": 99840.0,
+                "effective_person_minutes": 99840.0,
+                "utilization": 0.2826121794871795,
+                "effective_utilization": 0.2826121794871795,
+                "work_over_45_day_capacity": 0.32657407407407407
+              },
+              "external": {
+                "busy_minutes": 23631.0,
+                "peak_concurrent": 6,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 30,
+                "nominal_person_minutes": 748800.0,
+                "effective_person_minutes": 748800.0,
+                "utilization": 0.03155849358974359,
+                "effective_utilization": 0.03155849358974359,
+                "work_over_45_day_capacity": 0.03646759259259259
+              }
+            },
+            "equipment": {
+              "设备1": {
+                "busy_minutes": 11961.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 764.0,
+                "count": 2,
+                "available_minutes": 49742.0,
+                "utilization": 0.2404607776124804
+              },
+              "设备2": {
+                "busy_minutes": 37868.0,
+                "peak_concurrent": 3,
+                "minutes_at_full_available_capacity": 10779.0,
+                "count": 3,
+                "available_minutes": 74433.0,
+                "utilization": 0.5087528381228756
+              },
+              "设备3": {
+                "busy_minutes": 6158.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 9.0,
+                "count": 2,
+                "available_minutes": 49742.0,
+                "utilization": 0.12379880181737767
+              },
+              "设备4": {
+                "busy_minutes": 41332.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 3,
+                "available_minutes": 74613.0,
+                "utilization": 0.553951724230362
+              },
+              "设备5": {
+                "busy_minutes": 2944.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 2944.0,
+                "count": 1,
+                "available_minutes": 24871.0,
+                "utilization": 0.11837079329339391
+              },
+              "设备6": {
+                "busy_minutes": 0.0,
+                "peak_concurrent": 0,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 80,
+                "available_minutes": 1989680.0,
+                "utilization": 0.0
+              },
+              "设备7": {
+                "busy_minutes": 0.0,
+                "peak_concurrent": 0,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 40,
+                "available_minutes": 994840.0,
+                "utilization": 0.0
+              },
+              "设备8": {
+                "busy_minutes": 7544.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 600.0,
+                "count": 2,
+                "available_minutes": 49742.0,
+                "utilization": 0.15166257890716095
+              },
+              "设备9": {
+                "busy_minutes": 2169.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 2169.0,
+                "count": 1,
+                "available_minutes": 24871.0,
+                "utilization": 0.08721000361867234
+              },
+              "设备10": {
+                "busy_minutes": 1100.0,
+                "peak_concurrent": 1,
+                "minutes_at_full_available_capacity": 1100.0,
+                "count": 1,
+                "available_minutes": 24871.0,
+                "utilization": 0.044228217602830605
+              },
+              "设备11": {
+                "busy_minutes": 0.0,
+                "peak_concurrent": 0,
+                "minutes_at_full_available_capacity": 0.0,
+                "count": 20,
+                "available_minutes": 497420.0,
+                "utilization": 0.0
+              },
+              "设备12": {
+                "busy_minutes": 7616.0,
+                "peak_concurrent": 2,
+                "minutes_at_full_available_capacity": 3808.0,
+                "count": 2,
+                "available_minutes": 49742.0,
+                "utilization": 0.15311004784688995
+              }
+            }
+          },
+          "labor_bound": {
+            "crew_workload": {
+              "002": 31878,
+              "003": 49099,
+              "004": 46230,
+              "005": 123308,
+              "001": 2944,
+              "006": 31876
+            },
+            "mandatory_internal": {
+              "002": 31878,
+              "003": 49099,
+              "004": 40434,
+              "005": 102884,
+              "001": 0,
+              "006": 28216
+            },
+            "min_shifts": 43,
+            "upper_utilization": {
+              "001": 0.020376522702104098,
+              "002": 0.5148255813953488,
+              "003": 0.2378827519379845,
+              "004": 0.22398255813953488,
+              "005": 1.19484496124031,
+              "006": 0.38609496124031006
+            }
+          },
+          "TWT": 6612.0,
+          "late_orders": 12,
+          "node_deficit": 6,
+          "a4_reference": {
+            "span": 24356.0,
+            "TWT": 0.0
+          }
+        }
+      ]
+    }
+  ],
+  "cases": [
+    {
+      "seed": 380300,
+      "group": {
+        "id": "12",
+        "load": 12,
+        "case_seeds": [
+          380300,
+          380399
+        ],
+        "sample_seed": 319901,
+        "target_sites": 4
+      },
+      "valid": true,
+      "case": "development/proposed/380300/case.json",
+      "case_sha256": "8213c8e768540f088105f7f802e52b4bf581842eff716ee391c66911ce4b0b8d",
+      "witness_sha256": "1bafba46502df470e7a3aaaa815955407349b9482482551f8b5d847d2519f8f2",
+      "setup_trace_sha256": "55dea8a507a52b4efa78a19a3c424986a5059ce29b44b29648680e880e6bcf29",
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 3621,
+        "makespan_productive_minutes": 12558.0,
+        "external_person_minutes": 11192.0,
+        "setup_segments": 257,
+        "setup_machine_minutes": 4915.0
+      },
+      "utilization": {
+        "days": 27,
+        "crews": {
+          "001": {
+            "busy_minutes": 1408.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 7,
+            "nominal_person_minutes": 90720.0,
+            "effective_person_minutes": 90720.0,
+            "utilization": 0.015520282186948854,
+            "effective_utilization": 0.015520282186948854,
+            "work_over_45_day_capacity": 0.009312169312169312
+          },
+          "002": {
+            "busy_minutes": 15246.0,
+            "peak_concurrent": 3,
+            "minutes_at_full_available_capacity": 5082.0,
+            "count": 3,
+            "nominal_person_minutes": 38880.0,
+            "effective_person_minutes": 38880.0,
+            "utilization": 0.3921296296296296,
+            "effective_utilization": 0.3921296296296296,
+            "work_over_45_day_capacity": 0.23527777777777778
+          },
+          "003": {
+            "busy_minutes": 23713.0,
+            "peak_concurrent": 5,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 10,
+            "nominal_person_minutes": 129600.0,
+            "effective_person_minutes": 129600.0,
+            "utilization": 0.18297067901234568,
+            "effective_utilization": 0.18297067901234568,
+            "work_over_45_day_capacity": 0.10978240740740741
+          },
+          "004": {
+            "busy_minutes": 22110.0,
+            "peak_concurrent": 10,
+            "minutes_at_full_available_capacity": 231.0,
+            "count": 10,
+            "nominal_person_minutes": 129600.0,
+            "effective_person_minutes": 129600.0,
+            "utilization": 0.17060185185185187,
+            "effective_utilization": 0.17060185185185187,
+            "work_over_45_day_capacity": 0.10236111111111111
+          },
+          "005": {
+            "busy_minutes": 49452.0,
+            "peak_concurrent": 5,
+            "minutes_at_full_available_capacity": 3310.0,
+            "count": 5,
+            "nominal_person_minutes": 64800.0,
+            "effective_person_minutes": 64560.0,
+            "utilization": 0.7631481481481481,
+            "effective_utilization": 0.7659851301115241,
+            "work_over_45_day_capacity": 0.4578888888888889
+          },
+          "006": {
+            "busy_minutes": 13564.0,
+            "peak_concurrent": 4,
+            "minutes_at_full_available_capacity": 3243.0,
+            "count": 4,
+            "nominal_person_minutes": 51840.0,
+            "effective_person_minutes": 51840.0,
+            "utilization": 0.26165123456790124,
+            "effective_utilization": 0.26165123456790124,
+            "work_over_45_day_capacity": 0.15699074074074074
+          },
+          "external": {
+            "busy_minutes": 11192.0,
+            "peak_concurrent": 6,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 30,
+            "nominal_person_minutes": 388800.0,
+            "effective_person_minutes": 388800.0,
+            "utilization": 0.028786008230452676,
+            "effective_utilization": 0.028786008230452676,
+            "work_over_45_day_capacity": 0.017271604938271606
+          }
+        },
+        "equipment": {
+          "设备1": {
+            "busy_minutes": 6037.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 533.0,
+            "count": 2,
+            "available_minutes": 25116.0,
+            "utilization": 0.2403647077560121
+          },
+          "设备2": {
+            "busy_minutes": 19387.0,
+            "peak_concurrent": 3,
+            "minutes_at_full_available_capacity": 5424.0,
+            "count": 3,
+            "available_minutes": 37494.0,
+            "utilization": 0.5170693977703099
+          },
+          "设备3": {
+            "busy_minutes": 2981.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 19.0,
+            "count": 2,
+            "available_minutes": 25116.0,
+            "utilization": 0.11868928173276
+          },
+          "设备4": {
+            "busy_minutes": 19752.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 3,
+            "available_minutes": 37674.0,
+            "utilization": 0.5242873068960026
+          },
+          "设备5": {
+            "busy_minutes": 1408.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 1408.0,
+            "count": 1,
+            "available_minutes": 12558.0,
+            "utilization": 0.11211976429367734
+          },
+          "设备6": {
+            "busy_minutes": 0.0,
+            "peak_concurrent": 0,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 80,
+            "available_minutes": 1004640.0,
+            "utilization": 0.0
+          },
+          "设备7": {
+            "busy_minutes": 0.0,
+            "peak_concurrent": 0,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 40,
+            "available_minutes": 502320.0,
+            "utilization": 0.0
+          },
+          "设备8": {
+            "busy_minutes": 3608.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 237.0,
+            "count": 2,
+            "available_minutes": 25116.0,
+            "utilization": 0.14365344800127408
+          },
+          "设备9": {
+            "busy_minutes": 1085.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 1085.0,
+            "count": 1,
+            "available_minutes": 12558.0,
+            "utilization": 0.08639910813823858
+          },
+          "设备10": {
+            "busy_minutes": 550.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 550.0,
+            "count": 1,
+            "available_minutes": 12558.0,
+            "utilization": 0.04379678292721771
+          },
+          "设备11": {
+            "busy_minutes": 0.0,
+            "peak_concurrent": 0,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 20,
+            "available_minutes": 251160.0,
+            "utilization": 0.0
+          },
+          "设备12": {
+            "busy_minutes": 3762.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 1881.0,
+            "count": 2,
+            "available_minutes": 25116.0,
+            "utilization": 0.14978499761108457
+          }
+        }
+      },
+      "labor_bound": {
+        "crew_workload": {
+          "002": 15246,
+          "003": 23713,
+          "004": 22110,
+          "005": 58868,
+          "001": 1408,
+          "006": 15340
+        },
+        "mandatory_internal": {
+          "002": 15246,
+          "003": 23713,
+          "004": 19338,
+          "005": 49100,
+          "001": 0,
+          "006": 13564
+        },
+        "min_shifts": 21,
+        "upper_utilization": {
+          "001": 0.019954648526077097,
+          "002": 0.5041666666666667,
+          "003": 0.2352480158730159,
+          "004": 0.2193452380952381,
+          "005": 1.168015873015873,
+          "006": 0.3804563492063492
+        }
+      },
+      "TWT": 1561.0,
+      "late_orders": 5,
+      "node_deficit": 7,
+      "a4_reference": {
+        "span": 12240.0,
+        "TWT": 0.0
+      }
+    },
+    {
+      "seed": 380400,
+      "group": {
+        "id": "24a",
+        "load": 24,
+        "case_seeds": [
+          380400,
+          380499
+        ],
+        "sample_seed": 319902,
+        "target_sites": 8
+      },
+      "valid": true,
+      "case": "development/proposed/380400/case.json",
+      "case_sha256": "7a8eb6349bc71ea18424ae1dae6e564536dcd15c34f78dfec6aa02bb691d1a75",
+      "witness_sha256": "e30aad7d4f42d03c0002a083c28c6ec5ad37a746fc8adeda5bd3902c8baf872c",
+      "setup_trace_sha256": "bd087cbe226315167e020f51c19b9b5ca59dcb204a291a270f6e68050fd46fdf",
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 8617,
+        "makespan_productive_minutes": 28540.0,
+        "external_person_minutes": 26430.0,
+        "setup_segments": 401,
+        "setup_machine_minutes": 7435.0
+      },
+      "utilization": {
+        "days": 60,
+        "crews": {
+          "001": {
+            "busy_minutes": 3328.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 7,
+            "nominal_person_minutes": 201600.0,
+            "effective_person_minutes": 201600.0,
+            "utilization": 0.01650793650793651,
+            "effective_utilization": 0.01650793650793651,
+            "work_over_45_day_capacity": 0.02201058201058201
+          },
+          "002": {
+            "busy_minutes": 36036.0,
+            "peak_concurrent": 3,
+            "minutes_at_full_available_capacity": 12012.0,
+            "count": 3,
+            "nominal_person_minutes": 86400.0,
+            "effective_person_minutes": 86400.0,
+            "utilization": 0.4170833333333333,
+            "effective_utilization": 0.4170833333333333,
+            "work_over_45_day_capacity": 0.5561111111111111
+          },
+          "003": {
+            "busy_minutes": 57658.0,
+            "peak_concurrent": 5,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 10,
+            "nominal_person_minutes": 288000.0,
+            "effective_person_minutes": 288000.0,
+            "utilization": 0.2002013888888889,
+            "effective_utilization": 0.2002013888888889,
+            "work_over_45_day_capacity": 0.26693518518518516
+          },
+          "004": {
+            "busy_minutes": 52260.0,
+            "peak_concurrent": 10,
+            "minutes_at_full_available_capacity": 202.0,
+            "count": 10,
+            "nominal_person_minutes": 288000.0,
+            "effective_person_minutes": 288000.0,
+            "utilization": 0.18145833333333333,
+            "effective_utilization": 0.18145833333333333,
+            "work_over_45_day_capacity": 0.24194444444444443
+          },
+          "005": {
+            "busy_minutes": 118108.0,
+            "peak_concurrent": 5,
+            "minutes_at_full_available_capacity": 7610.0,
+            "count": 5,
+            "nominal_person_minutes": 144000.0,
+            "effective_person_minutes": 143760.0,
+            "utilization": 0.8201944444444444,
+            "effective_utilization": 0.8215637173066221,
+            "work_over_45_day_capacity": 1.0935925925925927
+          },
+          "006": {
+            "busy_minutes": 31822.0,
+            "peak_concurrent": 4,
+            "minutes_at_full_available_capacity": 7613.0,
+            "count": 4,
+            "nominal_person_minutes": 115200.0,
+            "effective_person_minutes": 115200.0,
+            "utilization": 0.2762326388888889,
+            "effective_utilization": 0.2762326388888889,
+            "work_over_45_day_capacity": 0.3683101851851852
+          },
+          "external": {
+            "busy_minutes": 26430.0,
+            "peak_concurrent": 8,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 30,
+            "nominal_person_minutes": 864000.0,
+            "effective_person_minutes": 864000.0,
+            "utilization": 0.03059027777777778,
+            "effective_utilization": 0.03059027777777778,
+            "work_over_45_day_capacity": 0.04078703703703704
+          }
+        },
+        "equipment": {
+          "设备1": {
+            "busy_minutes": 13214.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 662.0,
+            "count": 2,
+            "available_minutes": 57080.0,
+            "utilization": 0.23149964961457603
+          },
+          "设备2": {
+            "busy_minutes": 43421.0,
+            "peak_concurrent": 3,
+            "minutes_at_full_available_capacity": 12254.0,
+            "count": 3,
+            "available_minutes": 85440.0,
+            "utilization": 0.5082045880149813
+          },
+          "设备3": {
+            "busy_minutes": 6941.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 3.0,
+            "count": 2,
+            "available_minutes": 57080.0,
+            "utilization": 0.12160126138752628
+          },
+          "设备4": {
+            "busy_minutes": 47250.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 3,
+            "available_minutes": 85620.0,
+            "utilization": 0.5518570427470217
+          },
+          "设备5": {
+            "busy_minutes": 3328.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 3328.0,
+            "count": 1,
+            "available_minutes": 28540.0,
+            "utilization": 0.1166082690960056
+          },
+          "设备6": {
+            "busy_minutes": 0.0,
+            "peak_concurrent": 0,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 80,
+            "available_minutes": 2283200.0,
+            "utilization": 0.0
+          },
+          "设备7": {
+            "busy_minutes": 0.0,
+            "peak_concurrent": 0,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 40,
+            "available_minutes": 1141600.0,
+            "utilization": 0.0
+          },
+          "设备8": {
+            "busy_minutes": 8528.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 633.0,
+            "count": 2,
+            "available_minutes": 57080.0,
+            "utilization": 0.14940434477925718
+          },
+          "设备9": {
+            "busy_minutes": 2420.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 2420.0,
+            "count": 1,
+            "available_minutes": 28540.0,
+            "utilization": 0.08479327259985985
+          },
+          "设备10": {
+            "busy_minutes": 1230.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 1230.0,
+            "count": 1,
+            "available_minutes": 28540.0,
+            "utilization": 0.04309740714786265
+          },
+          "设备11": {
+            "busy_minutes": 0.0,
+            "peak_concurrent": 0,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 20,
+            "available_minutes": 570800.0,
+            "utilization": 0.0
+          },
+          "设备12": {
+            "busy_minutes": 8566.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 4283.0,
+            "count": 2,
+            "available_minutes": 57080.0,
+            "utilization": 0.15007007708479328
+          }
+        }
+      },
+      "labor_bound": {
+        "crew_workload": {
+          "002": 36036,
+          "003": 57658,
+          "004": 52260,
+          "005": 140428,
+          "001": 3328,
+          "006": 35932
+        },
+        "mandatory_internal": {
+          "002": 36036,
+          "003": 57658,
+          "004": 45708,
+          "005": 117340,
+          "001": 0,
+          "006": 31822
+        },
+        "min_shifts": 49,
+        "upper_utilization": {
+          "001": 0.02021379980563654,
+          "002": 0.5107142857142857,
+          "003": 0.24514455782312924,
+          "004": 0.2221938775510204,
+          "005": 1.1941156462585034,
+          "006": 0.38193027210884356
+        }
+      },
+      "TWT": 5744.0,
+      "late_orders": 9,
+      "node_deficit": 12,
+      "a4_reference": {
+        "span": 27878.0,
+        "TWT": 0.0
+      }
+    },
+    {
+      "seed": 380500,
+      "group": {
+        "id": "24b",
+        "load": 24,
+        "case_seeds": [
+          380500,
+          380599
+        ],
+        "sample_seed": 319903,
+        "target_sites": 8
+      },
+      "valid": true,
+      "case": "development/proposed/380500/case.json",
+      "case_sha256": "efed5fd846f503cf180a84295f04ec623b96d1986ccec8f811141856f82278ad",
+      "witness_sha256": "8eea110b6ae2088a4ee4761778e068e29c314a8495247135a46e457124b33134",
+      "setup_trace_sha256": "c9f978445d041c348b56097fc104fc5ba56f60dfddc3741a02d8039711c54fea",
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 7563,
+        "makespan_productive_minutes": 24871.0,
+        "external_person_minutes": 23631.0,
+        "setup_segments": 383,
+        "setup_machine_minutes": 7260.0
+      },
+      "utilization": {
+        "days": 52,
+        "crews": {
+          "001": {
+            "busy_minutes": 2944.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 7,
+            "nominal_person_minutes": 174720.0,
+            "effective_person_minutes": 174720.0,
+            "utilization": 0.01684981684981685,
+            "effective_utilization": 0.01684981684981685,
+            "work_over_45_day_capacity": 0.019470899470899472
+          },
+          "002": {
+            "busy_minutes": 31878.0,
+            "peak_concurrent": 3,
+            "minutes_at_full_available_capacity": 10626.0,
+            "count": 3,
+            "nominal_person_minutes": 74880.0,
+            "effective_person_minutes": 74880.0,
+            "utilization": 0.42572115384615383,
+            "effective_utilization": 0.42572115384615383,
+            "work_over_45_day_capacity": 0.49194444444444446
+          },
+          "003": {
+            "busy_minutes": 49099.0,
+            "peak_concurrent": 5,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 10,
+            "nominal_person_minutes": 249600.0,
+            "effective_person_minutes": 249600.0,
+            "utilization": 0.19671073717948717,
+            "effective_utilization": 0.19671073717948717,
+            "work_over_45_day_capacity": 0.2273101851851852
+          },
+          "004": {
+            "busy_minutes": 46230.0,
+            "peak_concurrent": 10,
+            "minutes_at_full_available_capacity": 302.0,
+            "count": 10,
+            "nominal_person_minutes": 249600.0,
+            "effective_person_minutes": 249600.0,
+            "utilization": 0.18521634615384616,
+            "effective_utilization": 0.18521634615384616,
+            "work_over_45_day_capacity": 0.2140277777777778
+          },
+          "005": {
+            "busy_minutes": 103337.0,
+            "peak_concurrent": 5,
+            "minutes_at_full_available_capacity": 6712.5,
+            "count": 5,
+            "nominal_person_minutes": 124800.0,
+            "effective_person_minutes": 124680.0,
+            "utilization": 0.8280208333333333,
+            "effective_utilization": 0.8288177735001604,
+            "work_over_45_day_capacity": 0.9568240740740741
+          },
+          "006": {
+            "busy_minutes": 28216.0,
+            "peak_concurrent": 4,
+            "minutes_at_full_available_capacity": 6749.0,
+            "count": 4,
+            "nominal_person_minutes": 99840.0,
+            "effective_person_minutes": 99840.0,
+            "utilization": 0.2826121794871795,
+            "effective_utilization": 0.2826121794871795,
+            "work_over_45_day_capacity": 0.32657407407407407
+          },
+          "external": {
+            "busy_minutes": 23631.0,
+            "peak_concurrent": 6,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 30,
+            "nominal_person_minutes": 748800.0,
+            "effective_person_minutes": 748800.0,
+            "utilization": 0.03155849358974359,
+            "effective_utilization": 0.03155849358974359,
+            "work_over_45_day_capacity": 0.03646759259259259
+          }
+        },
+        "equipment": {
+          "设备1": {
+            "busy_minutes": 11961.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 764.0,
+            "count": 2,
+            "available_minutes": 49742.0,
+            "utilization": 0.2404607776124804
+          },
+          "设备2": {
+            "busy_minutes": 37868.0,
+            "peak_concurrent": 3,
+            "minutes_at_full_available_capacity": 10779.0,
+            "count": 3,
+            "available_minutes": 74433.0,
+            "utilization": 0.5087528381228756
+          },
+          "设备3": {
+            "busy_minutes": 6158.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 9.0,
+            "count": 2,
+            "available_minutes": 49742.0,
+            "utilization": 0.12379880181737767
+          },
+          "设备4": {
+            "busy_minutes": 41332.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 3,
+            "available_minutes": 74613.0,
+            "utilization": 0.553951724230362
+          },
+          "设备5": {
+            "busy_minutes": 2944.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 2944.0,
+            "count": 1,
+            "available_minutes": 24871.0,
+            "utilization": 0.11837079329339391
+          },
+          "设备6": {
+            "busy_minutes": 0.0,
+            "peak_concurrent": 0,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 80,
+            "available_minutes": 1989680.0,
+            "utilization": 0.0
+          },
+          "设备7": {
+            "busy_minutes": 0.0,
+            "peak_concurrent": 0,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 40,
+            "available_minutes": 994840.0,
+            "utilization": 0.0
+          },
+          "设备8": {
+            "busy_minutes": 7544.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 600.0,
+            "count": 2,
+            "available_minutes": 49742.0,
+            "utilization": 0.15166257890716095
+          },
+          "设备9": {
+            "busy_minutes": 2169.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 2169.0,
+            "count": 1,
+            "available_minutes": 24871.0,
+            "utilization": 0.08721000361867234
+          },
+          "设备10": {
+            "busy_minutes": 1100.0,
+            "peak_concurrent": 1,
+            "minutes_at_full_available_capacity": 1100.0,
+            "count": 1,
+            "available_minutes": 24871.0,
+            "utilization": 0.044228217602830605
+          },
+          "设备11": {
+            "busy_minutes": 0.0,
+            "peak_concurrent": 0,
+            "minutes_at_full_available_capacity": 0.0,
+            "count": 20,
+            "available_minutes": 497420.0,
+            "utilization": 0.0
+          },
+          "设备12": {
+            "busy_minutes": 7616.0,
+            "peak_concurrent": 2,
+            "minutes_at_full_available_capacity": 3808.0,
+            "count": 2,
+            "available_minutes": 49742.0,
+            "utilization": 0.15311004784688995
+          }
+        }
+      },
+      "labor_bound": {
+        "crew_workload": {
+          "002": 31878,
+          "003": 49099,
+          "004": 46230,
+          "005": 123308,
+          "001": 2944,
+          "006": 31876
+        },
+        "mandatory_internal": {
+          "002": 31878,
+          "003": 49099,
+          "004": 40434,
+          "005": 102884,
+          "001": 0,
+          "006": 28216
+        },
+        "min_shifts": 43,
+        "upper_utilization": {
+          "001": 0.020376522702104098,
+          "002": 0.5148255813953488,
+          "003": 0.2378827519379845,
+          "004": 0.22398255813953488,
+          "005": 1.19484496124031,
+          "006": 0.38609496124031006
+        }
+      },
+      "TWT": 6612.0,
+      "late_orders": 12,
+      "node_deficit": 6,
+      "a4_reference": {
+        "span": 24356.0,
+        "TWT": 0.0
+      }
+    }
+  ],
+  "equipment_12_original_abnormal": 2
+}

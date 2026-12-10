@@ -1,0 +1,15 @@
+{
+  "experiment": "B4_A5_bounded_rollout",
+  "case_seeds": ["380300", "380400", "380500"],
+  "arms": ["B3", "EDD"],
+  "top_k": 5,
+  "search_points": 120,
+  "curve_prefix_budgets": [0, 15, 30, 60, 120],
+  "budget_placement": "120 evenly spaced slots on the lot dispatch index. Search the first state with at least two legal candidates in each slot. Skip uncontested slots, with no rollover. After a curve checkpoint, finish with R0. All curve points share exactly the same searched prefix up to their first N searches.",
+  "continuation": "Choose the candidate lexicographically by (final node deficit, final weighted tardiness, candidate rank). Any candidate with an incomplete or infeasible branch ranks after complete branches. If none completes, use R0 at that point. The chosen first action uses the fastest legal crew in the live simulator. All additional simulated actions follow R0.",
+  "information": "The frozen order catalog, published staffing calendar and existing A5 model are available at planning time. Each prediction starts from the actual observed dispatch state, strips future equipment failures and their recovery events, and keeps the repair ETA of each already announced outage, assumed available when the failure is reported. The physical execution contains the unchanged complete event stream. B3 uses only its previously frozen per-lot priorities.",
+  "target": {"recovered_fraction_of_R0_to_SA_gain": 0.95, "node_deficit": 0, "all_cases_same_arm": true},
+  "no_curve_extrapolation": true,
+  "formal_test_cases_read": 0,
+  "training_episodes": 0
+}

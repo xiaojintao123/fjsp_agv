@@ -1,0 +1,25 @@
+{
+  "experiment": "B0_A5_frozen_frontier",
+  "cases": [380300, 380400, 380500],
+  "rules": ["R0", "EDD", "N3", "WSPT"],
+  "N3": "Use the M7 N3 rule at its nominal 1.0 threshold.",
+  "WSPT": "Minimize fastest-crew nominal processing duration divided by order tardiness weight. Break ties by task identifier.",
+  "crew": "A5 fastest legal crew at dispatch, with the unchanged A5 setup-to-processing reacquisition rule.",
+  "completion_consistency": "Exact per-order completion equality against R0. Also report whether the full vector matches.",
+  "annealing": {
+    "starts": ["EDD", "R0"],
+    "proposals_per_start": 300,
+    "seed_per_case": "Use frozen case seed for both starts, as the M9 generator uses case seed.",
+    "node_penalty": 1000000,
+    "start_temperature": 10000,
+    "end_temperature": 100,
+    "move": "M9 uniform each fifth step or when no conflict exists, otherwise prefer joint-ready conflicts involving a missed unit.",
+    "infeasibility": "Follow M9 and allow infeasible walk states to guide search. Only export zero-deficit witnesses as feasible. The two arms share no incumbent, proposals or feedback.",
+    "extra_repair_rollouts": 0
+  },
+  "headroom_ratio": 0.90,
+  "approx_equal_relative_tolerance": 0.03,
+  "case_verdict": "First test zero deficit, then compare TWT to the archived R0 aspiration. R0 in A5 is not node feasible. A null witness is not proof of infeasibility.",
+  "training_authorized": false,
+  "formal_test_access": false
+}

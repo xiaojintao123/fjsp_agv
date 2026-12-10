@@ -1,0 +1,134 @@
+{
+  "phase": "probe_failed",
+  "training_episodes": 0,
+  "formal_test_cases_read": 0,
+  "training_locked": true,
+  "auto_resume": false,
+  "passed": false,
+  "target_states": 20,
+  "threshold": 10,
+  "totals": {
+    "states": 20,
+    "votes": 7,
+    "strict_3_of_3_votes": 4,
+    "draw_classes": {
+      "high": 15,
+      "low": 7,
+      "tie0": 16,
+      "tie_nonzero": 22,
+      "invalid": 0
+    },
+    "site_classes": {
+      "high": 3,
+      "low": 1,
+      "tie0": 1,
+      "tie_nonzero": 1,
+      "conflict": 3,
+      "mixed": 11,
+      "invalid": 0
+    },
+    "ttc_winner_blocked_by_legacy_dominance": 1,
+    "completion_equal": 36,
+    "valid_pairs": 60,
+    "completion_equal_rate": 0.6
+  },
+  "by_load": {
+    "12": {
+      "states": 4,
+      "votes": 3,
+      "strict_3_of_3_votes": 2,
+      "draw_classes": {
+        "high": 8,
+        "low": 1,
+        "tie0": 0,
+        "tie_nonzero": 3,
+        "invalid": 0
+      },
+      "site_classes": {
+        "high": 2,
+        "low": 0,
+        "tie0": 0,
+        "tie_nonzero": 1,
+        "conflict": 1,
+        "mixed": 0,
+        "invalid": 0
+      },
+      "ttc_winner_blocked_by_legacy_dominance": 0,
+      "completion_equal": 3,
+      "valid_pairs": 12,
+      "completion_equal_rate": 0.25
+    },
+    "24": {
+      "states": 16,
+      "votes": 4,
+      "strict_3_of_3_votes": 2,
+      "draw_classes": {
+        "high": 7,
+        "low": 6,
+        "tie0": 16,
+        "tie_nonzero": 19,
+        "invalid": 0
+      },
+      "site_classes": {
+        "high": 1,
+        "low": 1,
+        "tie0": 1,
+        "tie_nonzero": 0,
+        "conflict": 2,
+        "mixed": 11,
+        "invalid": 0
+      },
+      "ttc_winner_blocked_by_legacy_dominance": 1,
+      "completion_equal": 33,
+      "valid_pairs": 48,
+      "completion_equal_rate": 0.6875
+    }
+  },
+  "direction_a": {
+    "12": {
+      "valid_pairs": 12,
+      "completion_equal": 9,
+      "completion_equal_rate": 0.75
+    },
+    "24": {
+      "valid_pairs": 48,
+      "completion_equal": 43,
+      "completion_equal_rate": 0.8958333333333334
+    }
+  },
+  "qualifying_by_case": {
+    "380300": 1219,
+    "380400": 3165,
+    "380500": 2469
+  },
+  "votes_by_load": {
+    "12": 3,
+    "24": 4
+  },
+  "protocol_sha256": "00fb1935247b9667f6751591625b3ce70c9aef1509cb42dedf31f46cca690069",
+  "scenario_freeze_sha256": "4e31fe9225559d115621b572d83ab8c781bcc0669c9f7cbdde6ad88a2afd4696",
+  "sites_sha256": "521bdb8e51827de18d30d3bd89c153c74a28d0ae405d021fe9903cbe0eda08d7",
+  "workbook_sha256": "b17de4e27e44198e4901f46056356d946695c2ee74742d2468de634c8f66a606",
+  "files_sha256": {
+    "site_01.json": "36e7bacc241fcfb19c4845c0db8eab0446c86ffae4f6a5cea241a02c991e467c",
+    "site_00.json": "fc9ebe16a1aedf79d2a1e0e24f19273056d317e4395ab22e59ba0b9df15c993f",
+    "site_03.json": "597aa8fb5a8bc09056a41cc1178116ba20435fdbc8c6542517053956ef98222f",
+    "site_02.json": "c08f30bdfc75b4c35e68261abc95b2bad0d11260f984b15d1caacb5f5b93cadd",
+    "site_04.json": "8f6fbd167762d817c56c024a220dfa84d28eb9b9d1ee923206156fc5c88a799f",
+    "site_09.json": "38a4db6e07a2f4590e4fcaa5995e11b841d57aafc1a62fb88c55df1e5ec48036",
+    "site_06.json": "06482ea577f6b86084448ec9489ca73541bbfda3ce923a4ba45a4431b273aee7",
+    "site_07.json": "55baf3c1d67769b998115053cbf41852b6d4503e9cc4339dd6da70cd7982cf9a",
+    "site_08.json": "7ad792b114578ec3c24a5adb5907366e50084ee2882b69a07faa8fda00918776",
+    "site_10.json": "f17b4930839817127ba5c0fc5b0aa255ad71e859d99af7dc40a8ba390cb2f67f",
+    "site_05.json": "aa9a1c0f489196aa1733f98e372fd87f391c117dc9999b2787e13911bd0fd0aa",
+    "site_11.json": "d8f1a7f53947e9e9a44c9d7890729717cf71a08a3a835463e5733562cde927d0",
+    "site_15.json": "865762b836443cd635c340087533cb499af857be5a1f06f850b79e62ea1925df",
+    "site_14.json": "70aa89086eec3068eaabe99c4090b0e2b555e97e2c93135f37fbb4c7f21f32c3",
+    "site_12.json": "dd17810a872e0e9b3d7f843e4e84b2428a2c91f10878a868fac2f941634afca6",
+    "site_16.json": "e09865f2471ff2c740e39f1b997e23d91d4700f2fae678c4c003f6255e339710",
+    "site_17.json": "d09ee75e4ee13de6c5a67e5428da0a02a50277ee20e754db5f7d1000e7d8298b",
+    "site_18.json": "0089658b764cbf60cd973a37dfa00a7f9806df506e1138a25c41771e27dfcdd1",
+    "site_13.json": "1f7f1a0d6360f77dd1eb52b8ab343cce88d099ce0d068e06489a10afdd661029",
+    "site_19.json": "67dc3778eaa85d4c03fed66645cffdccae5e38c68c87391623e87829fe1d69c9"
+  }
+}

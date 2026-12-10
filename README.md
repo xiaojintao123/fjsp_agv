@@ -81,18 +81,29 @@ $env:MAPPO_RUN_TAG = "myrun"   # -> models_myrun/、logs_myrun/
 
 > 历史脚本里还有 `SCORE_AGG='wavg'`、`ACTION_DIST='categorical'`、`TASK_CANDIDATES_READY_ONLY=True` 等**本仓库自创的对照口径**，它们不是论文口径，只用于机制归因实验。
 
-## 仓库说明（未纳入版本库）
+## 实验工况（scenario grid）
 
-以下内容体积过大或属于独立项目，已写入 `.gitignore`，只保留在本地：
+`experiments/` 默认不入库，但 **A5 三工况子集**已单独入库，可直接核查：
+
+- `experiments/scenario_grid_A5/`：380300 / 380400 / 380500 三份冻结工况（`case.json`、见证、回执）、A5 生成/标定配置（`protocol.json`、`calibration.json`、`A5.lock.json`、`scenario_freeze.json`）、B6 批处理（`e2e6/`）及其运行脚本。说明见 [experiments/scenario_grid_A5/README_A5_CASES.md](experiments/scenario_grid_A5/README_A5_CASES.md)。
+- `experiments/scenario_grid_A4/sequence_setup/`：上述工况的生成输入与 A4 冻结配置。
+- 字节级校验：`python experiments/scenario_grid_A5/verify_cases.py`。
+- `research_delivery/` 是独立仓库（工况生成、准入与开发留出模块），已发布在 <https://github.com/xiaojintao123/research_delivery>，需克隆到项目根目录：
+
+  ```powershell
+  git clone https://github.com/xiaojintao123/research_delivery.git research_delivery
+  ```
+
+其余实验产物、权重与依赖仍只保留在本地：
 
 | 路径 | 内容 | 体积 |
 | --- | --- | --- |
-| `experiments/` | 各轮实验的原始产物与快照 | ~11.6 GB |
+| `experiments/`（A5 子集之外） | 各轮实验的原始产物与快照 | ~11.6 GB |
 | `models_*/` | 训练权重 | ~418 MB |
 | `_pylib/` | 本地 vendored 的 numpy / matplotlib / Pillow 二进制依赖 | ~91 MB |
-| `research_delivery/` | 自带独立 `.git` 历史的子项目（工厂交付研究） | ~5.4 MB |
+| `research_delivery/` | 独立仓库（不随主仓库分发，见上） | ~5.4 MB |
 
-因此，仓库内可复现的是**代码与报告**；训练权重和原始数据需在本地生成（`python train_mappo.py`），或在需要时另行提供。
+因此，仓库内可复现的是**代码、报告与三份冻结工况**；训练权重和其余实验产物需在本地生成，或另行提供。
 
 ## 引用
 

@@ -1,0 +1,158 @@
+{
+  "phase": "no_feasible_witness_within_budget",
+  "training_episodes": 0,
+  "formal_test_cases_read": 0,
+  "training_locked": true,
+  "proposals": 1800,
+  "bc_target_cases": [],
+  "per_case": {
+    "380300": {
+      "load": 12,
+      "r0": {
+        "valid": true,
+        "source": "R0",
+        "twt": 1561.0,
+        "node_deficit": 7,
+        "objective": 7001561.0,
+        "makespan": 12558.0,
+        "schedule_sha256": "03bcb918da6ccbffc1c5d1a42fe64124a23f49a721a36b21573cf4fe820f6013"
+      },
+      "r0_is_hard_feasible": false,
+      "best_feasible": null,
+      "best_feasible_TWT_over_R0": null,
+      "best_node_deficient": {
+        "valid": true,
+        "source": "R0_anneal_037",
+        "twt": 2769.0,
+        "node_deficit": 3,
+        "objective": 3002769.0,
+        "makespan": 12489.0,
+        "schedule_sha256": "d32491c9f2f4d4734d2fe4705f7e16ecd37e850bf9d2551978d23557dbf16212"
+      },
+      "within_3pct_of_R0": false,
+      "qualifies_for_BC": false,
+      "walks": {
+        "R0": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 0,
+          "independent_replay_passed": true
+        },
+        "EDD": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 0,
+          "independent_replay_passed": true
+        }
+      }
+    },
+    "380400": {
+      "load": 24,
+      "r0": {
+        "valid": true,
+        "source": "R0",
+        "twt": 5744.0,
+        "node_deficit": 12,
+        "objective": 12005744.0,
+        "makespan": 28540.0,
+        "schedule_sha256": "829b1309cdb52ba3a000255c608f17093fdea090577018ceb7e7e929b1bc041f"
+      },
+      "r0_is_hard_feasible": false,
+      "best_feasible": null,
+      "best_feasible_TWT_over_R0": null,
+      "best_node_deficient": {
+        "valid": true,
+        "source": "R0_anneal_157",
+        "twt": 59810.149999999994,
+        "node_deficit": 6,
+        "objective": 6059810.15,
+        "makespan": 28399.0,
+        "schedule_sha256": "fe2ac41f2cd13ddd1b192ecfcaef2c8f4de95fc004a0ec5975fa396deb50ae7f"
+      },
+      "within_3pct_of_R0": false,
+      "qualifies_for_BC": false,
+      "walks": {
+        "EDD": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 0,
+          "independent_replay_passed": true
+        },
+        "R0": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 0,
+          "independent_replay_passed": true
+        }
+      }
+    },
+    "380500": {
+      "load": 24,
+      "r0": {
+        "valid": true,
+        "source": "R0",
+        "twt": 6612.0,
+        "node_deficit": 6,
+        "objective": 6006612.0,
+        "makespan": 24871.0,
+        "schedule_sha256": "4e5b77fb9741d637ebdba5c7b95a6f15f9c05764382e380b7cbd178eecae23b1"
+      },
+      "r0_is_hard_feasible": false,
+      "best_feasible": null,
+      "best_feasible_TWT_over_R0": null,
+      "best_node_deficient": {
+        "valid": true,
+        "source": "R0_anneal_282",
+        "twt": 7056.0,
+        "node_deficit": 5,
+        "objective": 5007056.0,
+        "makespan": 24800.0,
+        "schedule_sha256": "76223c721ab56781c3bee86a1dd55e9975af233922c2d2ff8f1074f075aae0c0"
+      },
+      "within_3pct_of_R0": false,
+      "qualifies_for_BC": false,
+      "walks": {
+        "EDD": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 0,
+          "independent_replay_passed": true
+        },
+        "R0": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 0,
+          "independent_replay_passed": true
+        }
+      }
+    }
+  },
+  "protocol_sha256": "a55966ffaa5ca713501aa64da35322da6c54bb3c7fb16374be09c30d0d29e007",
+  "best_sha256": "444b322f15edcfe7cd87be8ae96fab91ae423ae4d2300505d8b72e637ca0f809",
+  "walk_results_sha256": {
+    "380300/R0": "30d75f8924abc8f73cf6e3b22e87482042f3c296bd2bdfcbea2a0251d668bac4",
+    "380300/EDD": "10e19dac8a81589c941591ee91d0c387dc63fc7c49051830a05bf8b26ca94ae1",
+    "380400/EDD": "d2ce446462aa7c6673ce9c700337e2aaf358ca734fee3b9aa0ffcfd753751257",
+    "380400/R0": "5a272f232b125930aa6cdc1b663451d94d1733885a8c5ad7ae4ccf8bb031cbc5",
+    "380500/EDD": "88ab6261cdbbe9e2fbdbbde1c6aec47f9ba49261684caba1999f67ae6e59d75a",
+    "380500/R0": "a705c63bd7dcac471cbe9196ab4d0f9cd5d1f6e15a0ba6fc619cecc132295019"
+  },
+  "rules_sha256": "6fcb6a47e6b0ad395a0f2f8a360bd5eb2181ba85c3e8824debdd9a5619a7231e",
+  "walk_overlap": {
+    "380300": {
+      "identical_start_priority": true,
+      "identical_schedule_at_matched_proposal": 300,
+      "identical_priority_swaps": 300
+    },
+    "380400": {
+      "identical_start_priority": false,
+      "identical_schedule_at_matched_proposal": 0,
+      "identical_priority_swaps": 1
+    },
+    "380500": {
+      "identical_start_priority": false,
+      "identical_schedule_at_matched_proposal": 0,
+      "identical_priority_swaps": 5
+    }
+  }
+}

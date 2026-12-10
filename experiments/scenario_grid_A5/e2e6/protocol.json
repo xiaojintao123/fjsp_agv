@@ -1,0 +1,23 @@
+{
+  "experiment": "B6_A5_learned_initialization_annealing",
+  "cases": ["380300", "380400", "380500"],
+  "starts": ["B3", "EDD", "R0", "random"],
+  "paired_seeds": [382600, 382601, 382602, 382603, 382604],
+  "budgets": [50, 100, 200, 300],
+  "counting": "Each walk includes the starting priority as evaluation 1 plus 299 B0-style SA proposals. Each budget is an exact prefix of the same B0 300-proposal temperature schedule. All candidate evaluations count even if a physically identical result can be reused. Independent engineering checks and final stock audits provide no search feedback and are excluded.",
+  "solver": "Keep B0-fix M9 proposed_swap, fastest legal crew, penalty 1000000, original 10000 to 100 cooling, Metropolis acceptance, and best zero-deficit archive. The B3 score is used only to set the starting permutation. No repair, feasible injection, teacher access in the walk, or reranking during search.",
+  "random_start": "Shuffle sorted lot IDs with random.Random(f'B6/start/{case}/{paired_seed}'). The separate M9 random.Random(paired_seed) is initialized identically for all four arms in that case and seed.",
+  "duplicate_starts": "Within a case and paired seed, an identical initial priority has an identical walk. Store one exact canonical trace and explicitly alias the equivalent logical arm, verified on every evaluated budget.",
+  "target": "Deficit equal to zero and TWT no greater than 1.02 times the independently verified B0-fix feasible SA reference. Record the first evaluation and keep misses right-censored at 300.",
+  "paired_gate": {
+    "B3_budget": 100,
+    "R0_budget": 300,
+    "zero_deficit": true,
+    "max_TWT_difference": 0,
+    "minimum_pairs_per_case": 3,
+    "required_cases": 3
+  },
+  "external_reference": "B0-fix SA is a prior feasible reference, not an optimality certificate. Archive outputs are audited by the stock A5 executor.",
+  "training_episodes": 0,
+  "formal_test_cases_read": 0
+}

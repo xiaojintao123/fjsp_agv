@@ -1,0 +1,21 @@
+{
+  "id": "A5_labor_calibration",
+  "source_workbook_sha256": "b17de4e27e44198e4901f46056356d946695c2ee74742d2468de634c8f66a606",
+  "training_episodes": 0,
+  "formal_test_cases_read": 0,
+  "training_locked": true,
+  "auto_resume": false,
+  "sha256": {
+    "experiments/scenario_grid_A5/protocol.json": "eddefb603a38f4742161a52cd4687590e8c31240567da0bf0e6971dde439dbb6",
+    "experiments/scenario_grid_A5/run_a5.py": "445d6942e7763d2c89ce1cf70561eb217bcf48d7ad0e6493b5173983cb74025d",
+    "experiments/scenario_grid_A5/edit_workbook.mjs": "9948e2652fedaaf4da5b647bd13c4425670546f669fb182c208cc34a9c9e5e35",
+    "experiments/scenario_grid_A4/sequence_setup/source_workbook.xlsx": "b17de4e27e44198e4901f46056356d946695c2ee74742d2468de634c8f66a606",
+    "experiments/scenario_grid_A4/sequence_setup/A4.setup.lock.json": "00fb1935247b9667f6751591625b3ce70c9aef1509cb42dedf31f46cca690069",
+    "experiments/scenario_grid_A4/sequence_setup/protocol.json": "012d1876cbbdfe2e838e702d57ad73d55777b5d7016df706c0305abf5cce9a82",
+    "experiments/scenario_grid_A4/sequence_setup/probe/decision.json": "c0e0e9a4b02168c497c23467447398a61686a296797ea3f0112f8db48c0afc75",
+    "experiments/scenario_grid_A4/sequence_setup/probe/sites.lock.json": "521bdb8e51827de18d30d3bd89c153c74a28d0ae405d021fe9903cbe0eda08d7",
+    "experiments/scenario_grid_A4/sequence_setup/scenario_freeze.json": "4e31fe9225559d115621b572d83ab8c781bcc0669c9f7cbdde6ad88a2afd4696",
+    "experiments/scenario_grid_M1_20261208/binding.md": "8486f0761ab9a80478b15bcbe8772eebe70d8aa2156120fc6044f4937be6a28f",
+    "experiments/scenario_grid_M1_20261208/decision.json": "ffc62b73f106255ce6edcaaf5e55fa783081341654fe40b4c6b1e75aa976c114"
+  }
+}

@@ -1,0 +1,528 @@
+{
+  "phase": "r0_admission_passed",
+  "protocol_sha256": "b4cecd194d27a40a4d1b261241d10aaa7fbe0d9e4796b1ecd0f7da024e55efed",
+  "cases": {
+    "380300": {
+      "seed": "380300",
+      "load": 12,
+      "path": "experiments/scenario_grid_A5/frontier_search_fix/cases/380300/case.json",
+      "sha256": "1fc80ab63764574bfd65aab9de320ae5e304841ad95642b00789cff26555ebd0",
+      "original_R0_TWT": 1561.0,
+      "original_R0_deficit": 0,
+      "historical_deficit": 7,
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 3621,
+        "makespan_productive_minutes": 12558.0,
+        "external_person_minutes": 11192.0,
+        "setup_segments": 257,
+        "setup_machine_minutes": 4915.0
+      },
+      "schedule_sha256": "03bcb918da6ccbffc1c5d1a42fe64124a23f49a721a36b21573cf4fe820f6013",
+      "parent_case_sha256": "8213c8e768540f088105f7f802e52b4bf581842eff716ee391c66911ce4b0b8d",
+      "node_changes": [
+        {
+          "model": "X1",
+          "operation": "GX056",
+          "old_due": 6030.0,
+          "new_due": 6038.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O008/u1": 1535.0,
+            "O008/u2": 1823.0,
+            "O005/u1": 3479.0,
+            "O005/u2": 3750.0,
+            "O006/u1": 5755.0,
+            "O006/u2": 6038.0
+          }
+        },
+        {
+          "model": "X1",
+          "operation": "GX149",
+          "old_due": 10048.0,
+          "new_due": 10332.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O008/u1": 2843.0,
+            "O008/u2": 3399.0,
+            "O005/u1": 6269.0,
+            "O005/u2": 6850.0,
+            "O006/u1": 9771.0,
+            "O006/u2": 10332.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX056",
+          "old_due": 7192.0,
+          "new_due": 7211.0,
+          "quantity": 7,
+          "per_unit_completion": {
+            "O004/u1": 1191.0,
+            "O010/u1": 2778.0,
+            "O009/u1": 4848.0,
+            "O001/u1": 6409.0,
+            "O001/u2": 6669.0,
+            "O001/u3": 6936.0,
+            "O001/u4": 7211.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX149",
+          "old_due": 12231.0,
+          "new_due": 12549.0,
+          "quantity": 7,
+          "per_unit_completion": {
+            "O004/u1": 2296.0,
+            "O010/u1": 5121.0,
+            "O009/u1": 8309.0,
+            "O001/u1": 10881.0,
+            "O001/u2": 11437.0,
+            "O001/u3": 11992.0,
+            "O001/u4": 12549.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX056",
+          "old_due": 5424.0,
+          "new_due": 5353.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O011/u1": 632.0,
+            "O011/u2": 881.0,
+            "O003/u1": 4261.0,
+            "O003/u2": 4404.0,
+            "O007/u1": 5204.0,
+            "O007/u2": 5353.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX149",
+          "old_due": 8955.0,
+          "new_due": 9220.0,
+          "quantity": 6,
+          "per_unit_completion": {
+            "O011/u1": 1281.0,
+            "O011/u2": 1736.0,
+            "O003/u1": 7309.0,
+            "O003/u2": 7761.0,
+            "O007/u1": 8770.0,
+            "O007/u2": 9220.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX056",
+          "old_due": 3118.0,
+          "new_due": 3130.0,
+          "quantity": 3,
+          "per_unit_completion": {
+            "O002/u1": 2152.0,
+            "O002/u2": 2321.0,
+            "O012/u1": 3130.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX149",
+          "old_due": 5542.0,
+          "new_due": 5708.0,
+          "quantity": 3,
+          "per_unit_completion": {
+            "O002/u1": 3970.0,
+            "O002/u2": 4551.0,
+            "O012/u1": 5708.0
+          }
+        }
+      ]
+    },
+    "380400": {
+      "seed": "380400",
+      "load": 24,
+      "path": "experiments/scenario_grid_A5/frontier_search_fix/cases/380400/case.json",
+      "sha256": "da478d11737b2c1b468c301c295e75e6859e657b1ad2ac7e327a2e0a2d938ec0",
+      "original_R0_TWT": 5744.0,
+      "original_R0_deficit": 0,
+      "historical_deficit": 12,
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 8617,
+        "makespan_productive_minutes": 28540.0,
+        "external_person_minutes": 26430.0,
+        "setup_segments": 401,
+        "setup_machine_minutes": 7435.0
+      },
+      "schedule_sha256": "829b1309cdb52ba3a000255c608f17093fdea090577018ceb7e7e929b1bc041f",
+      "parent_case_sha256": "7a8eb6349bc71ea18424ae1dae6e564536dcd15c34f78dfec6aa02bb691d1a75",
+      "node_changes": [
+        {
+          "model": "X1",
+          "operation": "GX056",
+          "old_due": 13113.0,
+          "new_due": 13173.0,
+          "quantity": 14,
+          "per_unit_completion": {
+            "O003/u1": 312.0,
+            "O003/u2": 1263.0,
+            "O006/u1": 1949.0,
+            "O006/u2": 2138.0,
+            "O017/u1": 2411.0,
+            "O017/u2": 2670.0,
+            "O001/u1": 6115.0,
+            "O001/u2": 6430.0,
+            "O021/u1": 7514.0,
+            "O021/u2": 7667.0,
+            "O002/u1": 12422.0,
+            "O002/u2": 12673.0,
+            "O016/u1": 12899.0,
+            "O016/u2": 13173.0
+          }
+        },
+        {
+          "model": "X1",
+          "operation": "GX149",
+          "old_due": 23151.0,
+          "new_due": 23730.0,
+          "quantity": 14,
+          "per_unit_completion": {
+            "O003/u1": 2216.0,
+            "O003/u2": 2761.0,
+            "O006/u1": 3776.0,
+            "O006/u2": 4330.0,
+            "O017/u1": 4890.0,
+            "O017/u2": 5441.0,
+            "O001/u1": 11422.0,
+            "O001/u2": 11997.0,
+            "O021/u1": 13490.0,
+            "O021/u2": 14050.0,
+            "O002/u1": 22058.0,
+            "O002/u2": 22619.0,
+            "O016/u1": 23180.0,
+            "O016/u2": 23730.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX056",
+          "old_due": 14682.0,
+          "new_due": 14750.0,
+          "quantity": 22,
+          "per_unit_completion": {
+            "O015/u1": 3018.0,
+            "O015/u2": 3340.0,
+            "O015/u3": 3625.0,
+            "O015/u4": 3920.0,
+            "O014/u1": 4195.0,
+            "O014/u2": 4532.0,
+            "O020/u1": 5888.0,
+            "O009/u1": 8128.0,
+            "O009/u2": 8438.0,
+            "O009/u3": 8729.0,
+            "O009/u4": 9057.0,
+            "O008/u1": 10029.0,
+            "O008/u2": 10344.0,
+            "O018/u1": 10629.0,
+            "O018/u2": 10914.0,
+            "O018/u3": 11199.0,
+            "O018/u4": 11531.0,
+            "O024/u1": 13538.0,
+            "O012/u1": 13848.0,
+            "O012/u2": 14137.0,
+            "O012/u3": 14422.0,
+            "O012/u4": 14750.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX149",
+          "old_due": 26981.0,
+          "new_due": 27631.0,
+          "quantity": 22,
+          "per_unit_completion": {
+            "O015/u1": 6000.0,
+            "O015/u2": 6552.0,
+            "O015/u3": 7106.0,
+            "O015/u4": 7666.0,
+            "O014/u1": 8229.0,
+            "O014/u2": 8789.0,
+            "O020/u1": 10829.0,
+            "O009/u1": 14671.0,
+            "O009/u2": 15237.0,
+            "O009/u3": 15797.5,
+            "O009/u4": 16359.0,
+            "O008/u1": 17819.0,
+            "O008/u2": 18380.0,
+            "O018/u1": 18930.0,
+            "O018/u2": 19486.0,
+            "O018/u3": 20043.0,
+            "O018/u4": 20597.0,
+            "O024/u1": 25397.0,
+            "O012/u1": 25959.0,
+            "O012/u2": 26519.0,
+            "O012/u3": 27071.0,
+            "O012/u4": 27631.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX056",
+          "old_due": 15249.0,
+          "new_due": 15320.0,
+          "quantity": 11,
+          "per_unit_completion": {
+            "O007/u1": 1588.0,
+            "O013/u1": 5220.0,
+            "O013/u2": 5494.0,
+            "O011/u1": 6769.0,
+            "O011/u2": 6909.0,
+            "O022/u1": 9400.0,
+            "O022/u2": 9672.0,
+            "O019/u1": 11829.0,
+            "O019/u2": 12124.0,
+            "O005/u1": 15075.0,
+            "O005/u2": 15320.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX149",
+          "old_due": 27869.0,
+          "new_due": 28531.0,
+          "quantity": 11,
+          "per_unit_completion": {
+            "O007/u1": 3216.0,
+            "O013/u1": 9798.0,
+            "O013/u2": 10250.0,
+            "O011/u1": 12452.0,
+            "O011/u2": 12914.0,
+            "O022/u1": 16818.0,
+            "O022/u2": 17264.0,
+            "O019/u1": 21049.0,
+            "O019/u2": 21502.0,
+            "O005/u1": 28078.0,
+            "O005/u2": 28531.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX056",
+          "old_due": 15921.0,
+          "new_due": 15979.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O023/u1": 739.0,
+            "O023/u2": 1022.0,
+            "O004/u1": 4829.0,
+            "O010/u1": 15694.5,
+            "O010/u2": 15979.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX149",
+          "old_due": 24240.0,
+          "new_due": 24843.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O023/u1": 1541.0,
+            "O023/u2": 2130.0,
+            "O004/u1": 9341.0,
+            "O010/u1": 24286.0,
+            "O010/u2": 24843.0
+          }
+        }
+      ]
+    },
+    "380500": {
+      "seed": "380500",
+      "load": 24,
+      "path": "experiments/scenario_grid_A5/frontier_search_fix/cases/380500/case.json",
+      "sha256": "4a931dbc2f660c4dd1dba572b2033c9ad190e8208c7b951b85a46aa990b85045",
+      "original_R0_TWT": 6612.0,
+      "original_R0_deficit": 0,
+      "historical_deficit": 6,
+      "resource_audit": {
+        "valid": true,
+        "errors": [],
+        "records": 7563,
+        "makespan_productive_minutes": 24871.0,
+        "external_person_minutes": 23631.0,
+        "setup_segments": 383,
+        "setup_machine_minutes": 7260.0
+      },
+      "schedule_sha256": "4e5b77fb9741d637ebdba5c7b95a6f15f9c05764382e380b7cbd178eecae23b1",
+      "parent_case_sha256": "efed5fd846f503cf180a84295f04ec623b96d1986ccec8f811141856f82278ad",
+      "node_changes": [
+        {
+          "model": "X1",
+          "operation": "GX056",
+          "old_due": 13765.0,
+          "new_due": 13731.0,
+          "quantity": 16,
+          "per_unit_completion": {
+            "O012/u1": 2677.0,
+            "O012/u2": 2934.0,
+            "O018/u1": 3160.0,
+            "O018/u2": 3441.0,
+            "O002/u1": 7720.0,
+            "O002/u2": 8014.0,
+            "O008/u1": 9435.0,
+            "O008/u2": 9575.0,
+            "O022/u1": 10381.0,
+            "O022/u2": 10521.0,
+            "O015/u1": 10813.0,
+            "O015/u2": 11039.0,
+            "O005/u1": 11266.0,
+            "O005/u2": 11539.0,
+            "O004/u1": 13591.0,
+            "O004/u2": 13731.0
+          }
+        },
+        {
+          "model": "X1",
+          "operation": "GX149",
+          "old_due": 24347.0,
+          "new_due": 24862.0,
+          "quantity": 16,
+          "per_unit_completion": {
+            "O012/u1": 4919.0,
+            "O012/u2": 5481.0,
+            "O018/u1": 6031.0,
+            "O018/u2": 6587.0,
+            "O002/u1": 13490.0,
+            "O002/u2": 14050.0,
+            "O008/u1": 16839.0,
+            "O008/u2": 17391.0,
+            "O022/u1": 18502.0,
+            "O022/u2": 19056.0,
+            "O015/u1": 19606.0,
+            "O015/u2": 20170.0,
+            "O005/u1": 20721.0,
+            "O005/u2": 21281.0,
+            "O004/u1": 24306.0,
+            "O004/u2": 24862.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX056",
+          "old_due": 12668.0,
+          "new_due": 12632.0,
+          "quantity": 13,
+          "per_unit_completion": {
+            "O023/u1": 1462.0,
+            "O023/u2": 1765.0,
+            "O011/u1": 4400.0,
+            "O011/u2": 4890.0,
+            "O011/u3": 5175.0,
+            "O011/u4": 5503.0,
+            "O006/u1": 6472.0,
+            "O006/u2": 6800.0,
+            "O006/u3": 7085.0,
+            "O006/u4": 7422.0,
+            "O003/u1": 10016.0,
+            "O009/u1": 11891.0,
+            "O020/u1": 12632.0
+          }
+        },
+        {
+          "model": "X2",
+          "operation": "GX149",
+          "old_due": 22366.0,
+          "new_due": 22839.0,
+          "quantity": 13,
+          "per_unit_completion": {
+            "O023/u1": 2901.0,
+            "O023/u2": 3461.0,
+            "O011/u1": 8066.0,
+            "O011/u2": 8626.0,
+            "O011/u3": 9189.0,
+            "O011/u4": 9749.0,
+            "O006/u1": 11241.0,
+            "O006/u2": 11806.0,
+            "O006/u3": 12357.0,
+            "O006/u4": 12914.0,
+            "O003/u1": 17942.0,
+            "O009/u1": 21831.0,
+            "O020/u1": 22839.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX056",
+          "old_due": 13291.0,
+          "new_due": 13260.0,
+          "quantity": 12,
+          "per_unit_completion": {
+            "O001/u1": 220.0,
+            "O001/u2": 469.0,
+            "O014/u1": 719.0,
+            "O007/u1": 2073.0,
+            "O007/u2": 2357.0,
+            "O010/u1": 3772.0,
+            "O010/u2": 3988.0,
+            "O016/u1": 5809.0,
+            "O016/u2": 6103.0,
+            "O021/u1": 12251.0,
+            "O024/u1": 12989.0,
+            "O024/u2": 13260.0
+          }
+        },
+        {
+          "model": "X3",
+          "operation": "GX149",
+          "old_due": 23260.0,
+          "new_due": 23755.0,
+          "quantity": 12,
+          "per_unit_completion": {
+            "O001/u1": 866.0,
+            "O001/u2": 1323.0,
+            "O014/u1": 1782.0,
+            "O007/u1": 3910.0,
+            "O007/u2": 4368.0,
+            "O010/u1": 7039.0,
+            "O010/u2": 7511.0,
+            "O016/u1": 10200.0,
+            "O016/u2": 10660.0,
+            "O021/u1": 22285.0,
+            "O024/u1": 23296.0,
+            "O024/u2": 23755.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX056",
+          "old_due": 9037.0,
+          "new_due": 9065.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O019/u1": 1009.0,
+            "O017/u1": 8313.0,
+            "O017/u2": 8503.0,
+            "O013/u1": 8759.0,
+            "O013/u2": 9065.0
+          }
+        },
+        {
+          "model": "X4",
+          "operation": "GX149",
+          "old_due": 15921.0,
+          "new_due": 16277.0,
+          "quantity": 5,
+          "per_unit_completion": {
+            "O019/u1": 2340.0,
+            "O017/u1": 14610.0,
+            "O017/u2": 15166.0,
+            "O013/u1": 15723.0,
+            "O013/u2": 16277.0
+          }
+        }
+      ]
+    }
+  }
+}

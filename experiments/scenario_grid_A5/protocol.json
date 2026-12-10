@@ -1,0 +1,23 @@
+{
+  "id": "A5_labor_calibration",
+  "source": "scenario_grid_A4/sequence_setup",
+  "probe": "Run the exact A4 sequence-setup selection, seeds, suffix executor, counts and threshold on the calibrated development inputs.",
+  "equipment": {"设备1": 2, "设备2": 3, "设备3": 2, "设备4": 3, "设备5": 1, "设备6": 80, "设备7": 40, "设备8": 2, "设备9": 1, "设备10": 1, "设备11": 20, "设备12": 2},
+  "equipment_12_abnormal": 0,
+  "proposed_internal_headcounts": {"001": 7, "002": 3, "003": 10, "004": 10, "005": 5, "006": 4},
+  "maximum_rollback_headcounts": {"001": 7, "002": 4, "003": 10, "004": 10, "005": 6, "006": 4},
+  "rollback": "Only on a physically invalid complete witness, try one common rollback rung for each reduced crew. No fallback on TWT, calendar utilization or probe results.",
+  "retain_workers": "Keep workers with registered unavailability first, then fill by ascending identifier within the team. Never delete an absence event.",
+  "loads": [12, 24],
+  "load_multiplier": 1.0,
+  "original_order_dates": "Retain sheet 01 and all archived A4 orders, releases, deadlines, nodes and event timestamps byte-semantically. No scenario-deadline refitting.",
+  "window_reference_days": 45,
+  "window_reference": "Report completion against 45 x 480. Source releases/deadlines and A4 environment horizon remain those of the frozen inputs.",
+  "external_limit": 30,
+  "crew_measure": "M1 denominator: headcount x 480 x ceil(witness_span/480); report effective available roster and 45-day ratios as diagnostics.",
+  "equipment_measure": "Processing plus setup reservations, over capacity x observed span minus nominal outage losses. Also record times at full capacity.",
+  "crew_target_top_three": [0.8, 0.9],
+  "crew_upper_bound": 0.95,
+  "acceptance": "Valid physical witness in every case and utilization targets in every load. If the utilization target is arithmetically impossible, still report the single requested unchanged probe as diagnostic; no training unlock on an unaccepted calibration.",
+  "gate": "An accepted calibration and >=10/20 A4 majority votes unlock eligibility only. This runner never starts training and never opens formal testing."
+}

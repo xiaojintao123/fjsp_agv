@@ -1,0 +1,25 @@
+{
+  "amendment": "A4_sequence_setup",
+  "scope": "development_only",
+  "slack": [0.0, 0.05],
+  "outage_minutes": [60, 120, 180],
+  "groups": [
+    {"id": "12", "load": 12, "case_seeds": [380300, 380399], "sample_seed": 319901, "target_sites": 4},
+    {"id": "24a", "load": 24, "case_seeds": [380400, 380499], "sample_seed": 319902, "target_sites": 8},
+    {"id": "24b", "load": 24, "case_seeds": [380500, 380599], "sample_seed": 319903, "target_sites": 8}
+  ],
+  "draw_seeds": [319000, 319059],
+  "reserved": {"train": 320000, "validation": 330000, "test": 340000, "generalization": 350000, "model": 360000},
+  "target_states": 20,
+  "threshold": 10,
+  "event_draws": 3,
+  "votes_needed_per_state": 2,
+  "direction_a_comparison_votes_needed": 3,
+  "setup_sampling": "Different models, same pre-fault ready machine unit, at least one strictly positive matrix entry for that shared unit under the default assignment.",
+  "physical_unit_assignment": "Lowest free physical unit IDs, assigned independently per class by the engine. Concurrent setup across the units of one operation.",
+  "site_allocation": "Keep Direction A targets 4/8/8. If a group is short, fill from other eligible groups of the same load first, then the other load. Take evenly spaced risk-gap quantiles with locked seeded tie breaks.",
+  "pair_rule": "At each state find the pair on a common qualifying unit with greatest remaining-work due-date risk gap. Order high and low by risk then task ID. Do not inspect rollout outcomes to select.",
+  "objective": "Weighted TTC, direction A strict comparison with EPS=1e-8. Both branches must pass the resource audit.",
+  "training_authorized": false,
+  "formal_test_access": false
+}

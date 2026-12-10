@@ -1,0 +1,51 @@
+{
+  "id": "B0_A5_frozen_frontier",
+  "training_episodes": 0,
+  "formal_test_cases_read": 0,
+  "training_locked": true,
+  "cases": {
+    "380300": {
+      "path": "experiments/scenario_grid_A5/development/proposed/380300/case.json",
+      "sha256": "8213c8e768540f088105f7f802e52b4bf581842eff716ee391c66911ce4b0b8d",
+      "load": 12,
+      "original_R0_TWT": 1561.0,
+      "original_R0_deficit": 7
+    },
+    "380400": {
+      "path": "experiments/scenario_grid_A5/development/proposed/380400/case.json",
+      "sha256": "7a8eb6349bc71ea18424ae1dae6e564536dcd15c34f78dfec6aa02bb691d1a75",
+      "load": 24,
+      "original_R0_TWT": 5744.0,
+      "original_R0_deficit": 12
+    },
+    "380500": {
+      "path": "experiments/scenario_grid_A5/development/proposed/380500/case.json",
+      "sha256": "efed5fd846f503cf180a84295f04ec623b96d1986ccec8f811141856f82278ad",
+      "load": 24,
+      "original_R0_TWT": 6612.0,
+      "original_R0_deficit": 6
+    }
+  },
+  "sha256": {
+    "experiments/scenario_grid_A5/frontier_search/protocol.json": "7c78c5697e3345526e2b8194e8b7b2b5dac5e916ee1767c573b00dd28272ce63",
+    "experiments/scenario_grid_A5/frontier_search/run_b0.py": "505fae4531c51e75c981fb641e4364b728d749665d4a62b37a567c75667818c2",
+    "experiments/scenario_grid_A5/frontier_search/runtime_b0.py": "67130f881e6383eefe191852816f2746890ca169b11d6b3d16f5f55b1e89077b",
+    "experiments/scenario_grid_A5/decision.json": "6b966cb5b761d3a360b0b49289175cc86d8eb453d594746932543c45a96e7bd3",
+    "experiments/scenario_grid_A5/A5.lock.json": "beba738fffcf5bb4c2cdc4177a238652983509be389783cc2cfbf3e44e00a8b0",
+    "experiments/scenario_grid_A5/calibration.json": "23d1ce343488e9af469ecc29cdcf90264df115ac580e263f3058b6afcd638428",
+    "experiments/scenario_grid_A5/scenario_freeze.json": "518b7ceebf4be3812e046184455bc801646493dbb818c317c5ce963fba81ae99",
+    "experiments/scenario_grid_A5/capacity_variant.xlsx": "56e919a665fbcabfd3934b481dbcc78f0d3457f4fc7d7696e781d5fcfb5a0510",
+    "experiments/scenario_grid_A4/sequence_setup/source_workbook.xlsx": "b17de4e27e44198e4901f46056356d946695c2ee74742d2468de634c8f66a606",
+    "experiments/scenario_grid_A4/sequence_setup/A4.setup.lock.json": "00fb1935247b9667f6751591625b3ce70c9aef1509cb42dedf31f46cca690069",
+    "experiments/scenario_grid_M9_20261209/search_m9.py": "1efa3e31bfa1f53be09b4130c4edfc84dc3d2769a4ca8328e4b8b1233a42d83a",
+    "experiments/scenario_grid_M9_20261209/list_scheduler.py": "ea7d0c197a06fb8f7244e2fd33dbddf7ed168ba92a85a8be2dbde36391ebdaae",
+    "experiments/scenario_grid_M9_20261209/search.md": "c6922cc1b4b3a62e46b980496836106d7fb03779d2c212975b239a9fba407a22",
+    "experiments/scenario_grid_M10_20261209/curve.md": "1525eeeef809140a237c5cc496bd0a1d6e6e29a9b579d15fd914bba30b9979b9",
+    "experiments/scenario_grid_M7_20261209/search.py": "107baf7d1a4190556151c2361f0b31658e09973f5f21db8f04a2405c3fe78fcc",
+    "experiments/scenario_grid_L1_20261208/indexed_runtime.py": "bd5c837905d2d198451f863f5c62fbcf47deeb83d1e57a04471e1ce4a318f222",
+    "experiments/scenario_grid_L1_20261208/runtime.py": "323b2965bd20b26d0c4e14c817c3dfc89baa3517ce61a5e83972a19f031725d0",
+    "experiments/scenario_grid_A5/development/proposed/380300/case.json": "8213c8e768540f088105f7f802e52b4bf581842eff716ee391c66911ce4b0b8d",
+    "experiments/scenario_grid_A5/development/proposed/380400/case.json": "7a8eb6349bc71ea18424ae1dae6e564536dcd15c34f78dfec6aa02bb691d1a75",
+    "experiments/scenario_grid_A5/development/proposed/380500/case.json": "efed5fd846f503cf180a84295f04ec623b96d1986ccec8f811141856f82278ad"
+  }
+}

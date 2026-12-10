@@ -1,0 +1,112 @@
+{
+  "phase": "complete",
+  "objective": "TWT",
+  "binding_resources": {
+    "old": {
+      "400000": [],
+      "400100": []
+    },
+    "variant": {
+      "400000": [],
+      "400100": []
+    }
+  },
+  "calibrated_device_counts": {
+    "设备1": 2,
+    "设备2": 3,
+    "设备3": 2,
+    "设备4": 3,
+    "设备5": 1,
+    "设备6": 80,
+    "设备7": 40,
+    "设备8": 2,
+    "设备9": 1,
+    "设备10": 1,
+    "设备11": 20,
+    "设备12": 2
+  },
+  "target_band_hits": {
+    "400000": [],
+    "400100": []
+  },
+  "witness_trace_unchanged": {
+    "400000": true,
+    "400100": true
+  },
+  "sensitivity": {
+    "original_no_wait": {
+      "inert": 15,
+      "states": 20,
+      "actions": 9906,
+      "median": 0.0,
+      "p90": 73.0,
+      "max": 739.0,
+      "strict_wait_sites": 0
+    },
+    "original_wait": {
+      "inert": 8,
+      "states": 20,
+      "actions": 9966,
+      "median": 0.0,
+      "p90": 625.6,
+      "max": 2785.0,
+      "strict_wait_sites": 0
+    },
+    "variant_wait": {
+      "inert": 8,
+      "states": 20,
+      "actions": 9966,
+      "median": 0.0,
+      "p90": 625.6,
+      "max": 2785.0,
+      "strict_wait_sites": 0
+    }
+  },
+  "inert_rates": {
+    "original_no_wait": 0.75,
+    "original_wait": 0.4,
+    "variant_wait": 0.4
+  },
+  "matched_capacity_results": {
+    "matched_branches": 9966,
+    "differences": {
+      "actions": 0,
+      "twt": 0,
+      "any_metric": 0
+    }
+  },
+  "inert_rate_delta_matched_wait": 0.0,
+  "inert_rate_delta_from_l1": -0.35,
+  "canary_passed": true,
+  "canary": {
+    "phase": "smoke_only",
+    "passed": true,
+    "seed": 399000,
+    "completed": 2,
+    "validation_cases": 1,
+    "formal_training_episodes": 0,
+    "formal_test_cases_read": 0,
+    "resume": {
+      "episode": 1,
+      "checkpoint_sha256": "b119a4640f8eae70048f6f391a8d54d64eadba5fcf480e2de3240ac8b5037cba",
+      "first_pid": 32932,
+      "second_pid": 18372,
+      "model_optimizer_and_rng_exact": true
+    }
+  },
+  "formal_training_episodes": 0,
+  "formal_test_cases_read": 0,
+  "canary_current_tardiness_feature": "actual accrued TWT",
+  "source_workbook_sha256": "2b94bcde2b48b4a79974864d52e2653e89f1176b86ef6eee77384cbb5deced9e",
+  "variant_workbook_sha256": "1f5964786ea67ad24ba72e8dc8643ababf17b1309dec147dae4a15fd9d21f01c",
+  "sha256": {
+    "spec.md": "cdf289ef31201639a0409844b90f83e57dd9aeb5ea0b2306941112c2cad57213",
+    "binding.md": "8486f0761ab9a80478b15bcbe8772eebe70d8aa2156120fc6044f4937be6a28f",
+    "resource_audit.json": "30f8d43c3b37fb26cb4e13221f66ecbf50cf76879f32c4aeac35d03458140dae",
+    "change_manifest.json": "23f4e39ce23ece3cf2c0d11bb921d57452c54433b90a28f708681c19a98eb4fb",
+    "sensitivity_variant.md": "0d11503ca067630364f3607c8aaf8f140301582e259bfa4e8e5f6bbb5397cea2",
+    "sensitivity.json": "2d0504926d36b4f564ecb2cbc0e7f3635e39c25ad13845ed939a7586c5211d97",
+    "replay_equivalence.json": "cffc2ebb674580352a5689abddab8c9850c4d3c8a10769ff3af20498192b10cb",
+    "canary/status.json": "fce4deb69988ff8b2ac92dfa44692a2495c4702be5e229a34267757dae93c935"
+  }
+}

@@ -1,0 +1,4 @@
+# 冻结实验文件按原字节入库：禁止任何 EOL 转换。
+# A5 / B6 的 sha256 锁（A5.lock.json、e2e6/lock.json、scenario_freeze.json）
+# 校验的是原始字节，CRLF→LF 会让所有哈希失配。
+experiments/** -text

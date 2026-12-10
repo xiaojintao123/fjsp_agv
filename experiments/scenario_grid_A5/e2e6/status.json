@@ -1,0 +1,9 @@
+{
+  "phase": "learning_prior_gate_failed",
+  "training_episodes": 0,
+  "formal_test_cases_read": 0,
+  "decision_sha256": "3cead9a3a93e59dab9c46adfc373cf03eed2ccfac1749c4e001a17bd14b15c08",
+  "logical_walks": 60,
+  "physical_walks": 55,
+  "passed": false
+}

@@ -1,0 +1,344 @@
+{
+  "workbook_sha256": "b17de4e27e44198e4901f46056356d946695c2ee74742d2468de634c8f66a606",
+  "a3r_workbook_sha256": "2b94bcde2b48b4a79974864d52e2653e89f1176b86ef6eee77384cbb5deced9e",
+  "rows": {
+    "01任务表": 13,
+    "02工序需求表": 166,
+    "03物料表": 41,
+    "04设备表": 13,
+    "05班组库": 44,
+    "06参数与约束表": 13,
+    "07型号BOM表": 651,
+    "08说明": 24,
+    "09节点约束表": 9,
+    "10换型矩阵表": 113
+  },
+  "data": {
+    "source": {
+      "name": "source_workbook.xlsx",
+      "sha256": "b17de4e27e44198e4901f46056356d946695c2ee74742d2468de634c8f66a606"
+    },
+    "orders": 12,
+    "products": 23,
+    "operation_templates": 165,
+    "BOM_rows": {
+      "X1": 165,
+      "X2": 165,
+      "X3": 155,
+      "X4": 165
+    },
+    "model_quantities": {
+      "X1": 6,
+      "X2": 7,
+      "X3": 5,
+      "X4": 5
+    },
+    "weighted_order_types": [
+      1,
+      2,
+      3
+    ],
+    "planned_operation_executions": 3802,
+    "node_release_bounds": [
+      {
+        "model": "X1",
+        "operation": "GX056",
+        "due": "2026-05-31",
+        "quantity": 6,
+        "total_target": 6,
+        "optimistic_upper_bound": 4,
+        "minimum_shortfall": 2
+      },
+      {
+        "model": "X1",
+        "operation": "GX149",
+        "due": "2026-06-30",
+        "quantity": 6,
+        "total_target": 6,
+        "optimistic_upper_bound": 4,
+        "minimum_shortfall": 2
+      },
+      {
+        "model": "X2",
+        "operation": "GX056",
+        "due": "2026-06-15",
+        "quantity": 7,
+        "total_target": 7,
+        "optimistic_upper_bound": 5,
+        "minimum_shortfall": 2
+      },
+      {
+        "model": "X2",
+        "operation": "GX149",
+        "due": "2026-07-15",
+        "quantity": 7,
+        "total_target": 7,
+        "optimistic_upper_bound": 5,
+        "minimum_shortfall": 2
+      },
+      {
+        "model": "X3",
+        "operation": "GX056",
+        "due": "2026-06-22",
+        "quantity": 5,
+        "total_target": 5,
+        "optimistic_upper_bound": 2,
+        "minimum_shortfall": 3
+      },
+      {
+        "model": "X3",
+        "operation": "GX149",
+        "due": "2026-07-22",
+        "quantity": 5,
+        "total_target": 5,
+        "optimistic_upper_bound": 4,
+        "minimum_shortfall": 1
+      },
+      {
+        "model": "X4",
+        "operation": "GX056",
+        "due": "2026-05-13",
+        "quantity": 5,
+        "total_target": 5,
+        "optimistic_upper_bound": 0,
+        "minimum_shortfall": 5
+      },
+      {
+        "model": "X4",
+        "operation": "GX149",
+        "due": "2026-06-12",
+        "quantity": 5,
+        "total_target": 5,
+        "optimistic_upper_bound": 1,
+        "minimum_shortfall": 4
+      }
+    ],
+    "compatible_with_hard_source_nodes": false
+  },
+  "matrix_rows": 112,
+  "matrix": {
+    "设备1": {
+      "X1": {
+        "X1": 0,
+        "X2": 30,
+        "X3": 30,
+        "X4": 30
+      },
+      "X2": {
+        "X1": 30,
+        "X2": 0,
+        "X3": 30,
+        "X4": 30
+      },
+      "X3": {
+        "X1": 30,
+        "X2": 30,
+        "X3": 0,
+        "X4": 30
+      },
+      "X4": {
+        "X1": 30,
+        "X2": 30,
+        "X3": 30,
+        "X4": 0
+      }
+    },
+    "设备2": {
+      "X1": {
+        "X1": 0,
+        "X2": 20,
+        "X3": 20,
+        "X4": 20
+      },
+      "X2": {
+        "X1": 20,
+        "X2": 0,
+        "X3": 20,
+        "X4": 20
+      },
+      "X3": {
+        "X1": 20,
+        "X2": 20,
+        "X3": 0,
+        "X4": 20
+      },
+      "X4": {
+        "X1": 20,
+        "X2": 20,
+        "X3": 20,
+        "X4": 0
+      }
+    },
+    "设备3": {
+      "X1": {
+        "X1": 0,
+        "X2": 15,
+        "X3": 15,
+        "X4": 15
+      },
+      "X2": {
+        "X1": 15,
+        "X2": 0,
+        "X3": 15,
+        "X4": 15
+      },
+      "X3": {
+        "X1": 15,
+        "X2": 15,
+        "X3": 0,
+        "X4": 15
+      },
+      "X4": {
+        "X1": 15,
+        "X2": 15,
+        "X3": 15,
+        "X4": 0
+      }
+    },
+    "设备12": {
+      "X1": {
+        "X1": 0,
+        "X2": 25,
+        "X3": 25,
+        "X4": 25
+      },
+      "X2": {
+        "X1": 25,
+        "X2": 0,
+        "X3": 25,
+        "X4": 25
+      },
+      "X3": {
+        "X1": 25,
+        "X2": 25,
+        "X3": 0,
+        "X4": 25
+      },
+      "X4": {
+        "X1": 25,
+        "X2": 25,
+        "X3": 25,
+        "X4": 0
+      }
+    },
+    "设备4": {
+      "X1": {
+        "X1": 0,
+        "X2": 5,
+        "X3": 5,
+        "X4": 5
+      },
+      "X2": {
+        "X1": 5,
+        "X2": 0,
+        "X3": 5,
+        "X4": 5
+      },
+      "X3": {
+        "X1": 5,
+        "X2": 5,
+        "X3": 0,
+        "X4": 5
+      },
+      "X4": {
+        "X1": 5,
+        "X2": 5,
+        "X3": 5,
+        "X4": 0
+      }
+    },
+    "设备9": {
+      "X1": {
+        "X1": 0,
+        "X2": 10,
+        "X3": 10,
+        "X4": 10
+      },
+      "X2": {
+        "X1": 10,
+        "X2": 0,
+        "X3": 10,
+        "X4": 10
+      },
+      "X3": {
+        "X1": 10,
+        "X2": 10,
+        "X3": 0,
+        "X4": 10
+      },
+      "X4": {
+        "X1": 10,
+        "X2": 10,
+        "X3": 10,
+        "X4": 0
+      }
+    },
+    "设备10": {
+      "X1": {
+        "X1": 0,
+        "X2": 10,
+        "X3": 10,
+        "X4": 10
+      },
+      "X2": {
+        "X1": 10,
+        "X2": 0,
+        "X3": 10,
+        "X4": 10
+      },
+      "X3": {
+        "X1": 10,
+        "X2": 10,
+        "X3": 0,
+        "X4": 10
+      },
+      "X4": {
+        "X1": 10,
+        "X2": 10,
+        "X3": 10,
+        "X4": 0
+      }
+    }
+  },
+  "changed_source_cells": {
+    "06参数与约束表": [
+      {
+        "cell": "A13",
+        "previous": null,
+        "current": "换型矩阵"
+      },
+      {
+        "cell": "B13",
+        "previous": null,
+        "current": "见10换型矩阵表（序列相关换型时间）"
+      }
+    ],
+    "08说明": [
+      {
+        "cell": "A24",
+        "previous": null,
+        "current": "2026-12-09 新增 10换型矩阵表（修正案A4）："
+      },
+      {
+        "cell": "A25",
+        "previous": null,
+        "current": "1. 语义：同一台设备单元连续加工两个型号时，若 从型号≠到型号，下一个型号首道工序开始前须追加\"换型时间\"；该时间占用该设备单元（不可加工其他任务），不占用班组。"
+      },
+      {
+        "cell": "A26",
+        "previous": null,
+        "current": "2. 同型号(从=到)换型时间为0；未列入本表的设备(5/6/7/8/11)换型时间恒为0。设备单元首次开机(空状态)不产生换型。"
+      },
+      {
+        "cell": "A27",
+        "previous": null,
+        "current": "3. 换型时间为仿真设定值：冲压换模30/焊装换夹具20/涂装前处理15/清漆换色25/总装线5/电池台10/电驱台10 分钟；对加工工时5-12分钟的工序形成真实的排产权衡(集中同型号省换型 vs 按交期混排)。"
+      },
+      {
+        "cell": "A28",
+        "previous": null,
+        "current": "4. 目的：引入序列相关换型，创造单步派工的决策空间（探针A3R 4/20、方向A 1/20证明无换型时决策空间近乎真空）。"
+      }
+    ]
+  }
+}

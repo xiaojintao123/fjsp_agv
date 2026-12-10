@@ -1,0 +1,8858 @@
+{
+  "protocol": "A5_labor_calibration",
+  "split": "development",
+  "cell": "24_tight_events",
+  "data_seed": 380500,
+  "route_operations": 165,
+  "instance": {
+    "operations": [
+      {
+        "id": "GX001",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX002",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX003",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX004",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX005",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX006",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX007",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX008",
+        "cycle_minutes": 4,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1452
+      },
+      {
+        "id": "GX009",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX010",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX011",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX012",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX013",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX014",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX015",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX016",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX017",
+        "cycle_minutes": 4,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1452
+      },
+      {
+        "id": "GX018",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX019",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX020",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX021",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX022",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX023",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX024",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX025",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX026",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX027",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX028",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX029",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX030",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX031",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX032",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX033",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX034",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX035",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX036",
+        "cycle_minutes": 4,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1452
+      },
+      {
+        "id": "GX037",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX038",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备1": 1
+        },
+        "crews": {
+          "002": 3
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX039",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX040",
+        "cycle_minutes": 13,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 456
+      },
+      {
+        "id": "GX041",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX042",
+        "cycle_minutes": 14,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 432
+      },
+      {
+        "id": "GX043",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX044",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX045",
+        "cycle_minutes": 13,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 456
+      },
+      {
+        "id": "GX046",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX047",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX048",
+        "cycle_minutes": 13,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 456
+      },
+      {
+        "id": "GX049",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX050",
+        "cycle_minutes": 14,
+        "materials": {},
+        "equipment": {
+          "设备2": 2
+        },
+        "crews": {
+          "003": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 432
+      },
+      {
+        "id": "GX051",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备2": 3
+        },
+        "crews": {
+          "003": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX052",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备2": 3
+        },
+        "crews": {
+          "003": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX053",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备2": 3
+        },
+        "crews": {
+          "003": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX054",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备2": 3
+        },
+        "crews": {
+          "003": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX055",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备2": 3
+        },
+        "crews": {
+          "003": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX056",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备2": 3
+        },
+        "crews": {
+          "003": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX057",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备2": 3
+        },
+        "crews": {
+          "003": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX058",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备2": 3
+        },
+        "crews": {
+          "003": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX059",
+        "cycle_minutes": 15,
+        "materials": {},
+        "equipment": {
+          "设备3": 1
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 396
+      },
+      {
+        "id": "GX060",
+        "cycle_minutes": 17,
+        "materials": {},
+        "equipment": {
+          "设备3": 1
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 360
+      },
+      {
+        "id": "GX061",
+        "cycle_minutes": 16,
+        "materials": {},
+        "equipment": {
+          "设备3": 1
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 372
+      },
+      {
+        "id": "GX062",
+        "cycle_minutes": 18,
+        "materials": {},
+        "equipment": {
+          "设备3": 1
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 336
+      },
+      {
+        "id": "GX063",
+        "cycle_minutes": 15,
+        "materials": {},
+        "equipment": {
+          "设备3": 1
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 396
+      },
+      {
+        "id": "GX064",
+        "cycle_minutes": 16,
+        "materials": {},
+        "equipment": {
+          "设备3": 1
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 372
+      },
+      {
+        "id": "GX065",
+        "cycle_minutes": 17,
+        "materials": {},
+        "equipment": {
+          "设备3": 1
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 360
+      },
+      {
+        "id": "GX066",
+        "cycle_minutes": 14,
+        "materials": {},
+        "equipment": {
+          "设备3": 1
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 432
+      },
+      {
+        "id": "GX067",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备12": 2
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX068",
+        "cycle_minutes": 13,
+        "materials": {},
+        "equipment": {
+          "设备12": 2
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 456
+      },
+      {
+        "id": "GX069",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备12": 2
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX070",
+        "cycle_minutes": 14,
+        "materials": {},
+        "equipment": {
+          "设备12": 2
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 432
+      },
+      {
+        "id": "GX071",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备12": 2
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX072",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备12": 2
+        },
+        "crews": {
+          "004": 5
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX073",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX074",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX075",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX076",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX077",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX078",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX079",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX080",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX081",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX082",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX083",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX084",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX085",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX086",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX087",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX088",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX089",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX090",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX091",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX092",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX093",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX094",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX095",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX096",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX097",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX098",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX099",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX100",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX101",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX102",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX103",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备5": 1
+        },
+        "crews": {
+          "005": 4,
+          "001": 1
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX104",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备5": 1
+        },
+        "crews": {
+          "005": 4,
+          "001": 1
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX105",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备5": 1
+        },
+        "crews": {
+          "005": 4,
+          "001": 1
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX106",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备5": 1
+        },
+        "crews": {
+          "005": 4,
+          "001": 1
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX107",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备5": 1
+        },
+        "crews": {
+          "005": 4,
+          "001": 1
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX108",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备5": 1
+        },
+        "crews": {
+          "005": 4,
+          "001": 1
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX109",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备5": 1
+        },
+        "crews": {
+          "005": 4,
+          "001": 1
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX110",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备5": 1
+        },
+        "crews": {
+          "005": 4,
+          "001": 1
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX111",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX112",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX113",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX114",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX115",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX116",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX117",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX118",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX119",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX120",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX121",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX122",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX123",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX124",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX125",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX126",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX127",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX128",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX129",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX130",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX131",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX132",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX133",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX134",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX135",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX136",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX137",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX138",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX139",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX140",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX141",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX142",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX143",
+        "cycle_minutes": 5,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 1164
+      },
+      {
+        "id": "GX144",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX145",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX146",
+        "cycle_minutes": 8,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 732
+      },
+      {
+        "id": "GX147",
+        "cycle_minutes": 6,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 972
+      },
+      {
+        "id": "GX148",
+        "cycle_minutes": 7,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 840
+      },
+      {
+        "id": "GX149",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备4": 2
+        },
+        "crews": {
+          "005": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX150",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX151",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX152",
+        "cycle_minutes": 13,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 456
+      },
+      {
+        "id": "GX153",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX154",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX155",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备9": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX156",
+        "cycle_minutes": 14,
+        "materials": {},
+        "equipment": {
+          "设备9": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 432
+      },
+      {
+        "id": "GX157",
+        "cycle_minutes": 13,
+        "materials": {},
+        "equipment": {
+          "设备9": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 456
+      },
+      {
+        "id": "GX158",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备10": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      },
+      {
+        "id": "GX159",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX160",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX161",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备10": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 3,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX162",
+        "cycle_minutes": 11,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 540
+      },
+      {
+        "id": "GX163",
+        "cycle_minutes": 10,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 588
+      },
+      {
+        "id": "GX164",
+        "cycle_minutes": 12,
+        "materials": {},
+        "equipment": {
+          "设备2": 1
+        },
+        "crews": {
+          "006": 4
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 492
+      },
+      {
+        "id": "GX165",
+        "cycle_minutes": 9,
+        "materials": {},
+        "equipment": {
+          "设备8": 1
+        },
+        "crews": {
+          "005": 2
+        },
+        "external_cap": 0,
+        "quantity": 1,
+        "completed": 0,
+        "release": 0,
+        "due": null,
+        "daily_cap": 660
+      }
+    ],
+    "edges": [],
+    "bom": {
+      "X1": {
+        "GX001": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX002": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX003": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX004": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX005": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX006": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX007": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX008": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX009": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX010": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX011": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX012": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX013": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX014": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX015": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX016": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX017": {
+          "predecessors": [
+            "GX006"
+          ],
+          "runs_per_product": 1
+        },
+        "GX018": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX019": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX020": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX021": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX022": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX023": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX024": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX025": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX026": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX027": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX028": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX029": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX030": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX031": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX032": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX033": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX034": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX035": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX036": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX037": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX038": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX039": {
+          "predecessors": [
+            "GX001",
+            "GX002"
+          ],
+          "runs_per_product": 1
+        },
+        "GX040": {
+          "predecessors": [
+            "GX003",
+            "GX004"
+          ],
+          "runs_per_product": 1
+        },
+        "GX041": {
+          "predecessors": [
+            "GX005",
+            "GX006"
+          ],
+          "runs_per_product": 1
+        },
+        "GX042": {
+          "predecessors": [
+            "GX007",
+            "GX008"
+          ],
+          "runs_per_product": 1
+        },
+        "GX043": {
+          "predecessors": [
+            "GX009",
+            "GX010"
+          ],
+          "runs_per_product": 1
+        },
+        "GX044": {
+          "predecessors": [
+            "GX011",
+            "GX012"
+          ],
+          "runs_per_product": 1
+        },
+        "GX045": {
+          "predecessors": [
+            "GX013",
+            "GX014"
+          ],
+          "runs_per_product": 1
+        },
+        "GX046": {
+          "predecessors": [
+            "GX015",
+            "GX016"
+          ],
+          "runs_per_product": 1
+        },
+        "GX047": {
+          "predecessors": [
+            "GX017",
+            "GX018"
+          ],
+          "runs_per_product": 1
+        },
+        "GX048": {
+          "predecessors": [
+            "GX019",
+            "GX020"
+          ],
+          "runs_per_product": 1
+        },
+        "GX049": {
+          "predecessors": [
+            "GX021",
+            "GX022"
+          ],
+          "runs_per_product": 1
+        },
+        "GX050": {
+          "predecessors": [
+            "GX023",
+            "GX024"
+          ],
+          "runs_per_product": 1
+        },
+        "GX051": {
+          "predecessors": [
+            "GX039",
+            "GX040",
+            "GX041",
+            "GX042",
+            "GX043",
+            "GX044",
+            "GX045",
+            "GX046",
+            "GX047",
+            "GX048",
+            "GX049",
+            "GX050"
+          ],
+          "runs_per_product": 1
+        },
+        "GX052": {
+          "predecessors": [
+            "GX051"
+          ],
+          "runs_per_product": 1
+        },
+        "GX053": {
+          "predecessors": [
+            "GX052"
+          ],
+          "runs_per_product": 1
+        },
+        "GX054": {
+          "predecessors": [
+            "GX053"
+          ],
+          "runs_per_product": 1
+        },
+        "GX055": {
+          "predecessors": [
+            "GX054"
+          ],
+          "runs_per_product": 1
+        },
+        "GX056": {
+          "predecessors": [
+            "GX055"
+          ],
+          "runs_per_product": 1
+        },
+        "GX057": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX058": {
+          "predecessors": [
+            "GX057"
+          ],
+          "runs_per_product": 1
+        },
+        "GX059": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX060": {
+          "predecessors": [
+            "GX059"
+          ],
+          "runs_per_product": 1
+        },
+        "GX061": {
+          "predecessors": [
+            "GX060"
+          ],
+          "runs_per_product": 1
+        },
+        "GX062": {
+          "predecessors": [
+            "GX061"
+          ],
+          "runs_per_product": 1
+        },
+        "GX063": {
+          "predecessors": [
+            "GX062"
+          ],
+          "runs_per_product": 1
+        },
+        "GX064": {
+          "predecessors": [
+            "GX063"
+          ],
+          "runs_per_product": 1
+        },
+        "GX065": {
+          "predecessors": [
+            "GX064"
+          ],
+          "runs_per_product": 1
+        },
+        "GX066": {
+          "predecessors": [
+            "GX065"
+          ],
+          "runs_per_product": 1
+        },
+        "GX067": {
+          "predecessors": [
+            "GX066"
+          ],
+          "runs_per_product": 1
+        },
+        "GX068": {
+          "predecessors": [
+            "GX067"
+          ],
+          "runs_per_product": 1
+        },
+        "GX069": {
+          "predecessors": [
+            "GX068"
+          ],
+          "runs_per_product": 1
+        },
+        "GX070": {
+          "predecessors": [
+            "GX069"
+          ],
+          "runs_per_product": 1
+        },
+        "GX071": {
+          "predecessors": [
+            "GX070"
+          ],
+          "runs_per_product": 1
+        },
+        "GX072": {
+          "predecessors": [
+            "GX071"
+          ],
+          "runs_per_product": 1
+        },
+        "GX073": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX074": {
+          "predecessors": [
+            "GX073"
+          ],
+          "runs_per_product": 1
+        },
+        "GX075": {
+          "predecessors": [
+            "GX074"
+          ],
+          "runs_per_product": 1
+        },
+        "GX076": {
+          "predecessors": [
+            "GX075"
+          ],
+          "runs_per_product": 1
+        },
+        "GX077": {
+          "predecessors": [
+            "GX076"
+          ],
+          "runs_per_product": 1
+        },
+        "GX078": {
+          "predecessors": [
+            "GX077"
+          ],
+          "runs_per_product": 1
+        },
+        "GX079": {
+          "predecessors": [
+            "GX078"
+          ],
+          "runs_per_product": 1
+        },
+        "GX080": {
+          "predecessors": [
+            "GX079"
+          ],
+          "runs_per_product": 1
+        },
+        "GX081": {
+          "predecessors": [
+            "GX080"
+          ],
+          "runs_per_product": 1
+        },
+        "GX082": {
+          "predecessors": [
+            "GX081"
+          ],
+          "runs_per_product": 1
+        },
+        "GX083": {
+          "predecessors": [
+            "GX082"
+          ],
+          "runs_per_product": 1
+        },
+        "GX084": {
+          "predecessors": [
+            "GX083"
+          ],
+          "runs_per_product": 1
+        },
+        "GX085": {
+          "predecessors": [
+            "GX084"
+          ],
+          "runs_per_product": 1
+        },
+        "GX086": {
+          "predecessors": [
+            "GX085"
+          ],
+          "runs_per_product": 1
+        },
+        "GX087": {
+          "predecessors": [
+            "GX086"
+          ],
+          "runs_per_product": 1
+        },
+        "GX088": {
+          "predecessors": [
+            "GX087"
+          ],
+          "runs_per_product": 1
+        },
+        "GX089": {
+          "predecessors": [
+            "GX088"
+          ],
+          "runs_per_product": 1
+        },
+        "GX090": {
+          "predecessors": [
+            "GX089"
+          ],
+          "runs_per_product": 1
+        },
+        "GX091": {
+          "predecessors": [
+            "GX090"
+          ],
+          "runs_per_product": 1
+        },
+        "GX092": {
+          "predecessors": [
+            "GX091"
+          ],
+          "runs_per_product": 1
+        },
+        "GX093": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX094": {
+          "predecessors": [
+            "GX093"
+          ],
+          "runs_per_product": 1
+        },
+        "GX095": {
+          "predecessors": [
+            "GX094"
+          ],
+          "runs_per_product": 1
+        },
+        "GX096": {
+          "predecessors": [
+            "GX095"
+          ],
+          "runs_per_product": 1
+        },
+        "GX097": {
+          "predecessors": [
+            "GX096"
+          ],
+          "runs_per_product": 1
+        },
+        "GX098": {
+          "predecessors": [
+            "GX097"
+          ],
+          "runs_per_product": 1
+        },
+        "GX099": {
+          "predecessors": [
+            "GX098"
+          ],
+          "runs_per_product": 1
+        },
+        "GX100": {
+          "predecessors": [
+            "GX099"
+          ],
+          "runs_per_product": 1
+        },
+        "GX101": {
+          "predecessors": [
+            "GX100"
+          ],
+          "runs_per_product": 1
+        },
+        "GX102": {
+          "predecessors": [
+            "GX101"
+          ],
+          "runs_per_product": 1
+        },
+        "GX103": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX104": {
+          "predecessors": [
+            "GX103"
+          ],
+          "runs_per_product": 1
+        },
+        "GX105": {
+          "predecessors": [
+            "GX104"
+          ],
+          "runs_per_product": 1
+        },
+        "GX106": {
+          "predecessors": [
+            "GX105"
+          ],
+          "runs_per_product": 1
+        },
+        "GX107": {
+          "predecessors": [
+            "GX106"
+          ],
+          "runs_per_product": 1
+        },
+        "GX108": {
+          "predecessors": [
+            "GX107"
+          ],
+          "runs_per_product": 1
+        },
+        "GX109": {
+          "predecessors": [
+            "GX108"
+          ],
+          "runs_per_product": 1
+        },
+        "GX110": {
+          "predecessors": [
+            "GX109"
+          ],
+          "runs_per_product": 1
+        },
+        "GX111": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX112": {
+          "predecessors": [
+            "GX111"
+          ],
+          "runs_per_product": 1
+        },
+        "GX113": {
+          "predecessors": [
+            "GX112"
+          ],
+          "runs_per_product": 1
+        },
+        "GX114": {
+          "predecessors": [
+            "GX113"
+          ],
+          "runs_per_product": 1
+        },
+        "GX115": {
+          "predecessors": [
+            "GX114"
+          ],
+          "runs_per_product": 1
+        },
+        "GX116": {
+          "predecessors": [
+            "GX115"
+          ],
+          "runs_per_product": 1
+        },
+        "GX117": {
+          "predecessors": [
+            "GX116"
+          ],
+          "runs_per_product": 1
+        },
+        "GX118": {
+          "predecessors": [
+            "GX117"
+          ],
+          "runs_per_product": 1
+        },
+        "GX119": {
+          "predecessors": [
+            "GX118"
+          ],
+          "runs_per_product": 1
+        },
+        "GX120": {
+          "predecessors": [
+            "GX119"
+          ],
+          "runs_per_product": 1
+        },
+        "GX121": {
+          "predecessors": [
+            "GX120"
+          ],
+          "runs_per_product": 1
+        },
+        "GX122": {
+          "predecessors": [
+            "GX121"
+          ],
+          "runs_per_product": 1
+        },
+        "GX123": {
+          "predecessors": [
+            "GX122"
+          ],
+          "runs_per_product": 1
+        },
+        "GX124": {
+          "predecessors": [
+            "GX123"
+          ],
+          "runs_per_product": 1
+        },
+        "GX125": {
+          "predecessors": [
+            "GX124"
+          ],
+          "runs_per_product": 1
+        },
+        "GX126": {
+          "predecessors": [
+            "GX125"
+          ],
+          "runs_per_product": 1
+        },
+        "GX127": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX128": {
+          "predecessors": [
+            "GX127"
+          ],
+          "runs_per_product": 1
+        },
+        "GX129": {
+          "predecessors": [
+            "GX128"
+          ],
+          "runs_per_product": 1
+        },
+        "GX130": {
+          "predecessors": [
+            "GX129"
+          ],
+          "runs_per_product": 1
+        },
+        "GX131": {
+          "predecessors": [
+            "GX130"
+          ],
+          "runs_per_product": 1
+        },
+        "GX132": {
+          "predecessors": [
+            "GX131"
+          ],
+          "runs_per_product": 1
+        },
+        "GX133": {
+          "predecessors": [
+            "GX132"
+          ],
+          "runs_per_product": 1
+        },
+        "GX134": {
+          "predecessors": [
+            "GX133"
+          ],
+          "runs_per_product": 1
+        },
+        "GX135": {
+          "predecessors": [
+            "GX134"
+          ],
+          "runs_per_product": 1
+        },
+        "GX136": {
+          "predecessors": [
+            "GX135"
+          ],
+          "runs_per_product": 1
+        },
+        "GX137": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX138": {
+          "predecessors": [
+            "GX137"
+          ],
+          "runs_per_product": 1
+        },
+        "GX139": {
+          "predecessors": [
+            "GX138"
+          ],
+          "runs_per_product": 1
+        },
+        "GX140": {
+          "predecessors": [
+            "GX139"
+          ],
+          "runs_per_product": 1
+        },
+        "GX141": {
+          "predecessors": [
+            "GX140"
+          ],
+          "runs_per_product": 1
+        },
+        "GX142": {
+          "predecessors": [
+            "GX141"
+          ],
+          "runs_per_product": 1
+        },
+        "GX143": {
+          "predecessors": [
+            "GX142"
+          ],
+          "runs_per_product": 1
+        },
+        "GX144": {
+          "predecessors": [
+            "GX143"
+          ],
+          "runs_per_product": 1
+        },
+        "GX145": {
+          "predecessors": [
+            "GX144"
+          ],
+          "runs_per_product": 1
+        },
+        "GX146": {
+          "predecessors": [
+            "GX145"
+          ],
+          "runs_per_product": 1
+        },
+        "GX147": {
+          "predecessors": [
+            "GX146"
+          ],
+          "runs_per_product": 1
+        },
+        "GX148": {
+          "predecessors": [
+            "GX147"
+          ],
+          "runs_per_product": 1
+        },
+        "GX149": {
+          "predecessors": [
+            "GX092",
+            "GX102",
+            "GX110",
+            "GX126",
+            "GX136",
+            "GX148"
+          ],
+          "runs_per_product": 1
+        },
+        "GX150": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX151": {
+          "predecessors": [
+            "GX150"
+          ],
+          "runs_per_product": 1
+        },
+        "GX152": {
+          "predecessors": [
+            "GX151"
+          ],
+          "runs_per_product": 1
+        },
+        "GX153": {
+          "predecessors": [
+            "GX152"
+          ],
+          "runs_per_product": 1
+        },
+        "GX154": {
+          "predecessors": [
+            "GX153"
+          ],
+          "runs_per_product": 1
+        },
+        "GX155": {
+          "predecessors": [
+            "GX154"
+          ],
+          "runs_per_product": 1
+        },
+        "GX156": {
+          "predecessors": [
+            "GX155"
+          ],
+          "runs_per_product": 1
+        },
+        "GX157": {
+          "predecessors": [
+            "GX156"
+          ],
+          "runs_per_product": 1
+        },
+        "GX158": {
+          "predecessors": [
+            "GX157"
+          ],
+          "runs_per_product": 1
+        },
+        "GX159": {
+          "predecessors": [
+            "GX158"
+          ],
+          "runs_per_product": 1
+        },
+        "GX160": {
+          "predecessors": [
+            "GX159"
+          ],
+          "runs_per_product": 1
+        },
+        "GX161": {
+          "predecessors": [
+            "GX160"
+          ],
+          "runs_per_product": 1
+        },
+        "GX162": {
+          "predecessors": [
+            "GX161"
+          ],
+          "runs_per_product": 1
+        },
+        "GX163": {
+          "predecessors": [
+            "GX162"
+          ],
+          "runs_per_product": 1
+        },
+        "GX164": {
+          "predecessors": [
+            "GX163"
+          ],
+          "runs_per_product": 1
+        },
+        "GX165": {
+          "predecessors": [
+            "GX149",
+            "GX164"
+          ],
+          "runs_per_product": 1
+        }
+      },
+      "X2": {
+        "GX001": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX002": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX003": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX004": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX005": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX006": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX007": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX008": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX009": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX010": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX011": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX012": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX013": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX014": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX015": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX016": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX017": {
+          "predecessors": [
+            "GX006"
+          ],
+          "runs_per_product": 1
+        },
+        "GX018": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX019": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX020": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX021": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX022": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX023": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX024": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX025": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX026": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX027": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX028": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX029": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX030": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX031": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX032": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX033": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX034": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX035": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX036": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX037": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX038": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX039": {
+          "predecessors": [
+            "GX001",
+            "GX002"
+          ],
+          "runs_per_product": 1
+        },
+        "GX040": {
+          "predecessors": [
+            "GX003",
+            "GX004"
+          ],
+          "runs_per_product": 1
+        },
+        "GX041": {
+          "predecessors": [
+            "GX005",
+            "GX006"
+          ],
+          "runs_per_product": 1
+        },
+        "GX042": {
+          "predecessors": [
+            "GX007",
+            "GX008"
+          ],
+          "runs_per_product": 1
+        },
+        "GX043": {
+          "predecessors": [
+            "GX009",
+            "GX010"
+          ],
+          "runs_per_product": 1
+        },
+        "GX044": {
+          "predecessors": [
+            "GX011",
+            "GX012"
+          ],
+          "runs_per_product": 1
+        },
+        "GX045": {
+          "predecessors": [
+            "GX013",
+            "GX014"
+          ],
+          "runs_per_product": 1
+        },
+        "GX046": {
+          "predecessors": [
+            "GX015",
+            "GX016"
+          ],
+          "runs_per_product": 1
+        },
+        "GX047": {
+          "predecessors": [
+            "GX017",
+            "GX018"
+          ],
+          "runs_per_product": 1
+        },
+        "GX048": {
+          "predecessors": [
+            "GX019",
+            "GX020"
+          ],
+          "runs_per_product": 1
+        },
+        "GX049": {
+          "predecessors": [
+            "GX021",
+            "GX022"
+          ],
+          "runs_per_product": 1
+        },
+        "GX050": {
+          "predecessors": [
+            "GX023",
+            "GX024"
+          ],
+          "runs_per_product": 1
+        },
+        "GX051": {
+          "predecessors": [
+            "GX039",
+            "GX040",
+            "GX041",
+            "GX042",
+            "GX043",
+            "GX044",
+            "GX045",
+            "GX046",
+            "GX047",
+            "GX048",
+            "GX049",
+            "GX050"
+          ],
+          "runs_per_product": 2
+        },
+        "GX052": {
+          "predecessors": [
+            "GX051"
+          ],
+          "runs_per_product": 2
+        },
+        "GX053": {
+          "predecessors": [
+            "GX052"
+          ],
+          "runs_per_product": 2
+        },
+        "GX054": {
+          "predecessors": [
+            "GX053"
+          ],
+          "runs_per_product": 2
+        },
+        "GX055": {
+          "predecessors": [
+            "GX054"
+          ],
+          "runs_per_product": 2
+        },
+        "GX056": {
+          "predecessors": [
+            "GX055"
+          ],
+          "runs_per_product": 2
+        },
+        "GX057": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX058": {
+          "predecessors": [
+            "GX057"
+          ],
+          "runs_per_product": 1
+        },
+        "GX059": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX060": {
+          "predecessors": [
+            "GX059"
+          ],
+          "runs_per_product": 1
+        },
+        "GX061": {
+          "predecessors": [
+            "GX060"
+          ],
+          "runs_per_product": 1
+        },
+        "GX062": {
+          "predecessors": [
+            "GX061"
+          ],
+          "runs_per_product": 1
+        },
+        "GX063": {
+          "predecessors": [
+            "GX062"
+          ],
+          "runs_per_product": 1
+        },
+        "GX064": {
+          "predecessors": [
+            "GX063"
+          ],
+          "runs_per_product": 1
+        },
+        "GX065": {
+          "predecessors": [
+            "GX064"
+          ],
+          "runs_per_product": 1
+        },
+        "GX066": {
+          "predecessors": [
+            "GX065"
+          ],
+          "runs_per_product": 1
+        },
+        "GX067": {
+          "predecessors": [
+            "GX066"
+          ],
+          "runs_per_product": 1
+        },
+        "GX068": {
+          "predecessors": [
+            "GX067"
+          ],
+          "runs_per_product": 1
+        },
+        "GX069": {
+          "predecessors": [
+            "GX068"
+          ],
+          "runs_per_product": 1
+        },
+        "GX070": {
+          "predecessors": [
+            "GX069"
+          ],
+          "runs_per_product": 1
+        },
+        "GX071": {
+          "predecessors": [
+            "GX070"
+          ],
+          "runs_per_product": 1
+        },
+        "GX072": {
+          "predecessors": [
+            "GX071"
+          ],
+          "runs_per_product": 1
+        },
+        "GX073": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX074": {
+          "predecessors": [
+            "GX073"
+          ],
+          "runs_per_product": 1
+        },
+        "GX075": {
+          "predecessors": [
+            "GX074"
+          ],
+          "runs_per_product": 1
+        },
+        "GX076": {
+          "predecessors": [
+            "GX075"
+          ],
+          "runs_per_product": 1
+        },
+        "GX077": {
+          "predecessors": [
+            "GX076"
+          ],
+          "runs_per_product": 1
+        },
+        "GX078": {
+          "predecessors": [
+            "GX077"
+          ],
+          "runs_per_product": 1
+        },
+        "GX079": {
+          "predecessors": [
+            "GX078"
+          ],
+          "runs_per_product": 1
+        },
+        "GX080": {
+          "predecessors": [
+            "GX079"
+          ],
+          "runs_per_product": 1
+        },
+        "GX081": {
+          "predecessors": [
+            "GX080"
+          ],
+          "runs_per_product": 1
+        },
+        "GX082": {
+          "predecessors": [
+            "GX081"
+          ],
+          "runs_per_product": 1
+        },
+        "GX083": {
+          "predecessors": [
+            "GX082"
+          ],
+          "runs_per_product": 1
+        },
+        "GX084": {
+          "predecessors": [
+            "GX083"
+          ],
+          "runs_per_product": 1
+        },
+        "GX085": {
+          "predecessors": [
+            "GX084"
+          ],
+          "runs_per_product": 1
+        },
+        "GX086": {
+          "predecessors": [
+            "GX085"
+          ],
+          "runs_per_product": 1
+        },
+        "GX087": {
+          "predecessors": [
+            "GX086"
+          ],
+          "runs_per_product": 1
+        },
+        "GX088": {
+          "predecessors": [
+            "GX087"
+          ],
+          "runs_per_product": 1
+        },
+        "GX089": {
+          "predecessors": [
+            "GX088"
+          ],
+          "runs_per_product": 1
+        },
+        "GX090": {
+          "predecessors": [
+            "GX089"
+          ],
+          "runs_per_product": 1
+        },
+        "GX091": {
+          "predecessors": [
+            "GX090"
+          ],
+          "runs_per_product": 1
+        },
+        "GX092": {
+          "predecessors": [
+            "GX091"
+          ],
+          "runs_per_product": 1
+        },
+        "GX093": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX094": {
+          "predecessors": [
+            "GX093"
+          ],
+          "runs_per_product": 1
+        },
+        "GX095": {
+          "predecessors": [
+            "GX094"
+          ],
+          "runs_per_product": 1
+        },
+        "GX096": {
+          "predecessors": [
+            "GX095"
+          ],
+          "runs_per_product": 1
+        },
+        "GX097": {
+          "predecessors": [
+            "GX096"
+          ],
+          "runs_per_product": 1
+        },
+        "GX098": {
+          "predecessors": [
+            "GX097"
+          ],
+          "runs_per_product": 1
+        },
+        "GX099": {
+          "predecessors": [
+            "GX098"
+          ],
+          "runs_per_product": 1
+        },
+        "GX100": {
+          "predecessors": [
+            "GX099"
+          ],
+          "runs_per_product": 1
+        },
+        "GX101": {
+          "predecessors": [
+            "GX100"
+          ],
+          "runs_per_product": 1
+        },
+        "GX102": {
+          "predecessors": [
+            "GX101"
+          ],
+          "runs_per_product": 1
+        },
+        "GX103": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX104": {
+          "predecessors": [
+            "GX103"
+          ],
+          "runs_per_product": 1
+        },
+        "GX105": {
+          "predecessors": [
+            "GX104"
+          ],
+          "runs_per_product": 1
+        },
+        "GX106": {
+          "predecessors": [
+            "GX105"
+          ],
+          "runs_per_product": 1
+        },
+        "GX107": {
+          "predecessors": [
+            "GX106"
+          ],
+          "runs_per_product": 1
+        },
+        "GX108": {
+          "predecessors": [
+            "GX107"
+          ],
+          "runs_per_product": 1
+        },
+        "GX109": {
+          "predecessors": [
+            "GX108"
+          ],
+          "runs_per_product": 1
+        },
+        "GX110": {
+          "predecessors": [
+            "GX109"
+          ],
+          "runs_per_product": 1
+        },
+        "GX111": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX112": {
+          "predecessors": [
+            "GX111"
+          ],
+          "runs_per_product": 1
+        },
+        "GX113": {
+          "predecessors": [
+            "GX112"
+          ],
+          "runs_per_product": 1
+        },
+        "GX114": {
+          "predecessors": [
+            "GX113"
+          ],
+          "runs_per_product": 1
+        },
+        "GX115": {
+          "predecessors": [
+            "GX114"
+          ],
+          "runs_per_product": 1
+        },
+        "GX116": {
+          "predecessors": [
+            "GX115"
+          ],
+          "runs_per_product": 1
+        },
+        "GX117": {
+          "predecessors": [
+            "GX116"
+          ],
+          "runs_per_product": 1
+        },
+        "GX118": {
+          "predecessors": [
+            "GX117"
+          ],
+          "runs_per_product": 1
+        },
+        "GX119": {
+          "predecessors": [
+            "GX118"
+          ],
+          "runs_per_product": 1
+        },
+        "GX120": {
+          "predecessors": [
+            "GX119"
+          ],
+          "runs_per_product": 1
+        },
+        "GX121": {
+          "predecessors": [
+            "GX120"
+          ],
+          "runs_per_product": 1
+        },
+        "GX122": {
+          "predecessors": [
+            "GX121"
+          ],
+          "runs_per_product": 1
+        },
+        "GX123": {
+          "predecessors": [
+            "GX122"
+          ],
+          "runs_per_product": 1
+        },
+        "GX124": {
+          "predecessors": [
+            "GX123"
+          ],
+          "runs_per_product": 1
+        },
+        "GX125": {
+          "predecessors": [
+            "GX124"
+          ],
+          "runs_per_product": 1
+        },
+        "GX126": {
+          "predecessors": [
+            "GX125"
+          ],
+          "runs_per_product": 1
+        },
+        "GX127": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX128": {
+          "predecessors": [
+            "GX127"
+          ],
+          "runs_per_product": 1
+        },
+        "GX129": {
+          "predecessors": [
+            "GX128"
+          ],
+          "runs_per_product": 1
+        },
+        "GX130": {
+          "predecessors": [
+            "GX129"
+          ],
+          "runs_per_product": 1
+        },
+        "GX131": {
+          "predecessors": [
+            "GX130"
+          ],
+          "runs_per_product": 1
+        },
+        "GX132": {
+          "predecessors": [
+            "GX131"
+          ],
+          "runs_per_product": 1
+        },
+        "GX133": {
+          "predecessors": [
+            "GX132"
+          ],
+          "runs_per_product": 1
+        },
+        "GX134": {
+          "predecessors": [
+            "GX133"
+          ],
+          "runs_per_product": 1
+        },
+        "GX135": {
+          "predecessors": [
+            "GX134"
+          ],
+          "runs_per_product": 1
+        },
+        "GX136": {
+          "predecessors": [
+            "GX135"
+          ],
+          "runs_per_product": 1
+        },
+        "GX137": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX138": {
+          "predecessors": [
+            "GX137"
+          ],
+          "runs_per_product": 1
+        },
+        "GX139": {
+          "predecessors": [
+            "GX138"
+          ],
+          "runs_per_product": 1
+        },
+        "GX140": {
+          "predecessors": [
+            "GX139"
+          ],
+          "runs_per_product": 1
+        },
+        "GX141": {
+          "predecessors": [
+            "GX140"
+          ],
+          "runs_per_product": 1
+        },
+        "GX142": {
+          "predecessors": [
+            "GX141"
+          ],
+          "runs_per_product": 1
+        },
+        "GX143": {
+          "predecessors": [
+            "GX142"
+          ],
+          "runs_per_product": 1
+        },
+        "GX144": {
+          "predecessors": [
+            "GX143"
+          ],
+          "runs_per_product": 1
+        },
+        "GX145": {
+          "predecessors": [
+            "GX144"
+          ],
+          "runs_per_product": 1
+        },
+        "GX146": {
+          "predecessors": [
+            "GX145"
+          ],
+          "runs_per_product": 1
+        },
+        "GX147": {
+          "predecessors": [
+            "GX146"
+          ],
+          "runs_per_product": 1
+        },
+        "GX148": {
+          "predecessors": [
+            "GX147"
+          ],
+          "runs_per_product": 1
+        },
+        "GX149": {
+          "predecessors": [
+            "GX092",
+            "GX102",
+            "GX110",
+            "GX126",
+            "GX136",
+            "GX148"
+          ],
+          "runs_per_product": 1
+        },
+        "GX150": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX151": {
+          "predecessors": [
+            "GX150"
+          ],
+          "runs_per_product": 1
+        },
+        "GX152": {
+          "predecessors": [
+            "GX151"
+          ],
+          "runs_per_product": 1
+        },
+        "GX153": {
+          "predecessors": [
+            "GX152"
+          ],
+          "runs_per_product": 1
+        },
+        "GX154": {
+          "predecessors": [
+            "GX153"
+          ],
+          "runs_per_product": 1
+        },
+        "GX155": {
+          "predecessors": [
+            "GX154"
+          ],
+          "runs_per_product": 1
+        },
+        "GX156": {
+          "predecessors": [
+            "GX155"
+          ],
+          "runs_per_product": 1
+        },
+        "GX157": {
+          "predecessors": [
+            "GX156"
+          ],
+          "runs_per_product": 1
+        },
+        "GX158": {
+          "predecessors": [
+            "GX157"
+          ],
+          "runs_per_product": 1
+        },
+        "GX159": {
+          "predecessors": [
+            "GX158"
+          ],
+          "runs_per_product": 1
+        },
+        "GX160": {
+          "predecessors": [
+            "GX159"
+          ],
+          "runs_per_product": 1
+        },
+        "GX161": {
+          "predecessors": [
+            "GX160"
+          ],
+          "runs_per_product": 1
+        },
+        "GX162": {
+          "predecessors": [
+            "GX161"
+          ],
+          "runs_per_product": 1
+        },
+        "GX163": {
+          "predecessors": [
+            "GX162"
+          ],
+          "runs_per_product": 1
+        },
+        "GX164": {
+          "predecessors": [
+            "GX163"
+          ],
+          "runs_per_product": 1
+        },
+        "GX165": {
+          "predecessors": [
+            "GX149",
+            "GX164"
+          ],
+          "runs_per_product": 1
+        }
+      },
+      "X3": {
+        "GX001": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX002": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX003": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX004": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX005": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX006": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX007": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX008": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX009": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX010": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX011": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX012": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX013": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX014": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX015": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX016": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX017": {
+          "predecessors": [
+            "GX006"
+          ],
+          "runs_per_product": 1
+        },
+        "GX018": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX019": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX020": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX021": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX022": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX023": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX024": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX025": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX026": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX027": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX028": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX029": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX030": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX031": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX032": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX033": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX034": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX035": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX036": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX037": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX038": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX039": {
+          "predecessors": [
+            "GX001",
+            "GX002"
+          ],
+          "runs_per_product": 1
+        },
+        "GX040": {
+          "predecessors": [
+            "GX003",
+            "GX004"
+          ],
+          "runs_per_product": 1
+        },
+        "GX041": {
+          "predecessors": [
+            "GX005",
+            "GX006"
+          ],
+          "runs_per_product": 1
+        },
+        "GX042": {
+          "predecessors": [
+            "GX007",
+            "GX008"
+          ],
+          "runs_per_product": 1
+        },
+        "GX043": {
+          "predecessors": [
+            "GX009",
+            "GX010"
+          ],
+          "runs_per_product": 1
+        },
+        "GX044": {
+          "predecessors": [
+            "GX011",
+            "GX012"
+          ],
+          "runs_per_product": 1
+        },
+        "GX045": {
+          "predecessors": [
+            "GX013",
+            "GX014"
+          ],
+          "runs_per_product": 1
+        },
+        "GX046": {
+          "predecessors": [
+            "GX015",
+            "GX016"
+          ],
+          "runs_per_product": 1
+        },
+        "GX047": {
+          "predecessors": [
+            "GX017",
+            "GX018"
+          ],
+          "runs_per_product": 1
+        },
+        "GX048": {
+          "predecessors": [
+            "GX019",
+            "GX020"
+          ],
+          "runs_per_product": 1
+        },
+        "GX049": {
+          "predecessors": [
+            "GX021",
+            "GX022"
+          ],
+          "runs_per_product": 1
+        },
+        "GX050": {
+          "predecessors": [
+            "GX023",
+            "GX024"
+          ],
+          "runs_per_product": 1
+        },
+        "GX051": {
+          "predecessors": [
+            "GX039",
+            "GX040",
+            "GX041",
+            "GX042",
+            "GX043",
+            "GX044",
+            "GX045",
+            "GX046",
+            "GX047",
+            "GX048",
+            "GX049",
+            "GX050"
+          ],
+          "runs_per_product": 1
+        },
+        "GX052": {
+          "predecessors": [
+            "GX051"
+          ],
+          "runs_per_product": 1
+        },
+        "GX053": {
+          "predecessors": [
+            "GX052"
+          ],
+          "runs_per_product": 1
+        },
+        "GX054": {
+          "predecessors": [
+            "GX053"
+          ],
+          "runs_per_product": 1
+        },
+        "GX055": {
+          "predecessors": [
+            "GX054"
+          ],
+          "runs_per_product": 1
+        },
+        "GX056": {
+          "predecessors": [
+            "GX055"
+          ],
+          "runs_per_product": 1
+        },
+        "GX057": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX058": {
+          "predecessors": [
+            "GX057"
+          ],
+          "runs_per_product": 1
+        },
+        "GX059": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX060": {
+          "predecessors": [
+            "GX059"
+          ],
+          "runs_per_product": 1
+        },
+        "GX061": {
+          "predecessors": [
+            "GX060"
+          ],
+          "runs_per_product": 1
+        },
+        "GX062": {
+          "predecessors": [
+            "GX061"
+          ],
+          "runs_per_product": 1
+        },
+        "GX063": {
+          "predecessors": [
+            "GX062"
+          ],
+          "runs_per_product": 1
+        },
+        "GX064": {
+          "predecessors": [
+            "GX063"
+          ],
+          "runs_per_product": 1
+        },
+        "GX065": {
+          "predecessors": [
+            "GX064"
+          ],
+          "runs_per_product": 1
+        },
+        "GX066": {
+          "predecessors": [
+            "GX065"
+          ],
+          "runs_per_product": 1
+        },
+        "GX067": {
+          "predecessors": [
+            "GX066"
+          ],
+          "runs_per_product": 1
+        },
+        "GX068": {
+          "predecessors": [
+            "GX067"
+          ],
+          "runs_per_product": 1
+        },
+        "GX069": {
+          "predecessors": [
+            "GX068"
+          ],
+          "runs_per_product": 1
+        },
+        "GX070": {
+          "predecessors": [
+            "GX069"
+          ],
+          "runs_per_product": 1
+        },
+        "GX071": {
+          "predecessors": [
+            "GX070"
+          ],
+          "runs_per_product": 1
+        },
+        "GX072": {
+          "predecessors": [
+            "GX071"
+          ],
+          "runs_per_product": 1
+        },
+        "GX073": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX074": {
+          "predecessors": [
+            "GX073"
+          ],
+          "runs_per_product": 1
+        },
+        "GX075": {
+          "predecessors": [
+            "GX074"
+          ],
+          "runs_per_product": 1
+        },
+        "GX076": {
+          "predecessors": [
+            "GX075"
+          ],
+          "runs_per_product": 1
+        },
+        "GX077": {
+          "predecessors": [
+            "GX076"
+          ],
+          "runs_per_product": 1
+        },
+        "GX078": {
+          "predecessors": [
+            "GX077"
+          ],
+          "runs_per_product": 1
+        },
+        "GX079": {
+          "predecessors": [
+            "GX078"
+          ],
+          "runs_per_product": 1
+        },
+        "GX080": {
+          "predecessors": [
+            "GX079"
+          ],
+          "runs_per_product": 1
+        },
+        "GX081": {
+          "predecessors": [
+            "GX080"
+          ],
+          "runs_per_product": 1
+        },
+        "GX082": {
+          "predecessors": [
+            "GX081"
+          ],
+          "runs_per_product": 1
+        },
+        "GX083": {
+          "predecessors": [
+            "GX082"
+          ],
+          "runs_per_product": 1
+        },
+        "GX084": {
+          "predecessors": [
+            "GX083"
+          ],
+          "runs_per_product": 1
+        },
+        "GX085": {
+          "predecessors": [
+            "GX084"
+          ],
+          "runs_per_product": 1
+        },
+        "GX086": {
+          "predecessors": [
+            "GX085"
+          ],
+          "runs_per_product": 1
+        },
+        "GX087": {
+          "predecessors": [
+            "GX086"
+          ],
+          "runs_per_product": 1
+        },
+        "GX088": {
+          "predecessors": [
+            "GX087"
+          ],
+          "runs_per_product": 1
+        },
+        "GX089": {
+          "predecessors": [
+            "GX088"
+          ],
+          "runs_per_product": 1
+        },
+        "GX090": {
+          "predecessors": [
+            "GX089"
+          ],
+          "runs_per_product": 1
+        },
+        "GX091": {
+          "predecessors": [
+            "GX090"
+          ],
+          "runs_per_product": 1
+        },
+        "GX092": {
+          "predecessors": [
+            "GX091"
+          ],
+          "runs_per_product": 1
+        },
+        "GX093": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX094": {
+          "predecessors": [
+            "GX093"
+          ],
+          "runs_per_product": 1
+        },
+        "GX095": {
+          "predecessors": [
+            "GX094"
+          ],
+          "runs_per_product": 1
+        },
+        "GX096": {
+          "predecessors": [
+            "GX095"
+          ],
+          "runs_per_product": 1
+        },
+        "GX097": {
+          "predecessors": [
+            "GX096"
+          ],
+          "runs_per_product": 1
+        },
+        "GX098": {
+          "predecessors": [
+            "GX097"
+          ],
+          "runs_per_product": 1
+        },
+        "GX099": {
+          "predecessors": [
+            "GX098"
+          ],
+          "runs_per_product": 1
+        },
+        "GX100": {
+          "predecessors": [
+            "GX099"
+          ],
+          "runs_per_product": 1
+        },
+        "GX101": {
+          "predecessors": [
+            "GX100"
+          ],
+          "runs_per_product": 1
+        },
+        "GX102": {
+          "predecessors": [
+            "GX101"
+          ],
+          "runs_per_product": 1
+        },
+        "GX103": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX104": {
+          "predecessors": [
+            "GX103"
+          ],
+          "runs_per_product": 1
+        },
+        "GX105": {
+          "predecessors": [
+            "GX104"
+          ],
+          "runs_per_product": 1
+        },
+        "GX106": {
+          "predecessors": [
+            "GX105"
+          ],
+          "runs_per_product": 1
+        },
+        "GX107": {
+          "predecessors": [
+            "GX106"
+          ],
+          "runs_per_product": 1
+        },
+        "GX108": {
+          "predecessors": [
+            "GX107"
+          ],
+          "runs_per_product": 1
+        },
+        "GX109": {
+          "predecessors": [
+            "GX108"
+          ],
+          "runs_per_product": 1
+        },
+        "GX110": {
+          "predecessors": [
+            "GX109"
+          ],
+          "runs_per_product": 1
+        },
+        "GX111": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX112": {
+          "predecessors": [
+            "GX111"
+          ],
+          "runs_per_product": 1
+        },
+        "GX113": {
+          "predecessors": [
+            "GX112"
+          ],
+          "runs_per_product": 1
+        },
+        "GX114": {
+          "predecessors": [
+            "GX113"
+          ],
+          "runs_per_product": 1
+        },
+        "GX115": {
+          "predecessors": [
+            "GX114"
+          ],
+          "runs_per_product": 1
+        },
+        "GX116": {
+          "predecessors": [
+            "GX115"
+          ],
+          "runs_per_product": 1
+        },
+        "GX117": {
+          "predecessors": [
+            "GX116"
+          ],
+          "runs_per_product": 1
+        },
+        "GX118": {
+          "predecessors": [
+            "GX117"
+          ],
+          "runs_per_product": 1
+        },
+        "GX119": {
+          "predecessors": [
+            "GX118"
+          ],
+          "runs_per_product": 1
+        },
+        "GX120": {
+          "predecessors": [
+            "GX119"
+          ],
+          "runs_per_product": 1
+        },
+        "GX121": {
+          "predecessors": [
+            "GX120"
+          ],
+          "runs_per_product": 1
+        },
+        "GX122": {
+          "predecessors": [
+            "GX121"
+          ],
+          "runs_per_product": 1
+        },
+        "GX123": {
+          "predecessors": [
+            "GX122"
+          ],
+          "runs_per_product": 1
+        },
+        "GX124": {
+          "predecessors": [
+            "GX123"
+          ],
+          "runs_per_product": 1
+        },
+        "GX125": {
+          "predecessors": [
+            "GX124"
+          ],
+          "runs_per_product": 1
+        },
+        "GX126": {
+          "predecessors": [
+            "GX125"
+          ],
+          "runs_per_product": 1
+        },
+        "GX137": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX138": {
+          "predecessors": [
+            "GX137"
+          ],
+          "runs_per_product": 1
+        },
+        "GX139": {
+          "predecessors": [
+            "GX138"
+          ],
+          "runs_per_product": 1
+        },
+        "GX140": {
+          "predecessors": [
+            "GX139"
+          ],
+          "runs_per_product": 1
+        },
+        "GX141": {
+          "predecessors": [
+            "GX140"
+          ],
+          "runs_per_product": 1
+        },
+        "GX142": {
+          "predecessors": [
+            "GX141"
+          ],
+          "runs_per_product": 1
+        },
+        "GX143": {
+          "predecessors": [
+            "GX142"
+          ],
+          "runs_per_product": 1
+        },
+        "GX144": {
+          "predecessors": [
+            "GX143"
+          ],
+          "runs_per_product": 1
+        },
+        "GX145": {
+          "predecessors": [
+            "GX144"
+          ],
+          "runs_per_product": 1
+        },
+        "GX146": {
+          "predecessors": [
+            "GX145"
+          ],
+          "runs_per_product": 1
+        },
+        "GX147": {
+          "predecessors": [
+            "GX146"
+          ],
+          "runs_per_product": 1
+        },
+        "GX148": {
+          "predecessors": [
+            "GX147"
+          ],
+          "runs_per_product": 1
+        },
+        "GX149": {
+          "predecessors": [
+            "GX092",
+            "GX102",
+            "GX110",
+            "GX126",
+            "GX148"
+          ],
+          "runs_per_product": 1
+        },
+        "GX150": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX151": {
+          "predecessors": [
+            "GX150"
+          ],
+          "runs_per_product": 1
+        },
+        "GX152": {
+          "predecessors": [
+            "GX151"
+          ],
+          "runs_per_product": 1
+        },
+        "GX153": {
+          "predecessors": [
+            "GX152"
+          ],
+          "runs_per_product": 1
+        },
+        "GX154": {
+          "predecessors": [
+            "GX153"
+          ],
+          "runs_per_product": 1
+        },
+        "GX155": {
+          "predecessors": [
+            "GX154"
+          ],
+          "runs_per_product": 1
+        },
+        "GX156": {
+          "predecessors": [
+            "GX155"
+          ],
+          "runs_per_product": 1
+        },
+        "GX157": {
+          "predecessors": [
+            "GX156"
+          ],
+          "runs_per_product": 1
+        },
+        "GX158": {
+          "predecessors": [
+            "GX157"
+          ],
+          "runs_per_product": 1
+        },
+        "GX159": {
+          "predecessors": [
+            "GX158"
+          ],
+          "runs_per_product": 1
+        },
+        "GX160": {
+          "predecessors": [
+            "GX159"
+          ],
+          "runs_per_product": 1
+        },
+        "GX161": {
+          "predecessors": [
+            "GX160"
+          ],
+          "runs_per_product": 1
+        },
+        "GX162": {
+          "predecessors": [
+            "GX161"
+          ],
+          "runs_per_product": 1
+        },
+        "GX163": {
+          "predecessors": [
+            "GX162"
+          ],
+          "runs_per_product": 1
+        },
+        "GX164": {
+          "predecessors": [
+            "GX163"
+          ],
+          "runs_per_product": 1
+        },
+        "GX165": {
+          "predecessors": [
+            "GX149",
+            "GX164"
+          ],
+          "runs_per_product": 1
+        }
+      },
+      "X4": {
+        "GX001": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX002": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX003": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX004": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX005": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX006": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX007": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX008": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX009": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX010": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX011": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX012": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX013": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX014": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX015": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX016": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX017": {
+          "predecessors": [
+            "GX006"
+          ],
+          "runs_per_product": 1
+        },
+        "GX018": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX019": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX020": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX021": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX022": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX023": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX024": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX025": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX026": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX027": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX028": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX029": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX030": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX031": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX032": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX033": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX034": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX035": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX036": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX037": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX038": {
+          "predecessors": [],
+          "runs_per_product": 1
+        },
+        "GX039": {
+          "predecessors": [
+            "GX001",
+            "GX002"
+          ],
+          "runs_per_product": 1
+        },
+        "GX040": {
+          "predecessors": [
+            "GX003",
+            "GX004"
+          ],
+          "runs_per_product": 1
+        },
+        "GX041": {
+          "predecessors": [
+            "GX005",
+            "GX006"
+          ],
+          "runs_per_product": 1
+        },
+        "GX042": {
+          "predecessors": [
+            "GX007",
+            "GX008"
+          ],
+          "runs_per_product": 1
+        },
+        "GX043": {
+          "predecessors": [
+            "GX009",
+            "GX010"
+          ],
+          "runs_per_product": 1
+        },
+        "GX044": {
+          "predecessors": [
+            "GX011",
+            "GX012"
+          ],
+          "runs_per_product": 1
+        },
+        "GX045": {
+          "predecessors": [
+            "GX013",
+            "GX014"
+          ],
+          "runs_per_product": 1
+        },
+        "GX046": {
+          "predecessors": [
+            "GX015",
+            "GX016"
+          ],
+          "runs_per_product": 1
+        },
+        "GX047": {
+          "predecessors": [
+            "GX017",
+            "GX018"
+          ],
+          "runs_per_product": 1
+        },
+        "GX048": {
+          "predecessors": [
+            "GX019",
+            "GX020"
+          ],
+          "runs_per_product": 1
+        },
+        "GX049": {
+          "predecessors": [
+            "GX021",
+            "GX022"
+          ],
+          "runs_per_product": 1
+        },
+        "GX050": {
+          "predecessors": [
+            "GX023",
+            "GX024"
+          ],
+          "runs_per_product": 1
+        },
+        "GX051": {
+          "predecessors": [
+            "GX039",
+            "GX040",
+            "GX041",
+            "GX042",
+            "GX043",
+            "GX044",
+            "GX045",
+            "GX046",
+            "GX047",
+            "GX048",
+            "GX049",
+            "GX050"
+          ],
+          "runs_per_product": 1
+        },
+        "GX052": {
+          "predecessors": [
+            "GX051"
+          ],
+          "runs_per_product": 1
+        },
+        "GX053": {
+          "predecessors": [
+            "GX052"
+          ],
+          "runs_per_product": 1
+        },
+        "GX054": {
+          "predecessors": [
+            "GX053"
+          ],
+          "runs_per_product": 1
+        },
+        "GX055": {
+          "predecessors": [
+            "GX054"
+          ],
+          "runs_per_product": 1
+        },
+        "GX056": {
+          "predecessors": [
+            "GX055"
+          ],
+          "runs_per_product": 1
+        },
+        "GX057": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX058": {
+          "predecessors": [
+            "GX057"
+          ],
+          "runs_per_product": 1
+        },
+        "GX059": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX060": {
+          "predecessors": [
+            "GX059"
+          ],
+          "runs_per_product": 1
+        },
+        "GX061": {
+          "predecessors": [
+            "GX060"
+          ],
+          "runs_per_product": 1
+        },
+        "GX062": {
+          "predecessors": [
+            "GX061"
+          ],
+          "runs_per_product": 1
+        },
+        "GX063": {
+          "predecessors": [
+            "GX062"
+          ],
+          "runs_per_product": 1
+        },
+        "GX064": {
+          "predecessors": [
+            "GX063"
+          ],
+          "runs_per_product": 1
+        },
+        "GX065": {
+          "predecessors": [
+            "GX064"
+          ],
+          "runs_per_product": 1
+        },
+        "GX066": {
+          "predecessors": [
+            "GX065"
+          ],
+          "runs_per_product": 1
+        },
+        "GX067": {
+          "predecessors": [
+            "GX066"
+          ],
+          "runs_per_product": 1
+        },
+        "GX068": {
+          "predecessors": [
+            "GX067"
+          ],
+          "runs_per_product": 1
+        },
+        "GX069": {
+          "predecessors": [
+            "GX068"
+          ],
+          "runs_per_product": 1
+        },
+        "GX070": {
+          "predecessors": [
+            "GX069"
+          ],
+          "runs_per_product": 1
+        },
+        "GX071": {
+          "predecessors": [
+            "GX070"
+          ],
+          "runs_per_product": 1
+        },
+        "GX072": {
+          "predecessors": [
+            "GX071"
+          ],
+          "runs_per_product": 1
+        },
+        "GX073": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX074": {
+          "predecessors": [
+            "GX073"
+          ],
+          "runs_per_product": 1
+        },
+        "GX075": {
+          "predecessors": [
+            "GX074"
+          ],
+          "runs_per_product": 1
+        },
+        "GX076": {
+          "predecessors": [
+            "GX075"
+          ],
+          "runs_per_product": 1
+        },
+        "GX077": {
+          "predecessors": [
+            "GX076"
+          ],
+          "runs_per_product": 1
+        },
+        "GX078": {
+          "predecessors": [
+            "GX077"
+          ],
+          "runs_per_product": 1
+        },
+        "GX079": {
+          "predecessors": [
+            "GX078"
+          ],
+          "runs_per_product": 1
+        },
+        "GX080": {
+          "predecessors": [
+            "GX079"
+          ],
+          "runs_per_product": 1
+        },
+        "GX081": {
+          "predecessors": [
+            "GX080"
+          ],
+          "runs_per_product": 1
+        },
+        "GX082": {
+          "predecessors": [
+            "GX081"
+          ],
+          "runs_per_product": 1
+        },
+        "GX083": {
+          "predecessors": [
+            "GX082"
+          ],
+          "runs_per_product": 1
+        },
+        "GX084": {
+          "predecessors": [
+            "GX083"
+          ],
+          "runs_per_product": 1
+        },
+        "GX085": {
+          "predecessors": [
+            "GX084"
+          ],
+          "runs_per_product": 1
+        },
+        "GX086": {
+          "predecessors": [
+            "GX085"
+          ],
+          "runs_per_product": 1
+        },
+        "GX087": {
+          "predecessors": [
+            "GX086"
+          ],
+          "runs_per_product": 1
+        },
+        "GX088": {
+          "predecessors": [
+            "GX087"
+          ],
+          "runs_per_product": 1
+        },
+        "GX089": {
+          "predecessors": [
+            "GX088"
+          ],
+          "runs_per_product": 1
+        },
+        "GX090": {
+          "predecessors": [
+            "GX089"
+          ],
+          "runs_per_product": 1
+        },
+        "GX091": {
+          "predecessors": [
+            "GX090"
+          ],
+          "runs_per_product": 1
+        },
+        "GX092": {
+          "predecessors": [
+            "GX091"
+          ],
+          "runs_per_product": 1
+        },
+        "GX093": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX094": {
+          "predecessors": [
+            "GX093"
+          ],
+          "runs_per_product": 1
+        },
+        "GX095": {
+          "predecessors": [
+            "GX094"
+          ],
+          "runs_per_product": 1
+        },
+        "GX096": {
+          "predecessors": [
+            "GX095"
+          ],
+          "runs_per_product": 1
+        },
+        "GX097": {
+          "predecessors": [
+            "GX096"
+          ],
+          "runs_per_product": 1
+        },
+        "GX098": {
+          "predecessors": [
+            "GX097"
+          ],
+          "runs_per_product": 1
+        },
+        "GX099": {
+          "predecessors": [
+            "GX098"
+          ],
+          "runs_per_product": 1
+        },
+        "GX100": {
+          "predecessors": [
+            "GX099"
+          ],
+          "runs_per_product": 1
+        },
+        "GX101": {
+          "predecessors": [
+            "GX100"
+          ],
+          "runs_per_product": 1
+        },
+        "GX102": {
+          "predecessors": [
+            "GX101"
+          ],
+          "runs_per_product": 1
+        },
+        "GX103": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX104": {
+          "predecessors": [
+            "GX103"
+          ],
+          "runs_per_product": 1
+        },
+        "GX105": {
+          "predecessors": [
+            "GX104"
+          ],
+          "runs_per_product": 1
+        },
+        "GX106": {
+          "predecessors": [
+            "GX105"
+          ],
+          "runs_per_product": 1
+        },
+        "GX107": {
+          "predecessors": [
+            "GX106"
+          ],
+          "runs_per_product": 1
+        },
+        "GX108": {
+          "predecessors": [
+            "GX107"
+          ],
+          "runs_per_product": 1
+        },
+        "GX109": {
+          "predecessors": [
+            "GX108"
+          ],
+          "runs_per_product": 1
+        },
+        "GX110": {
+          "predecessors": [
+            "GX109"
+          ],
+          "runs_per_product": 1
+        },
+        "GX111": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX112": {
+          "predecessors": [
+            "GX111"
+          ],
+          "runs_per_product": 1
+        },
+        "GX113": {
+          "predecessors": [
+            "GX112"
+          ],
+          "runs_per_product": 1
+        },
+        "GX114": {
+          "predecessors": [
+            "GX113"
+          ],
+          "runs_per_product": 1
+        },
+        "GX115": {
+          "predecessors": [
+            "GX114"
+          ],
+          "runs_per_product": 1
+        },
+        "GX116": {
+          "predecessors": [
+            "GX115"
+          ],
+          "runs_per_product": 1
+        },
+        "GX117": {
+          "predecessors": [
+            "GX116"
+          ],
+          "runs_per_product": 1
+        },
+        "GX118": {
+          "predecessors": [
+            "GX117"
+          ],
+          "runs_per_product": 1
+        },
+        "GX119": {
+          "predecessors": [
+            "GX118"
+          ],
+          "runs_per_product": 1
+        },
+        "GX120": {
+          "predecessors": [
+            "GX119"
+          ],
+          "runs_per_product": 1
+        },
+        "GX121": {
+          "predecessors": [
+            "GX120"
+          ],
+          "runs_per_product": 1
+        },
+        "GX122": {
+          "predecessors": [
+            "GX121"
+          ],
+          "runs_per_product": 1
+        },
+        "GX123": {
+          "predecessors": [
+            "GX122"
+          ],
+          "runs_per_product": 1
+        },
+        "GX124": {
+          "predecessors": [
+            "GX123"
+          ],
+          "runs_per_product": 1
+        },
+        "GX125": {
+          "predecessors": [
+            "GX124"
+          ],
+          "runs_per_product": 1
+        },
+        "GX126": {
+          "predecessors": [
+            "GX125"
+          ],
+          "runs_per_product": 1
+        },
+        "GX127": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX128": {
+          "predecessors": [
+            "GX127"
+          ],
+          "runs_per_product": 1
+        },
+        "GX129": {
+          "predecessors": [
+            "GX128"
+          ],
+          "runs_per_product": 1
+        },
+        "GX130": {
+          "predecessors": [
+            "GX129"
+          ],
+          "runs_per_product": 1
+        },
+        "GX131": {
+          "predecessors": [
+            "GX130"
+          ],
+          "runs_per_product": 1
+        },
+        "GX132": {
+          "predecessors": [
+            "GX131"
+          ],
+          "runs_per_product": 1
+        },
+        "GX133": {
+          "predecessors": [
+            "GX132"
+          ],
+          "runs_per_product": 1
+        },
+        "GX134": {
+          "predecessors": [
+            "GX133"
+          ],
+          "runs_per_product": 1
+        },
+        "GX135": {
+          "predecessors": [
+            "GX134"
+          ],
+          "runs_per_product": 1
+        },
+        "GX136": {
+          "predecessors": [
+            "GX135"
+          ],
+          "runs_per_product": 1
+        },
+        "GX137": {
+          "predecessors": [
+            "GX072"
+          ],
+          "runs_per_product": 1
+        },
+        "GX138": {
+          "predecessors": [
+            "GX137"
+          ],
+          "runs_per_product": 1
+        },
+        "GX139": {
+          "predecessors": [
+            "GX138"
+          ],
+          "runs_per_product": 1
+        },
+        "GX140": {
+          "predecessors": [
+            "GX139"
+          ],
+          "runs_per_product": 1
+        },
+        "GX141": {
+          "predecessors": [
+            "GX140"
+          ],
+          "runs_per_product": 1
+        },
+        "GX142": {
+          "predecessors": [
+            "GX141"
+          ],
+          "runs_per_product": 1
+        },
+        "GX143": {
+          "predecessors": [
+            "GX142"
+          ],
+          "runs_per_product": 1
+        },
+        "GX144": {
+          "predecessors": [
+            "GX143"
+          ],
+          "runs_per_product": 1
+        },
+        "GX145": {
+          "predecessors": [
+            "GX144"
+          ],
+          "runs_per_product": 1
+        },
+        "GX146": {
+          "predecessors": [
+            "GX145"
+          ],
+          "runs_per_product": 1
+        },
+        "GX147": {
+          "predecessors": [
+            "GX146"
+          ],
+          "runs_per_product": 1
+        },
+        "GX148": {
+          "predecessors": [
+            "GX147"
+          ],
+          "runs_per_product": 1
+        },
+        "GX149": {
+          "predecessors": [
+            "GX092",
+            "GX102",
+            "GX110",
+            "GX126",
+            "GX136",
+            "GX148"
+          ],
+          "runs_per_product": 1
+        },
+        "GX150": {
+          "predecessors": [
+            "GX056"
+          ],
+          "runs_per_product": 1
+        },
+        "GX151": {
+          "predecessors": [
+            "GX150"
+          ],
+          "runs_per_product": 1
+        },
+        "GX152": {
+          "predecessors": [
+            "GX151"
+          ],
+          "runs_per_product": 1
+        },
+        "GX153": {
+          "predecessors": [
+            "GX152"
+          ],
+          "runs_per_product": 1
+        },
+        "GX154": {
+          "predecessors": [
+            "GX153"
+          ],
+          "runs_per_product": 1
+        },
+        "GX155": {
+          "predecessors": [
+            "GX154"
+          ],
+          "runs_per_product": 2
+        },
+        "GX156": {
+          "predecessors": [
+            "GX155"
+          ],
+          "runs_per_product": 2
+        },
+        "GX157": {
+          "predecessors": [
+            "GX156"
+          ],
+          "runs_per_product": 2
+        },
+        "GX158": {
+          "predecessors": [
+            "GX157"
+          ],
+          "runs_per_product": 1
+        },
+        "GX159": {
+          "predecessors": [
+            "GX158"
+          ],
+          "runs_per_product": 1
+        },
+        "GX160": {
+          "predecessors": [
+            "GX159"
+          ],
+          "runs_per_product": 1
+        },
+        "GX161": {
+          "predecessors": [
+            "GX160"
+          ],
+          "runs_per_product": 1
+        },
+        "GX162": {
+          "predecessors": [
+            "GX161"
+          ],
+          "runs_per_product": 1
+        },
+        "GX163": {
+          "predecessors": [
+            "GX162"
+          ],
+          "runs_per_product": 1
+        },
+        "GX164": {
+          "predecessors": [
+            "GX163"
+          ],
+          "runs_per_product": 1
+        },
+        "GX165": {
+          "predecessors": [
+            "GX149",
+            "GX164"
+          ],
+          "runs_per_product": 1
+        }
+      }
+    },
+    "workers": [
+      {
+        "id": "A1",
+        "team": "001",
+        "day_minutes": 480
+      },
+      {
+        "id": "A2",
+        "team": "001",
+        "day_minutes": 480
+      },
+      {
+        "id": "A3",
+        "team": "001",
+        "day_minutes": 480
+      },
+      {
+        "id": "A4",
+        "team": "001",
+        "day_minutes": 480
+      },
+      {
+        "id": "A5",
+        "team": "001",
+        "day_minutes": 480
+      },
+      {
+        "id": "A6",
+        "team": "001",
+        "day_minutes": 480
+      },
+      {
+        "id": "A7",
+        "team": "001",
+        "day_minutes": 480
+      },
+      {
+        "id": "B1",
+        "team": "002",
+        "day_minutes": 480
+      },
+      {
+        "id": "B2",
+        "team": "002",
+        "day_minutes": 480
+      },
+      {
+        "id": "B3",
+        "team": "002",
+        "day_minutes": 480
+      },
+      {
+        "id": "C1",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "C2",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "C3",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "C4",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "C5",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "D1",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "D2",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "D3",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "D4",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "D5",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "E1",
+        "team": "005",
+        "day_minutes": 480
+      },
+      {
+        "id": "E2",
+        "team": "005",
+        "day_minutes": 480,
+        "unavailable": [
+          [
+            10479.5,
+            10599.5
+          ]
+        ]
+      },
+      {
+        "id": "E3",
+        "team": "005",
+        "day_minutes": 480
+      },
+      {
+        "id": "E4",
+        "team": "005",
+        "day_minutes": 480
+      },
+      {
+        "id": "E5",
+        "team": "005",
+        "day_minutes": 480
+      },
+      {
+        "id": "F1",
+        "team": "006",
+        "day_minutes": 480
+      },
+      {
+        "id": "F2",
+        "team": "006",
+        "day_minutes": 480
+      },
+      {
+        "id": "F3",
+        "team": "006",
+        "day_minutes": 480
+      },
+      {
+        "id": "F4",
+        "team": "006",
+        "day_minutes": 480
+      },
+      {
+        "id": "C6",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "C7",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "C8",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "C9",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "C10",
+        "team": "003",
+        "day_minutes": 480
+      },
+      {
+        "id": "D6",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "D7",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "D8",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "D9",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "D10",
+        "team": "004",
+        "day_minutes": 480
+      },
+      {
+        "id": "EXT001",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT002",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT003",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT004",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT005",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT006",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT007",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT008",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT009",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT010",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT011",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT012",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT013",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT014",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT015",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT016",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT017",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT018",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT019",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT020",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT021",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT022",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT023",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT024",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT025",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT026",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT027",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT028",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT029",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      },
+      {
+        "id": "EXT030",
+        "team": null,
+        "external": true,
+        "universal_substitute": true
+      }
+    ],
+    "equipment": {
+      "设备1": 2,
+      "设备2": 3,
+      "设备3": 2,
+      "设备4": 3,
+      "设备5": 1,
+      "设备6": 80,
+      "设备7": 40,
+      "设备8": 2,
+      "设备9": 1,
+      "设备10": 1,
+      "设备11": 20,
+      "设备12": 2
+    },
+    "materials": {},
+    "material_arrivals": [],
+    "day_minutes": 480,
+    "horizon": 192000,
+    "max_parallel": 12,
+    "external_daily_limit": 30,
+    "external_per_operation": {
+      "GX001": 0,
+      "GX002": 0,
+      "GX003": 0,
+      "GX004": 0,
+      "GX005": 0,
+      "GX006": 0,
+      "GX007": 0,
+      "GX008": 0,
+      "GX009": 0,
+      "GX010": 0,
+      "GX011": 0,
+      "GX012": 0,
+      "GX013": 0,
+      "GX014": 0,
+      "GX015": 0,
+      "GX016": 0,
+      "GX017": 0,
+      "GX018": 0,
+      "GX019": 0,
+      "GX020": 0,
+      "GX021": 0,
+      "GX022": 0,
+      "GX023": 0,
+      "GX024": 0,
+      "GX025": 0,
+      "GX026": 0,
+      "GX027": 0,
+      "GX028": 0,
+      "GX029": 0,
+      "GX030": 0,
+      "GX031": 0,
+      "GX032": 0,
+      "GX033": 0,
+      "GX034": 0,
+      "GX035": 0,
+      "GX036": 0,
+      "GX037": 0,
+      "GX038": 0,
+      "GX039": 0,
+      "GX040": 0,
+      "GX041": 0,
+      "GX042": 0,
+      "GX043": 0,
+      "GX044": 0,
+      "GX045": 0,
+      "GX046": 0,
+      "GX047": 0,
+      "GX048": 0,
+      "GX049": 0,
+      "GX050": 0,
+      "GX051": 0,
+      "GX052": 0,
+      "GX053": 0,
+      "GX054": 0,
+      "GX055": 0,
+      "GX056": 0,
+      "GX057": 0,
+      "GX058": 0,
+      "GX059": 0,
+      "GX060": 0,
+      "GX061": 0,
+      "GX062": 0,
+      "GX063": 3,
+      "GX064": 0,
+      "GX065": 0,
+      "GX066": 0,
+      "GX067": 0,
+      "GX068": 3,
+      "GX069": 0,
+      "GX070": 3,
+      "GX071": 0,
+      "GX072": 0,
+      "GX073": 0,
+      "GX074": 0,
+      "GX075": 0,
+      "GX076": 0,
+      "GX077": 0,
+      "GX078": 0,
+      "GX079": 0,
+      "GX080": 0,
+      "GX081": 0,
+      "GX082": 0,
+      "GX083": 0,
+      "GX084": 0,
+      "GX085": 0,
+      "GX086": 0,
+      "GX087": 0,
+      "GX088": 0,
+      "GX089": 0,
+      "GX090": 0,
+      "GX091": 0,
+      "GX092": 0,
+      "GX093": 0,
+      "GX094": 0,
+      "GX095": 0,
+      "GX096": 0,
+      "GX097": 0,
+      "GX098": 0,
+      "GX099": 0,
+      "GX100": 0,
+      "GX101": 0,
+      "GX102": 0,
+      "GX103": 3,
+      "GX104": 3,
+      "GX105": 3,
+      "GX106": 3,
+      "GX107": 3,
+      "GX108": 3,
+      "GX109": 3,
+      "GX110": 3,
+      "GX111": 0,
+      "GX112": 0,
+      "GX113": 0,
+      "GX114": 0,
+      "GX115": 0,
+      "GX116": 0,
+      "GX117": 0,
+      "GX118": 0,
+      "GX119": 0,
+      "GX120": 0,
+      "GX121": 0,
+      "GX122": 0,
+      "GX123": 0,
+      "GX124": 0,
+      "GX125": 0,
+      "GX126": 0,
+      "GX127": 0,
+      "GX128": 0,
+      "GX129": 0,
+      "GX130": 0,
+      "GX131": 0,
+      "GX132": 0,
+      "GX133": 0,
+      "GX134": 0,
+      "GX135": 0,
+      "GX136": 0,
+      "GX137": 3,
+      "GX138": 3,
+      "GX139": 3,
+      "GX140": 3,
+      "GX141": 3,
+      "GX142": 3,
+      "GX143": 3,
+      "GX144": 3,
+      "GX145": 3,
+      "GX146": 3,
+      "GX147": 3,
+      "GX148": 3,
+      "GX149": 0,
+      "GX150": 0,
+      "GX151": 0,
+      "GX152": 0,
+      "GX153": 0,
+      "GX154": 0,
+      "GX155": 0,
+      "GX156": 3,
+      "GX157": 0,
+      "GX158": 0,
+      "GX159": 0,
+      "GX160": 0,
+      "GX161": 3,
+      "GX162": 0,
+      "GX163": 0,
+      "GX164": 0,
+      "GX165": 0
+    },
+    "setup_matrix": {
+      "设备1": {
+        "X1": {
+          "X1": 0,
+          "X2": 30,
+          "X3": 30,
+          "X4": 30
+        },
+        "X2": {
+          "X1": 30,
+          "X2": 0,
+          "X3": 30,
+          "X4": 30
+        },
+        "X3": {
+          "X1": 30,
+          "X2": 30,
+          "X3": 0,
+          "X4": 30
+        },
+        "X4": {
+          "X1": 30,
+          "X2": 30,
+          "X3": 30,
+          "X4": 0
+        }
+      },
+      "设备2": {
+        "X1": {
+          "X1": 0,
+          "X2": 20,
+          "X3": 20,
+          "X4": 20
+        },
+        "X2": {
+          "X1": 20,
+          "X2": 0,
+          "X3": 20,
+          "X4": 20
+        },
+        "X3": {
+          "X1": 20,
+          "X2": 20,
+          "X3": 0,
+          "X4": 20
+        },
+        "X4": {
+          "X1": 20,
+          "X2": 20,
+          "X3": 20,
+          "X4": 0
+        }
+      },
+      "设备3": {
+        "X1": {
+          "X1": 0,
+          "X2": 15,
+          "X3": 15,
+          "X4": 15
+        },
+        "X2": {
+          "X1": 15,
+          "X2": 0,
+          "X3": 15,
+          "X4": 15
+        },
+        "X3": {
+          "X1": 15,
+          "X2": 15,
+          "X3": 0,
+          "X4": 15
+        },
+        "X4": {
+          "X1": 15,
+          "X2": 15,
+          "X3": 15,
+          "X4": 0
+        }
+      },
+      "设备12": {
+        "X1": {
+          "X1": 0,
+          "X2": 25,
+          "X3": 25,
+          "X4": 25
+        },
+        "X2": {
+          "X1": 25,
+          "X2": 0,
+          "X3": 25,
+          "X4": 25
+        },
+        "X3": {
+          "X1": 25,
+          "X2": 25,
+          "X3": 0,
+          "X4": 25
+        },
+        "X4": {
+          "X1": 25,
+          "X2": 25,
+          "X3": 25,
+          "X4": 0
+        }
+      },
+      "设备4": {
+        "X1": {
+          "X1": 0,
+          "X2": 5,
+          "X3": 5,
+          "X4": 5
+        },
+        "X2": {
+          "X1": 5,
+          "X2": 0,
+          "X3": 5,
+          "X4": 5
+        },
+        "X3": {
+          "X1": 5,
+          "X2": 5,
+          "X3": 0,
+          "X4": 5
+        },
+        "X4": {
+          "X1": 5,
+          "X2": 5,
+          "X3": 5,
+          "X4": 0
+        }
+      },
+      "设备9": {
+        "X1": {
+          "X1": 0,
+          "X2": 10,
+          "X3": 10,
+          "X4": 10
+        },
+        "X2": {
+          "X1": 10,
+          "X2": 0,
+          "X3": 10,
+          "X4": 10
+        },
+        "X3": {
+          "X1": 10,
+          "X2": 10,
+          "X3": 0,
+          "X4": 10
+        },
+        "X4": {
+          "X1": 10,
+          "X2": 10,
+          "X3": 10,
+          "X4": 0
+        }
+      },
+      "设备10": {
+        "X1": {
+          "X1": 0,
+          "X2": 10,
+          "X3": 10,
+          "X4": 10
+        },
+        "X2": {
+          "X1": 10,
+          "X2": 0,
+          "X3": 10,
+          "X4": 10
+        },
+        "X3": {
+          "X1": 10,
+          "X2": 10,
+          "X3": 0,
+          "X4": 10
+        },
+        "X4": {
+          "X1": 10,
+          "X2": 10,
+          "X3": 10,
+          "X4": 0
+        }
+      }
+    }
+  },
+  "orders": [
+    {
+      "id": "O001",
+      "source_order": "7",
+      "model": "X3",
+      "quantity": 2,
+      "tardiness_weight": 1,
+      "release_minutes": 0,
+      "source_allowance_minutes": 47520,
+      "due_minutes": 1311.0,
+      "neutral_priority": 0,
+      "urgent": false
+    },
+    {
+      "id": "O002",
+      "source_order": "8",
+      "model": "X1",
+      "quantity": 2,
+      "tardiness_weight": 2,
+      "release_minutes": 23,
+      "source_allowance_minutes": 30240,
+      "due_minutes": 13740.0,
+      "neutral_priority": 11,
+      "urgent": false
+    },
+    {
+      "id": "O003",
+      "source_order": "6",
+      "model": "X2",
+      "quantity": 1,
+      "tardiness_weight": 1,
+      "release_minutes": 24,
+      "source_allowance_minutes": 14880,
+      "due_minutes": 17560.0,
+      "neutral_priority": 15,
+      "urgent": false
+    },
+    {
+      "id": "O004",
+      "source_order": "4",
+      "model": "X1",
+      "quantity": 2,
+      "tardiness_weight": 3,
+      "release_minutes": 36,
+      "source_allowance_minutes": 60000,
+      "due_minutes": 24356.0,
+      "neutral_priority": 23,
+      "urgent": false
+    },
+    {
+      "id": "O005",
+      "source_order": "4",
+      "model": "X1",
+      "quantity": 2,
+      "tardiness_weight": 3,
+      "release_minutes": 77,
+      "source_allowance_minutes": 60000,
+      "due_minutes": 21882.0,
+      "neutral_priority": 18,
+      "urgent": false
+    },
+    {
+      "id": "O006",
+      "source_order": "2",
+      "model": "X2",
+      "quantity": 4,
+      "tardiness_weight": 3,
+      "release_minutes": 78,
+      "source_allowance_minutes": 63360,
+      "due_minutes": 12650.0,
+      "neutral_priority": 10,
+      "urgent": false
+    },
+    {
+      "id": "O007",
+      "source_order": "3",
+      "model": "X3",
+      "quantity": 2,
+      "tardiness_weight": 2,
+      "release_minutes": 84,
+      "source_allowance_minutes": 40320,
+      "due_minutes": 4490.85,
+      "neutral_priority": 4,
+      "urgent": false
+    },
+    {
+      "id": "O008",
+      "source_order": "1",
+      "model": "X1",
+      "quantity": 2,
+      "tardiness_weight": 1,
+      "release_minutes": 93,
+      "source_allowance_minutes": 29760,
+      "due_minutes": 17019.0,
+      "neutral_priority": 14,
+      "urgent": false
+    },
+    {
+      "id": "O009",
+      "source_order": "6",
+      "model": "X2",
+      "quantity": 1,
+      "tardiness_weight": 1,
+      "release_minutes": 98,
+      "source_allowance_minutes": 14880,
+      "due_minutes": 21391.0,
+      "neutral_priority": 19,
+      "urgent": false
+    },
+    {
+      "id": "O010",
+      "source_order": "3",
+      "model": "X3",
+      "quantity": 2,
+      "tardiness_weight": 2,
+      "release_minutes": 101,
+      "source_allowance_minutes": 40320,
+      "due_minutes": 7728.0,
+      "neutral_priority": 7,
+      "urgent": false
+    },
+    {
+      "id": "O011",
+      "source_order": "2",
+      "model": "X2",
+      "quantity": 4,
+      "tardiness_weight": 3,
+      "release_minutes": 152,
+      "source_allowance_minutes": 63360,
+      "due_minutes": 10034.85,
+      "neutral_priority": 8,
+      "urgent": false
+    },
+    {
+      "id": "O012",
+      "source_order": "4",
+      "model": "X1",
+      "quantity": 2,
+      "tardiness_weight": 3,
+      "release_minutes": 159,
+      "source_allowance_minutes": 60000,
+      "due_minutes": 5647.95,
+      "neutral_priority": 5,
+      "urgent": false
+    },
+    {
+      "id": "O013",
+      "source_order": "12",
+      "model": "X4",
+      "quantity": 2,
+      "tardiness_weight": 3,
+      "release_minutes": 172,
+      "source_allowance_minutes": 11040,
+      "due_minutes": 15930.0,
+      "neutral_priority": 13,
+      "urgent": false
+    },
+    {
+      "id": "O014",
+      "source_order": "11",
+      "model": "X3",
+      "quantity": 1,
+      "tardiness_weight": 1,
+      "release_minutes": 179,
+      "source_allowance_minutes": 20160,
+      "due_minutes": 1841.7,
+      "neutral_priority": 1,
+      "urgent": false
+    },
+    {
+      "id": "O015",
+      "source_order": "1",
+      "model": "X1",
+      "quantity": 2,
+      "tardiness_weight": 1,
+      "release_minutes": 184,
+      "source_allowance_minutes": 29760,
+      "due_minutes": 20735.4,
+      "neutral_priority": 17,
+      "urgent": false
+    },
+    {
+      "id": "O016",
+      "source_order": "7",
+      "model": "X3",
+      "quantity": 2,
+      "tardiness_weight": 1,
+      "release_minutes": 248,
+      "source_allowance_minutes": 47520,
+      "due_minutes": 10452.0,
+      "neutral_priority": 9,
+      "urgent": false
+    },
+    {
+      "id": "O017",
+      "source_order": "10",
+      "model": "X4",
+      "quantity": 2,
+      "tardiness_weight": 2,
+      "release_minutes": 270,
+      "source_allowance_minutes": 28320,
+      "due_minutes": 15572.550000000001,
+      "neutral_priority": 12,
+      "urgent": false
+    },
+    {
+      "id": "O018",
+      "source_order": "4",
+      "model": "X1",
+      "quantity": 2,
+      "tardiness_weight": 3,
+      "release_minutes": 338,
+      "source_allowance_minutes": 60000,
+      "due_minutes": 6470.0,
+      "neutral_priority": 6,
+      "urgent": false
+    },
+    {
+      "id": "O019",
+      "source_order": "5",
+      "model": "X4",
+      "quantity": 1,
+      "tardiness_weight": 3,
+      "release_minutes": 342,
+      "source_allowance_minutes": 6240,
+      "due_minutes": 2420.25,
+      "neutral_priority": 2,
+      "urgent": false
+    },
+    {
+      "id": "O020",
+      "source_order": "6",
+      "model": "X2",
+      "quantity": 1,
+      "tardiness_weight": 1,
+      "release_minutes": 10172.0,
+      "source_allowance_minutes": 14880,
+      "due_minutes": 23493.75,
+      "neutral_priority": 21,
+      "urgent": true,
+      "expedite_request_minutes": 10172.0
+    },
+    {
+      "id": "O021",
+      "source_order": "11",
+      "model": "X3",
+      "quantity": 1,
+      "tardiness_weight": 1,
+      "release_minutes": 402,
+      "source_allowance_minutes": 20160,
+      "due_minutes": 21829.0,
+      "neutral_priority": 20,
+      "urgent": false
+    },
+    {
+      "id": "O022",
+      "source_order": "4",
+      "model": "X1",
+      "quantity": 2,
+      "tardiness_weight": 3,
+      "release_minutes": 453,
+      "source_allowance_minutes": 60000,
+      "due_minutes": 19584.600000000002,
+      "neutral_priority": 16,
+      "urgent": false
+    },
+    {
+      "id": "O023",
+      "source_order": "9",
+      "model": "X2",
+      "quantity": 2,
+      "tardiness_weight": 3,
+      "release_minutes": 462,
+      "source_allowance_minutes": 50400,
+      "due_minutes": 3390.0,
+      "neutral_priority": 3,
+      "urgent": false
+    },
+    {
+      "id": "O024",
+      "source_order": "3",
+      "model": "X3",
+      "quantity": 2,
+      "tardiness_weight": 2,
+      "release_minutes": 477,
+      "source_allowance_minutes": 40320,
+      "due_minutes": 24432.45,
+      "neutral_priority": 22,
+      "urgent": false
+    }
+  ],
+  "equipment_outages": [
+    {
+      "id": "EV001",
+      "resource": "设备2",
+      "start": 4666.5,
+      "recovery": 4846.5,
+      "units": 1
+    }
+  ],
+  "nodes": [
+    {
+      "model": "X1",
+      "operation": "GX056",
+      "due_minutes": 13765.0,
+      "quantity": 16,
+      "source_node_date": "2026-05-31",
+      "source_node_quantity": 6
+    },
+    {
+      "model": "X1",
+      "operation": "GX149",
+      "due_minutes": 24347.0,
+      "quantity": 16,
+      "source_node_date": "2026-06-30",
+      "source_node_quantity": 6
+    },
+    {
+      "model": "X2",
+      "operation": "GX056",
+      "due_minutes": 12668.0,
+      "quantity": 13,
+      "source_node_date": "2026-06-15",
+      "source_node_quantity": 7
+    },
+    {
+      "model": "X2",
+      "operation": "GX149",
+      "due_minutes": 22366.0,
+      "quantity": 13,
+      "source_node_date": "2026-07-15",
+      "source_node_quantity": 7
+    },
+    {
+      "model": "X3",
+      "operation": "GX056",
+      "due_minutes": 13291.0,
+      "quantity": 12,
+      "source_node_date": "2026-06-22",
+      "source_node_quantity": 5
+    },
+    {
+      "model": "X3",
+      "operation": "GX149",
+      "due_minutes": 23260.0,
+      "quantity": 12,
+      "source_node_date": "2026-07-22",
+      "source_node_quantity": 5
+    },
+    {
+      "model": "X4",
+      "operation": "GX056",
+      "due_minutes": 9037.0,
+      "quantity": 5,
+      "source_node_date": "2026-05-13",
+      "source_node_quantity": 5
+    },
+    {
+      "model": "X4",
+      "operation": "GX149",
+      "due_minutes": 15921.0,
+      "quantity": 5,
+      "source_node_date": "2026-06-12",
+      "source_node_quantity": 5
+    }
+  ],
+  "change_manifest": [
+    {
+      "origin": "仿真扩展",
+      "seed": 380500,
+      "order_source_ids": [
+        "7",
+        "8",
+        "6",
+        "4",
+        "4",
+        "2",
+        "3",
+        "1",
+        "6",
+        "3",
+        "2",
+        "4",
+        "12",
+        "11",
+        "1",
+        "7",
+        "10",
+        "4",
+        "5",
+        "6",
+        "11",
+        "4",
+        "9",
+        "3"
+      ],
+      "orders": 24,
+      "range": [
+        24,
+        24
+      ],
+      "release_minutes": [
+        0,
+        23,
+        24,
+        36,
+        77,
+        78,
+        84,
+        93,
+        98,
+        101,
+        152,
+        159,
+        172,
+        179,
+        184,
+        248,
+        270,
+        338,
+        342,
+        364,
+        402,
+        453,
+        462,
+        477
+      ],
+      "neutral_priorities": [
+        0,
+        11,
+        15,
+        23,
+        18,
+        10,
+        4,
+        14,
+        19,
+        7,
+        8,
+        5,
+        13,
+        1,
+        17,
+        9,
+        12,
+        6,
+        2,
+        21,
+        20,
+        16,
+        3,
+        22
+      ]
+    },
+    {
+      "origin": "仿真扩展",
+      "course": 165,
+      "selected_operations": [
+        "GX001",
+        "GX002",
+        "GX003",
+        "GX004",
+        "GX005",
+        "GX006",
+        "GX007",
+        "GX008",
+        "GX009",
+        "GX010",
+        "GX011",
+        "GX012",
+        "GX013",
+        "GX014",
+        "GX015",
+        "GX016",
+        "GX017",
+        "GX018",
+        "GX019",
+        "GX020",
+        "GX021",
+        "GX022",
+        "GX023",
+        "GX024",
+        "GX025",
+        "GX026",
+        "GX027",
+        "GX028",
+        "GX029",
+        "GX030",
+        "GX031",
+        "GX032",
+        "GX033",
+        "GX034",
+        "GX035",
+        "GX036",
+        "GX037",
+        "GX038",
+        "GX039",
+        "GX040",
+        "GX041",
+        "GX042",
+        "GX043",
+        "GX044",
+        "GX045",
+        "GX046",
+        "GX047",
+        "GX048",
+        "GX049",
+        "GX050",
+        "GX051",
+        "GX052",
+        "GX053",
+        "GX054",
+        "GX055",
+        "GX056",
+        "GX057",
+        "GX058",
+        "GX059",
+        "GX060",
+        "GX061",
+        "GX062",
+        "GX063",
+        "GX064",
+        "GX065",
+        "GX066",
+        "GX067",
+        "GX068",
+        "GX069",
+        "GX070",
+        "GX071",
+        "GX072",
+        "GX073",
+        "GX074",
+        "GX075",
+        "GX076",
+        "GX077",
+        "GX078",
+        "GX079",
+        "GX080",
+        "GX081",
+        "GX082",
+        "GX083",
+        "GX084",
+        "GX085",
+        "GX086",
+        "GX087",
+        "GX088",
+        "GX089",
+        "GX090",
+        "GX091",
+        "GX092",
+        "GX093",
+        "GX094",
+        "GX095",
+        "GX096",
+        "GX097",
+        "GX098",
+        "GX099",
+        "GX100",
+        "GX101",
+        "GX102",
+        "GX103",
+        "GX104",
+        "GX105",
+        "GX106",
+        "GX107",
+        "GX108",
+        "GX109",
+        "GX110",
+        "GX111",
+        "GX112",
+        "GX113",
+        "GX114",
+        "GX115",
+        "GX116",
+        "GX117",
+        "GX118",
+        "GX119",
+        "GX120",
+        "GX121",
+        "GX122",
+        "GX123",
+        "GX124",
+        "GX125",
+        "GX126",
+        "GX127",
+        "GX128",
+        "GX129",
+        "GX130",
+        "GX131",
+        "GX132",
+        "GX133",
+        "GX134",
+        "GX135",
+        "GX136",
+        "GX137",
+        "GX138",
+        "GX139",
+        "GX140",
+        "GX141",
+        "GX142",
+        "GX143",
+        "GX144",
+        "GX145",
+        "GX146",
+        "GX147",
+        "GX148",
+        "GX149",
+        "GX150",
+        "GX151",
+        "GX152",
+        "GX153",
+        "GX154",
+        "GX155",
+        "GX156",
+        "GX157",
+        "GX158",
+        "GX159",
+        "GX160",
+        "GX161",
+        "GX162",
+        "GX163",
+        "GX164",
+        "GX165"
+      ]
+    },
+    {
+      "source": "EV001/EV002",
+      "change": "simulated fault and its sole recovery",
+      "id": "EV001",
+      "resource": "设备2",
+      "start": 4666.5,
+      "recovery": 4846.5,
+      "units": 1,
+      "reference_window": {
+        "start": 4666.0,
+        "end": 4667.0,
+        "crew_used": 6,
+        "crew_fraction": 1.0,
+        "device_used": 3,
+        "device_fraction": 1.0
+      },
+      "reference_trace": "reference_380500.jsonl.gz",
+      "reference_sha256": "a12cf9ffae8adce01dbff3592920f2ebb66943f44cb8efd1b7eaf75e45428dfb",
+      "origin": "仿真扩展"
+    },
+    {
+      "source": "EV003",
+      "change": "planned absence",
+      "worker": "E2",
+      "interval": [
+        10479.5,
+        10599.5
+      ],
+      "reference_window": {
+        "start": 10479.0,
+        "end": 10480.0,
+        "crew_used": 6,
+        "crew_fraction": 1.0,
+        "device_used": 3,
+        "device_fraction": 1.0
+      },
+      "origin": "仿真扩展"
+    },
+    {
+      "source": "EV005/10 table",
+      "change": "urgent midstream order",
+      "order": "O020",
+      "arrival_minutes": 10172.0,
+      "reference_window": {
+        "start": 10171.0,
+        "end": 10173.0,
+        "crew_used": 6,
+        "crew_fraction": 1.0,
+        "device_used": 3,
+        "device_fraction": 1.0
+      },
+      "origin": "仿真扩展"
+    },
+    {
+      "source": "EV004/EV006",
+      "change": "material delay and cancellation disabled",
+      "origin": "仿真扩展"
+    },
+    {
+      "source": "04 table",
+      "change": "equipment pool capacity",
+      "resource": "设备2",
+      "from": 300,
+      "to": 3,
+      "post_fault_capacity": 2,
+      "origin": "仿真扩展"
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O001",
+      "reference_finish": 1311.0,
+      "margin": 0.0,
+      "source_allowance_due": 47520,
+      "due_minutes": 1311.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O002",
+      "reference_finish": 13740.0,
+      "margin": 0.0,
+      "source_allowance_due": 30263,
+      "due_minutes": 13740.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O003",
+      "reference_finish": 17560.0,
+      "margin": 0.0,
+      "source_allowance_due": 14904,
+      "due_minutes": 17560.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O004",
+      "reference_finish": 24356.0,
+      "margin": 0.0,
+      "source_allowance_due": 60036,
+      "due_minutes": 24356.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O005",
+      "reference_finish": 20840.0,
+      "margin": 0.05,
+      "source_allowance_due": 60077,
+      "due_minutes": 21882.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O006",
+      "reference_finish": 12650.0,
+      "margin": 0.0,
+      "source_allowance_due": 63438,
+      "due_minutes": 12650.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O007",
+      "reference_finish": 4277.0,
+      "margin": 0.05,
+      "source_allowance_due": 40404,
+      "due_minutes": 4490.85
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O008",
+      "reference_finish": 17019.0,
+      "margin": 0.0,
+      "source_allowance_due": 29853,
+      "due_minutes": 17019.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O009",
+      "reference_finish": 21391.0,
+      "margin": 0.0,
+      "source_allowance_due": 14978,
+      "due_minutes": 21391.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O010",
+      "reference_finish": 7360.0,
+      "margin": 0.05,
+      "source_allowance_due": 40421,
+      "due_minutes": 7728.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O011",
+      "reference_finish": 9557.0,
+      "margin": 0.05,
+      "source_allowance_due": 63512,
+      "due_minutes": 10034.85
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O012",
+      "reference_finish": 5379.0,
+      "margin": 0.05,
+      "source_allowance_due": 60159,
+      "due_minutes": 5647.95
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O013",
+      "reference_finish": 15930.0,
+      "margin": 0.0,
+      "source_allowance_due": 11212,
+      "due_minutes": 15930.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O014",
+      "reference_finish": 1754.0,
+      "margin": 0.05,
+      "source_allowance_due": 20339,
+      "due_minutes": 1841.7
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O015",
+      "reference_finish": 19748.0,
+      "margin": 0.05,
+      "source_allowance_due": 29944,
+      "due_minutes": 20735.4
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O016",
+      "reference_finish": 10452.0,
+      "margin": 0.0,
+      "source_allowance_due": 47768,
+      "due_minutes": 10452.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O017",
+      "reference_finish": 14831.0,
+      "margin": 0.05,
+      "source_allowance_due": 28590,
+      "due_minutes": 15572.550000000001
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O018",
+      "reference_finish": 6470.0,
+      "margin": 0.0,
+      "source_allowance_due": 60338,
+      "due_minutes": 6470.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O019",
+      "reference_finish": 2305.0,
+      "margin": 0.05,
+      "source_allowance_due": 6582,
+      "due_minutes": 2420.25
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O020",
+      "reference_finish": 22375.0,
+      "margin": 0.05,
+      "source_allowance_due": 25052.0,
+      "due_minutes": 23493.75
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O021",
+      "reference_finish": 21829.0,
+      "margin": 0.0,
+      "source_allowance_due": 20562,
+      "due_minutes": 21829.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O022",
+      "reference_finish": 18652.0,
+      "margin": 0.05,
+      "source_allowance_due": 60453,
+      "due_minutes": 19584.600000000002
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O023",
+      "reference_finish": 3390.0,
+      "margin": 0.0,
+      "source_allowance_due": 50862,
+      "due_minutes": 3390.0
+    },
+    {
+      "origin": "仿真扩展",
+      "change": "order deadline",
+      "order": "O024",
+      "reference_finish": 23269.0,
+      "margin": 0.05,
+      "source_allowance_due": 40797,
+      "due_minutes": 24432.45
+    },
+    {
+      "model": "X1",
+      "operation": "GX056",
+      "due_minutes": 13765.0,
+      "quantity": 16,
+      "source_node_date": "2026-05-31",
+      "source_node_quantity": 6,
+      "origin": "仿真扩展",
+      "change": "node deadline",
+      "reference_finish": 13765.0
+    },
+    {
+      "model": "X1",
+      "operation": "GX149",
+      "due_minutes": 24347.0,
+      "quantity": 16,
+      "source_node_date": "2026-06-30",
+      "source_node_quantity": 6,
+      "origin": "仿真扩展",
+      "change": "node deadline",
+      "reference_finish": 24347.0
+    },
+    {
+      "model": "X2",
+      "operation": "GX056",
+      "due_minutes": 12668.0,
+      "quantity": 13,
+      "source_node_date": "2026-06-15",
+      "source_node_quantity": 7,
+      "origin": "仿真扩展",
+      "change": "node deadline",
+      "reference_finish": 12668.0
+    },
+    {
+      "model": "X2",
+      "operation": "GX149",
+      "due_minutes": 22366.0,
+      "quantity": 13,
+      "source_node_date": "2026-07-15",
+      "source_node_quantity": 7,
+      "origin": "仿真扩展",
+      "change": "node deadline",
+      "reference_finish": 22366.0
+    },
+    {
+      "model": "X3",
+      "operation": "GX056",
+      "due_minutes": 13291.0,
+      "quantity": 12,
+      "source_node_date": "2026-06-22",
+      "source_node_quantity": 5,
+      "origin": "仿真扩展",
+      "change": "node deadline",
+      "reference_finish": 13291.0
+    },
+    {
+      "model": "X3",
+      "operation": "GX149",
+      "due_minutes": 23260.0,
+      "quantity": 12,
+      "source_node_date": "2026-07-22",
+      "source_node_quantity": 5,
+      "origin": "仿真扩展",
+      "change": "node deadline",
+      "reference_finish": 23260.0
+    },
+    {
+      "model": "X4",
+      "operation": "GX056",
+      "due_minutes": 9037.0,
+      "quantity": 5,
+      "source_node_date": "2026-05-13",
+      "source_node_quantity": 5,
+      "origin": "仿真扩展",
+      "change": "node deadline",
+      "reference_finish": 9037.0
+    },
+    {
+      "model": "X4",
+      "operation": "GX149",
+      "due_minutes": 15921.0,
+      "quantity": 5,
+      "source_node_date": "2026-06-12",
+      "source_node_quantity": 5,
+      "origin": "仿真扩展",
+      "change": "node deadline",
+      "reference_finish": 15921.0
+    },
+    {
+      "origin": "10换型矩阵表",
+      "change": "activate unit-local setup durations"
+    },
+    {
+      "origin": "A5 capacity calibration",
+      "resources": {
+        "001": 7,
+        "002": 3,
+        "003": 10,
+        "004": 10,
+        "005": 5,
+        "006": 4
+      },
+      "equipment": {
+        "设备1": 2,
+        "设备2": 3,
+        "设备3": 2,
+        "设备4": 3,
+        "设备5": 1,
+        "设备6": 80,
+        "设备7": 40,
+        "设备8": 2,
+        "设备9": 1,
+        "设备10": 1,
+        "设备11": 20,
+        "设备12": 2
+      }
+    }
+  ],
+  "source_sha256": "b17de4e27e44198e4901f46056356d946695c2ee74742d2468de634c8f66a606",
+  "neutral_reference": {
+    "resource_audit": {
+      "valid": true,
+      "errors": [],
+      "records": 7563,
+      "makespan_productive_minutes": 24871.0,
+      "external_person_minutes": 23631.0,
+      "setup_segments": 383,
+      "setup_machine_minutes": 7260.0
+    },
+    "delivery": {
+      "as_of": 24871.0,
+      "released_orders": 24,
+      "unreleased_orders": 0,
+      "all_released_orders_complete": true,
+      "all_registered_orders_complete": true,
+      "on_time_rate": 0.5,
+      "deadline_violation_count": 12,
+      "weighted_tardiness_minutes": 6612.0,
+      "weighted_tardiness_lower_bound": 6612.0,
+      "expedite_response_minutes": 12676.0,
+      "expedite_response_lower_bound": 12676.0,
+      "requires_resource_or_deadline_review": true,
+      "makespan_minutes": 24871.0,
+      "orders": [
+        {
+          "id": "O001",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 1332.0,
+          "effective_due_minutes": 1311.0,
+          "on_time": false,
+          "tardiness_minutes": 21.0,
+          "weighted_tardiness_lower_bound": 21.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O002",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 14059.0,
+          "effective_due_minutes": 13740.0,
+          "on_time": false,
+          "tardiness_minutes": 319.0,
+          "weighted_tardiness_lower_bound": 638.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O003",
+          "urgent": false,
+          "quantity": 1,
+          "delivered": 1,
+          "complete": true,
+          "completion_minutes": 17951.0,
+          "effective_due_minutes": 17560.0,
+          "on_time": false,
+          "tardiness_minutes": 391.0,
+          "weighted_tardiness_lower_bound": 391.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O004",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 24871.0,
+          "effective_due_minutes": 24356.0,
+          "on_time": false,
+          "tardiness_minutes": 515.0,
+          "weighted_tardiness_lower_bound": 1545.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O005",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 21290.0,
+          "effective_due_minutes": 21882.0,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O006",
+          "urgent": false,
+          "quantity": 4,
+          "delivered": 4,
+          "complete": true,
+          "completion_minutes": 12923.0,
+          "effective_due_minutes": 12650.0,
+          "on_time": false,
+          "tardiness_minutes": 273.0,
+          "weighted_tardiness_lower_bound": 819.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O007",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 4377.0,
+          "effective_due_minutes": 4490.85,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O008",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 17400.0,
+          "effective_due_minutes": 17019.0,
+          "on_time": false,
+          "tardiness_minutes": 381.0,
+          "weighted_tardiness_lower_bound": 381.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O009",
+          "urgent": false,
+          "quantity": 1,
+          "delivered": 1,
+          "complete": true,
+          "completion_minutes": 21840.0,
+          "effective_due_minutes": 21391.0,
+          "on_time": false,
+          "tardiness_minutes": 449.0,
+          "weighted_tardiness_lower_bound": 449.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O010",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 7520.0,
+          "effective_due_minutes": 7728.0,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O011",
+          "urgent": false,
+          "quantity": 4,
+          "delivered": 4,
+          "complete": true,
+          "completion_minutes": 9758.0,
+          "effective_due_minutes": 10034.85,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O012",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 5490.0,
+          "effective_due_minutes": 5647.95,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O013",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 16286.0,
+          "effective_due_minutes": 15930.0,
+          "on_time": false,
+          "tardiness_minutes": 356.0,
+          "weighted_tardiness_lower_bound": 1068.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O014",
+          "urgent": false,
+          "quantity": 1,
+          "delivered": 1,
+          "complete": true,
+          "completion_minutes": 1791.0,
+          "effective_due_minutes": 1841.7,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O015",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 20179.0,
+          "effective_due_minutes": 20735.4,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O016",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 10669.0,
+          "effective_due_minutes": 10452.0,
+          "on_time": false,
+          "tardiness_minutes": 217.0,
+          "weighted_tardiness_lower_bound": 217.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O017",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 15175.0,
+          "effective_due_minutes": 15572.550000000001,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O018",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 6596.0,
+          "effective_due_minutes": 6470.0,
+          "on_time": false,
+          "tardiness_minutes": 126.0,
+          "weighted_tardiness_lower_bound": 378.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O019",
+          "urgent": false,
+          "quantity": 1,
+          "delivered": 1,
+          "complete": true,
+          "completion_minutes": 2349.0,
+          "effective_due_minutes": 2420.25,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O020",
+          "urgent": true,
+          "quantity": 1,
+          "delivered": 1,
+          "complete": true,
+          "completion_minutes": 22848.0,
+          "effective_due_minutes": 23493.75,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 12676.0,
+          "expedite_response_minutes": 12676.0,
+          "release_after_due": false
+        },
+        {
+          "id": "O021",
+          "urgent": false,
+          "quantity": 1,
+          "delivered": 1,
+          "complete": true,
+          "completion_minutes": 22294.0,
+          "effective_due_minutes": 21829.0,
+          "on_time": false,
+          "tardiness_minutes": 465.0,
+          "weighted_tardiness_lower_bound": 465.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O022",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 19065.0,
+          "effective_due_minutes": 19584.600000000002,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O023",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 3470.0,
+          "effective_due_minutes": 3390.0,
+          "on_time": false,
+          "tardiness_minutes": 80.0,
+          "weighted_tardiness_lower_bound": 240.0,
+          "overdue": true,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        },
+        {
+          "id": "O024",
+          "urgent": false,
+          "quantity": 2,
+          "delivered": 2,
+          "complete": true,
+          "completion_minutes": 23764.0,
+          "effective_due_minutes": 24432.45,
+          "on_time": true,
+          "tardiness_minutes": 0.0,
+          "weighted_tardiness_lower_bound": 0.0,
+          "overdue": false,
+          "expedite_response_lower_bound": 0.0,
+          "expedite_response_minutes": null,
+          "release_after_due": false
+        }
+      ]
+    },
+    "outages": [
+      {
+        "id": "EV001",
+        "time": 4666.5,
+        "kind": "failure",
+        "capacity": 2,
+        "occupied_before": 3,
+        "interrupted": [
+          [
+            "O011/u2/GX054:2",
+            1
+          ]
+        ]
+      },
+      {
+        "id": "EV001",
+        "time": 4846.5,
+        "kind": "recovery",
+        "capacity": 3
+      }
+    ],
+    "assessed_arm": false,
+    "nodes": [
+      {
+        "model": "X1",
+        "operation": "GX056",
+        "due_minutes": 13765.0,
+        "quantity": 16,
+        "source_node_date": "2026-05-31",
+        "source_node_quantity": 6,
+        "completed_on_time": 16,
+        "deficit": 0
+      },
+      {
+        "model": "X1",
+        "operation": "GX149",
+        "due_minutes": 24347.0,
+        "quantity": 16,
+        "source_node_date": "2026-06-30",
+        "source_node_quantity": 6,
+        "completed_on_time": 15,
+        "deficit": 1
+      },
+      {
+        "model": "X2",
+        "operation": "GX056",
+        "due_minutes": 12668.0,
+        "quantity": 13,
+        "source_node_date": "2026-06-15",
+        "source_node_quantity": 7,
+        "completed_on_time": 13,
+        "deficit": 0
+      },
+      {
+        "model": "X2",
+        "operation": "GX149",
+        "due_minutes": 22366.0,
+        "quantity": 13,
+        "source_node_date": "2026-07-15",
+        "source_node_quantity": 7,
+        "completed_on_time": 12,
+        "deficit": 1
+      },
+      {
+        "model": "X3",
+        "operation": "GX056",
+        "due_minutes": 13291.0,
+        "quantity": 12,
+        "source_node_date": "2026-06-22",
+        "source_node_quantity": 5,
+        "completed_on_time": 12,
+        "deficit": 0
+      },
+      {
+        "model": "X3",
+        "operation": "GX149",
+        "due_minutes": 23260.0,
+        "quantity": 12,
+        "source_node_date": "2026-07-22",
+        "source_node_quantity": 5,
+        "completed_on_time": 10,
+        "deficit": 2
+      },
+      {
+        "model": "X4",
+        "operation": "GX056",
+        "due_minutes": 9037.0,
+        "quantity": 5,
+        "source_node_date": "2026-05-13",
+        "source_node_quantity": 5,
+        "completed_on_time": 4,
+        "deficit": 1
+      },
+      {
+        "model": "X4",
+        "operation": "GX149",
+        "due_minutes": 15921.0,
+        "quantity": 5,
+        "source_node_date": "2026-06-12",
+        "source_node_quantity": 5,
+        "completed_on_time": 4,
+        "deficit": 1
+      }
+    ],
+    "schedule_sha256": "4e5b77fb9741d637ebdba5c7b95a6f15f9c05764382e380b7cbd178eecae23b1",
+    "trace_sha256": "8eea110b6ae2088a4ee4761778e068e29c314a8495247135a46e457124b33134",
+    "setup_trace_sha256": "c9f978445d041c348b56097fc104fc5ba56f60dfddc3741a02d8039711c54fea"
+  },
+  "a4_reference": {
+    "span": 24356.0,
+    "TWT": 0.0
+  }
+}

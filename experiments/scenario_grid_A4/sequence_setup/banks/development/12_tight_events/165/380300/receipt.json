@@ -1,0 +1,11 @@
+{
+  "seed": 380300,
+  "failure": null,
+  "path": "banks/development/12_tight_events/165/380300",
+  "sha256": {
+    "case.json": "73d12f0c69dda09201a60ef4585e8d63534a430fea249e60b6339855f439710f",
+    "reference_380300.jsonl.gz": "414a21b889ab6ac67d397f6c7768363501a5c7d84dd2d1bdb715b5ec4fb445f0",
+    "witness.jsonl.gz": "6e7c03810e9e5358a1da3c202c08de65f64f4125c817e1c2809496e8e86b7de3",
+    "witness_setup.jsonl.gz": "97e67c370f75237cb904fdc645c1eb2c779a743373c459165c2a5150d81e9424"
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "phase": "headroom",
+  "training_episodes": 0,
+  "formal_test_cases_read": 0,
+  "training_locked": true,
+  "proposals": 1800,
+  "bc_target_cases": [
+    "380400"
+  ],
+  "per_case": {
+    "380300": {
+      "load": 12,
+      "r0": {
+        "valid": true,
+        "source": "R0",
+        "twt": 1561.0,
+        "node_deficit": 0,
+        "objective": 1561.0,
+        "makespan": 12558.0,
+        "schedule_sha256": "03bcb918da6ccbffc1c5d1a42fe64124a23f49a721a36b21573cf4fe820f6013"
+      },
+      "r0_is_hard_feasible": true,
+      "best_feasible": {
+        "valid": true,
+        "source": "EDD_anneal_010",
+        "twt": 1435.0,
+        "node_deficit": 0,
+        "objective": 1435.0,
+        "makespan": 12539.0,
+        "schedule_sha256": "778977f7e51310fa1ff93e87fbcabb4e2cd7f8d3c2af2c776f932f0708966a28"
+      },
+      "best_feasible_TWT_over_R0": 0.9192825112107623,
+      "best_node_deficient": {
+        "valid": true,
+        "source": "EDD_anneal_011",
+        "twt": 1435.0,
+        "node_deficit": 1,
+        "objective": 1001435.0,
+        "makespan": 12539.0,
+        "schedule_sha256": "6bee7d0539d2cc6e41d3af4729164700821dfe6a43454501cd37fa7650ee5bad"
+      },
+      "within_3pct_of_R0": false,
+      "qualifies_for_BC": false,
+      "walks": {
+        "EDD": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 232,
+          "independent_replay_passed": true
+        },
+        "R0": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 232,
+          "independent_replay_passed": true
+        }
+      }
+    },
+    "380400": {
+      "load": 24,
+      "r0": {
+        "valid": true,
+        "source": "R0",
+        "twt": 5744.0,
+        "node_deficit": 0,
+        "objective": 5744.0,
+        "makespan": 28540.0,
+        "schedule_sha256": "829b1309cdb52ba3a000255c608f17093fdea090577018ceb7e7e929b1bc041f"
+      },
+      "r0_is_hard_feasible": true,
+      "best_feasible": {
+        "valid": true,
+        "source": "R0_anneal_097",
+        "twt": 4166.0,
+        "node_deficit": 0,
+        "objective": 4166.0,
+        "makespan": 28347.0,
+        "schedule_sha256": "3356ffccc56ce478f8fe8e71c43c74833e407bf48697ac4245dd247539974350"
+      },
+      "best_feasible_TWT_over_R0": 0.7252785515320335,
+      "best_node_deficient": {
+        "valid": true,
+        "source": "R0_anneal_051",
+        "twt": 5075.0,
+        "node_deficit": 1,
+        "objective": 1005075.0,
+        "makespan": 28438.0,
+        "schedule_sha256": "74350218bb0a4c5eb9f8896e4b387ef7e4dae3eb4be6e95ddbd61df5fb9aaa29"
+      },
+      "within_3pct_of_R0": false,
+      "qualifies_for_BC": true,
+      "walks": {
+        "EDD": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 0,
+          "independent_replay_passed": true
+        },
+        "R0": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 259,
+          "independent_replay_passed": true
+        }
+      }
+    },
+    "380500": {
+      "load": 24,
+      "r0": {
+        "valid": true,
+        "source": "R0",
+        "twt": 6612.0,
+        "node_deficit": 0,
+        "objective": 6612.0,
+        "makespan": 24871.0,
+        "schedule_sha256": "4e5b77fb9741d637ebdba5c7b95a6f15f9c05764382e380b7cbd178eecae23b1"
+      },
+      "r0_is_hard_feasible": true,
+      "best_feasible": {
+        "valid": true,
+        "source": "R0_anneal_018",
+        "twt": 6273.0,
+        "node_deficit": 0,
+        "objective": 6273.0,
+        "makespan": 24850.0,
+        "schedule_sha256": "65df196fca01cc945825196507e7bfc049eb674519e7a51eacfece321cc68142"
+      },
+      "best_feasible_TWT_over_R0": 0.9487295825771325,
+      "best_node_deficient": {
+        "valid": true,
+        "source": "R0_anneal_026",
+        "twt": 6309.0,
+        "node_deficit": 1,
+        "objective": 1006309.0,
+        "makespan": 24850.0,
+        "schedule_sha256": "aea9f1f5f72aeebc0589dce1f4e34439ee56bcda3a0613c9c3db25ec3cbd31a6"
+      },
+      "within_3pct_of_R0": false,
+      "qualifies_for_BC": false,
+      "walks": {
+        "EDD": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 0,
+          "independent_replay_passed": true
+        },
+        "R0": {
+          "evaluations": 300,
+          "valid_evaluations": 300,
+          "feasible_evaluations": 250,
+          "independent_replay_passed": true
+        }
+      }
+    }
+  },
+  "protocol_sha256": "b4cecd194d27a40a4d1b261241d10aaa7fbe0d9e4796b1ecd0f7da024e55efed",
+  "best_sha256": "3f3d51dec08effeb8e2495348a79651d36b2926d34310e5c884513141cd44c03",
+  "walk_results_sha256": {
+    "380300/EDD": "90243f9b5ac241cf1839b9d2ebfacfb3b61c5ce9700f5dca00906c119fd0ade6",
+    "380300/R0": "2fa1730ae19bb8d8a83c2a739f8ab6ed701833a8d0013fc40bb07363d5a04a7a",
+    "380400/EDD": "ccd99c9291390eb195982cac185917270f7589013fe6ff876676a40a2bf5a396",
+    "380400/R0": "4e018a422ac53bdbed54a91fa964ec6fa59af18c95912383a41df1bf3eae23da",
+    "380500/EDD": "8b0c47a29f278f532ef5ad89fd11810ff78e443b56d2f53a3b6053c56d7e3049",
+    "380500/R0": "6d0cf452a18284a8e086f4abbbe9c7bf9dcdfe3666d403282c75031e78b4947d"
+  },
+  "case_freeze_sha256": "84024a22fcb83d0095c5be2e53fa270750388734e24200fef8f4aff42f2a553b",
+  "historical_B0_sha256": "7c0afd1738e073ea7c87a1fb2ed53c0f6b799716febc63340d966aa32e86e4e4",
+  "node_regeneration": {
+    "380300": {
+      "old_deficit": 7,
+      "new_deficit": 0,
+      "TWT": 1561.0,
+      "exact_R0_schedule_sha256": "03bcb918da6ccbffc1c5d1a42fe64124a23f49a721a36b21573cf4fe820f6013"
+    },
+    "380400": {
+      "old_deficit": 12,
+      "new_deficit": 0,
+      "TWT": 5744.0,
+      "exact_R0_schedule_sha256": "829b1309cdb52ba3a000255c608f17093fdea090577018ceb7e7e929b1bc041f"
+    },
+    "380500": {
+      "old_deficit": 6,
+      "new_deficit": 0,
+      "TWT": 6612.0,
+      "exact_R0_schedule_sha256": "4e5b77fb9741d637ebdba5c7b95a6f15f9c05764382e380b7cbd178eecae23b1"
+    }
+  },
+  "walk_overlap": {
+    "380300": {
+      "same_initial_priority": true,
+      "same_trace_at_proposal": 300
+    },
+    "380400": {
+      "same_initial_priority": false,
+      "same_trace_at_proposal": 0
+    },
+    "380500": {
+      "same_initial_priority": false,
+      "same_trace_at_proposal": 0
+    }
+  },
+  "rules_sha256": "af9d90cb3eca2fa7f8bc125651a4177a41736e2d8918c07c91a5bb5e9a327cf7"
+}
