@@ -1,0 +1,33 @@
+{
+  "method_version": 6,
+  "selection_basis": "公开论文和补充材料；不按与论文数值的接近程度选择分支",
+  "confirmed": [
+    {"item":"车辆执行","source":"正文 IV-A：AGV Transporting Part；IV-D SEAT 的解释","choice":"FAFS；一经轮到就出发，必要时在取料点等待并占用车辆；AGV_RESERVE_WITHOUT_WAIT=False 必须实际传入对象"},
+    {"item":"候选范围","source":"正文 IV-A Step 1；IV-B Step 1-3；Algorithm 1","choice":"任务全池、剔除不可用任务；机器为同类型可用机器；车辆为全部车辆；不增加就绪优先筛选"},
+    {"item":"任务释放","source":"补充材料 B","choice":"初始释放首任务；仅有一个已指派且未完成任务时释放下一个任务；最多两个已指派未完成任务"},
+    {"item":"十个规则","source":"补充材料 E-1","choice":"R1 BEWT/SCTM/SCTA; R2 BEWT/SCTM/SCPT; R3 LWKR/SCTM/SCPT; R4 CR/SCTM/SCTA; R5 CR/SCTM/SCPT; R6 EDD/SCTM/SCTA; R7 EDD/SCTM/SCPT; R8 WSPT/SCTM/SCPT; R9 SRT/SCTM/SCTA; R10 SRT/SCTM/SCPT"},
+    {"item":"纯规则与解码调整","source":"补充材料 E-1 与 D(7)；正文 Algorithm 1、式15-20","choice":"正式基线保持纯规则；加固定调整项的规则只作为额外诊断对照；任务网络权重过 sigmoid，机器/车辆保留 raw；候选间 min-max；固定调整权重5/1/5"},
+    {"item":"属性与目标","source":"正文式1、5、7-11","choice":"TTC为最终加权拖期；LWKR和SRT使用含加工与配送的剩余时间；SDPT含前工序到机器的配送；SCTM含输入队列；CTA含当前与队列物流；SCPT=CTA+PUT"},
+    {"item":"测试与重复","source":"补充材料 F-2；沿用既定测试协议","choice":"新到达12组×5实例；运输3组×10实例×5重复，先平均每实例TTC再算SP；沿用原种子用于跨版本定位"}
+  ],
+  "declared_interpretations": [
+    {"item":"机器FCFS","source":"正文 IV-A Step2先加入机器输入缓冲、再按FCFS执行","choice":"保留按资源分配入队顺序的FCFS；队首未到时等待；实际到达顺序仅为敏感性分支","limitation":"没有作者原始仿真，无法证明作者对未到工件的缓冲处理与此完全相同"},
+    {"item":"EATP","source":"Table I 一基工序序号与式6","choice":"literal_eq6：包含当前序号对应工序和配送；物理取料由实际事件决定","limitation":"最早可用时间的文字语义与公式索引存在解释空间，pickup_prefix保留为敏感性分支"},
+    {"item":"SEAT符号","source":"正文 IV-D(6)与解释段，与式19正号冲突","choice":"按明确的smallest EATP文字，EATP越小优先级越高","limitation":"记录公式与文字冲突，不声称二者同时满足"},
+    {"item":"CR","source":"正文引用[6]，上轮核对的该参考文献作者实现","choice":"临界比使用剩余加工时间分母；不把参考文献代码当作本论文原代码","limitation":"本论文未展开CR公式，属于有依据的实现解释"},
+    {"item":"WSPT","source":"补充材料 E-1","choice":"工件权重除以待派工序各可选机器加工时间均值；最终成品运输沿用末道工序均值","limitation":"原文未细化异构机器与最终物流任务的WSPT估计"},
+    {"item":"平均配送时间TLT","source":"正文式2、3与V-A配送区间","choice":"保留110.5秒中点估计；实际路线使用补充材料完整23×23矩阵","limitation":"未取得作者生成实例时采用的精确配送均值，矩阵全体非对角均值不能直接代替路线加权均值"},
+    {"item":"归一化与相同优先级","source":"正文Z-score与Min-Max，未给退化情况细节","choice":"沿用在线Z-score、warmup16、clip8；相等优先级保持释放/候选顺序","limitation":"这些实现细节未能由公开文本唯一确定"},
+    {"item":"运输随机数","source":"正文模糊运输与既定重复协议","choice":"每任务一次扰动抽样、双腿同系数；概率0.1、幅度0.1；同实例与重复使用相同随机种子","limitation":"相同随机种子使抽样流一致，但不同策略任务执行次序不同，不表示同一工件必然获得同一扰动"}
+  ],
+  "comparison": {
+    "families":["nominal","transport"],
+    "methods":27,
+    "expected_schedules":5670,
+    "components":"10个纯规则；10个加固定调整规则；raw全0；raw全1；原v5模型及关闭TS/MS/AS/全部调整的4个分支",
+    "old_checkpoint_scope":"已有v5模型迁移评估，不作为v6重新训练成绩；关闭调整项是推理敏感性，并非重新训练的消融实验",
+    "checks":["全部完工","最终TTC独立重算一致","所有方法实例指纹一致","全部车辆配置False实际生效","纯规则每次决策与原始属性独立排序一致","源码及旧模型哈希不变","所有预定实例/重复/方法覆盖完整"],
+    "gate_basis":"定义、执行与数据完整性；不使用SP是否接近论文作为通过条件"
+  },
+  "retraining": {"families":["nominal","transport","breakdown","rework"],"seed":50,"models_per_family":1,"episodes_per_model":2000,"start":"完整对照与定义复核通过后，从头训练，原模型不续训","validation":"每100回合固定验证，测试集不用于选模型"}
+}

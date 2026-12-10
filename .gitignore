@@ -1,11 +1,26 @@
-﻿__pycache__/
+__pycache__/
 *.py[cod]
 
-# 训练产物 / 权重（体积大，不走版本库）
+# ===== 训练产物 / 权重 / 依赖（体积大，不走版本库）=====
 models/
 models_*/
 *.pth
 *.pkl
+*.npz
 
-# 汇总预览文件（非最终结果）
+# ===== 大规模实验产物（experiments/ 单目录 >10 GB）=====
+experiments/
+
+# ===== 本地 vendored 二进制依赖（numpy/matplotlib/Pillow 等）=====
+_pylib/
+
+# ===== 独立子仓库：自带 .git 历史，单独维护，不作为本仓库文件入库 =====
+research_delivery/
+
+# ===== 汇总预览文件（非最终结果）=====
 _RESULTS_READY*.preview.md
+
+# ===== 临时/打包文件 =====
+*.zip
+*.tmp
+codex_*.log

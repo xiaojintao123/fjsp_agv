@@ -1,0 +1,18 @@
+=== Table III 动作解码四策略消融 ===
+  检查点 : ['models_P4main_s50']
+  实例   : 20 个，从 12 格网格随机抽（seed=7）
+  条件   : X / TS
+  候选集 : 只含可立即取料（ready）
+  单元格 : SP^X_Y = (TTC_Y - TTC_X)/TTC_X*100 的 mean/std
+
+模型                     X(TTC)              TS    失效
+------------------------------------------------------------------------------
+C:\Users\15971\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\fromnumeric.py:3862: RuntimeWarning: Mean of empty slice
+  return _methods._mean(a, axis=axis, dtype=dtype,
+C:\Users\15971\AppData\Local\Programs\Python\Python312\Lib\site-packages\numpy\_core\_methods.py:142: RuntimeWarning: invalid value encountered in scalar divide
+  ret = ret.dtype.type(ret / rcount)
+models_P4main_s50         nan         失效20/20    20
+------------------------------------------------------------------------------
+均值(模型间)                                   n/a
+
+已写入 C:\Users\15971\Doubao\chats\2026-09-28\new-chat\fjsp_agv\logs\table_iii_ablation_ts50.json

@@ -1,0 +1,24 @@
+{
+  "retrieved_date": "2026-11-03",
+  "purpose": "read-only source comparison; no downloaded training script executed",
+  "repositories": {
+    "on_policy": "de66d7a4b23fac2513f56f96f73b3f5cb96695ac",
+    "skripsi": "006aff77202c330700c12e41fd99b832410d4d7f"
+  },
+  "files": {
+    "on_policy_de66d7a/LICENSE": "0335be1babd64ea33302d4d365cdecc5985aaf5c4481236e0c5da07eb37a4580",
+    "on_policy_de66d7a/README.md": "ed80c228ee7c63b79cadf87c6ab2cc43bd24b3a953ad8141d0358e14a5e6ab40",
+    "skripsi_006aff7/LICENSE": "825017a83a67f02cfa102cc1f2853919a13a8118df9611fa968a29a620bddf03",
+    "on_policy_de66d7a/onpolicy/config.py": "61261a04812fba57e81941ae14309100b8bf809dcfe4d038dd0a4a7ae5afaab4",
+    "on_policy_de66d7a/onpolicy/utils/shared_buffer.py": "78a19d8a0e7a49cde1f3efde45cac193c04d9c3e861bc979e57824ec9e000d0e",
+    "on_policy_de66d7a/onpolicy/algorithms/r_mappo/r_mappo.py": "8a889d010cb5e327eeffa9d8ab1d910cab384e295d0690dd05e268dc56e047be",
+    "on_policy_de66d7a/onpolicy/algorithms/utils/act.py": "805e0530ccdd7624066ee57f4fe25d5ec6f507e513d31ba1dd979ced2e7a6c6d",
+    "on_policy_de66d7a/onpolicy/algorithms/utils/distributions.py": "157092a52d685881c0c10d2e5487eaebb7a7d66b3d608a7e5f5ca6ea42b9af7a",
+    "on_policy_de66d7a/onpolicy/algorithms/utils/mlp.py": "fb3a831ba6286dcbc9d1384f5741567cd30ae91b8873671ac190f37d4377f3d7",
+    "on_policy_de66d7a/onpolicy/algorithms/utils/popart.py": "9205b0ce68ec6b9dc11673adfe788ba26e9f301f31c6a2f7f5d242e412d760fe",
+    "skripsi_006aff7/src/agents/base_agent.py": "4069f7b40f969441195fcb5d38019b6bbeace21b74878a3848c3f88efe6d07fe",
+    "skripsi_006aff7/src/models/actor.py": "e372191e44b560844bed8a344d427bbe98b91fa9fb6020699624973b85b5b3a1",
+    "skripsi_006aff7/src/models/critic.py": "c6b3cbee20432c92c6a8d2e9d01b0e7a62c3a4a3abe403b45267655cd81addd2",
+    "skripsi_006aff7/src/models/networks.py": "1715ce3ac5ab3af8515b581fc67dac0924edb3e463ee54635807f87443fd9612"
+  }
+}

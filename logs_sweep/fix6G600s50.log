@@ -1,0 +1,41 @@
+=== 口径训练：paper  episodes=600  tag=paper600_softminmax_fix6G600s50 ===
+  SCORE_AGG                    = softminmax
+  SIGMOID_SCOPE                = task_only
+  TASK_CANDIDATES_READY_ONLY   = False
+  REQUIRE_READY_TASK           = False
+  TASK_RELEASE_MOMENT          = transport_done
+  BREAKDOWN_STATE              = False
+  SEAT_MODE                    = eatp
+  SOFT_NORM_TAU                = 1.0   (可微归一化：软 Min-Max，τ→0 收敛到式(18) 的硬 Min-Max)
+  扰动事件                         = 关（无扰动口径）
+  ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
+  周期评估(挑最优)                    = 每 50 ep 用 4 个实例 [独立选点集] seeds=[11000, 11001, 11002, 11003]，最优另存 models_<tag>/best/
+  模型目录 models_paper600_softminmax_fix6G600s50   日志目录 logs_paper600_softminmax_fix6G600s50
+
+  ep   10/600  TTC近10平均=    31978  最佳=    10433  决策=1393  更新=1  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep   20/600  TTC近10平均=    23284  最佳=    10433  决策=1625  更新=3  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep   30/600  TTC近10平均=    26089  最佳=    10433  决策=1489  更新=5  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep   40/600  TTC近10平均=    24242  最佳=    10433  决策=1146  更新=7  策略熵(task/machine/agv)=4.35/2.90/2.90
+  [选点评估] ep  50: 均值=    23955  [15062, 24375, 40422, 15959]   历史最优=    23955(ep50)  <- 新最优，已存 models_paper600_softminmax_fix6G600s50\best
+  ep   50/600  TTC近10平均=    22856  最佳=    10433  决策=1019  更新=9  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep   60/600  TTC近10平均=    25838  最佳=     9644  决策=1157  更新=11  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep   70/600  TTC近10平均=    24382  最佳=     9644  决策=1639  更新=13  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep   80/600  TTC近10平均=    21383  最佳=     9644  决策=1083  更新=14  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep   90/600  TTC近10平均=    28378  最佳=     9644  决策=1060  更新=16  策略熵(task/machine/agv)=4.35/2.90/2.90
+  [快照] ep100 权重 -> models_paper600_softminmax_fix6G600s50\ep100
+  [选点评估] ep 100: 均值=    25609  [15864, 25400, 47191, 13980]   历史最优=    23955(ep50)
+  ep  100/600  TTC近10平均=    29209  最佳=     9644  决策=1334  更新=18  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep  110/600  TTC近10平均=    21329  最佳=     9644  决策=1219  更新=20  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep  120/600  TTC近10平均=    24934  最佳=     9644  决策=1270  更新=22  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep  130/600  TTC近10平均=    33634  最佳=     9644  决策=1552  更新=24  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep  140/600  TTC近10平均=    25974  最佳=     9644  决策=954  更新=25  策略熵(task/machine/agv)=4.35/2.90/2.90
+  [选点评估] ep 150: 均值=    23499  [12123, 30905, 36130, 14834]   历史最优=    23499(ep150)  <- 新最优，已存 models_paper600_softminmax_fix6G600s50\best
+  ep  150/600  TTC近10平均=    28417  最佳=     9644  决策=993  更新=27  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep  160/600  TTC近10平均=    33417  最佳=     9644  决策=1376  更新=29  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep  170/600  TTC近10平均=    26715  最佳=     9644  决策=1263  更新=31  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep  180/600  TTC近10平均=    28991  最佳=     9644  决策=1170  更新=33  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep  190/600  TTC近10平均=    28483  最佳=     9644  决策=1468  更新=35  策略熵(task/machine/agv)=4.35/2.90/2.90
+  [快照] ep200 权重 -> models_paper600_softminmax_fix6G600s50\ep200
+  [选点评估] ep 200: 均值=    24451  [14494, 24024, 42589, 16697]   历史最优=    23499(ep150)
+  ep  200/600  TTC近10平均=    26912  最佳=     9644  决策=1346  更新=37  策略熵(task/machine/agv)=4.35/2.90/2.90
+  ep  210/600  TTC近10平均=    25567  最佳=     8802  决策=1509  更新=39  策略熵(task/machine/agv)=4.35/2.90/2.90

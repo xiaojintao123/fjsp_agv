@@ -9,6 +9,8 @@ from config import *
 from env.job import Job, generate_job
 from env.machine import Machine
 from env.agv import AGV
+from env.rescheduling import PaperReschedulingMixin
+import env.agv as _agv  # 模糊运输时间开关（set_fuzzy）
 
 
 # ============ 论文实测运输时间矩阵（补充材料 Section I / Table S-Ⅷ）============
@@ -39,29 +41,41 @@ def load_transport_matrix(path):
     return mat
 
 
-class ShopEnv:
+class ShopEnv(PaperReschedulingMixin):
     def __init__(self, cfg=None, seed=None):
         self.cfg = cfg if cfg else self._default_config()
-        if seed is not None:
-            random.seed(seed)
+        # 保存 seed：reset() 会重新调用 __init__（见 reset 第 307 行），若不在此
+        # 记录，reset 里的 __init__(self.cfg) 不会带 seed → random.seed() 不重播
+        # → 实例生成依赖全局 random 状态 → **同 seed 在不同调用序列下会生成不同实例**。
+        # 实测证据：同 seed 20002 的 R1 基线 TTC，在"先跑基线"与"直接跑"两种调用
+        # 顺序下分别是 16288.2 与 15886.6（其余 4 个实例完全一致），
+        # 导致 5-seed 复算均值出现 0.17~0.23pp 的不可复现漂移。
+        self.seed = seed
+        self._attribute_cache = {}
+        self.rng = random.Random(seed)
 
         # 任务释放时刻协议（说明见 config.TASK_RELEASE_MOMENT）：
         #   'process_finish' -> 上一道工序**加工完成**时释放下一段运输任务（默认）
         #   'transport_done' -> 上一段运输**送达**时就释放下一段运输任务
         self.task_release_moment = getattr(self.cfg, 'TASK_RELEASE_MOMENT',
                                            'process_finish')
+        # 诊断打点：AGV 因"工件未就绪"退回任务的次数与累计空等时长
+        self.n_dropped = 0
+        self.drop_wait_total = 0.0
+        self.agv_wait_total = 0.0      # 旧口径下 AGV 原地等待的累计时长
 
         # 初始化机器
         self.machines = []
         mid = 0
         for mt, count in enumerate(self.cfg.MACHINES_PER_TYPE):
             for _ in range(count):
-                self.machines.append(Machine(mid, mt))
+                self.machines.append(Machine(mid, mt, queue_mode=getattr(self.cfg,'MACHINE_QUEUE_MODE','assignment_fcfs')))
                 mid += 1
         self.num_machines = len(self.machines)
 
         # 初始化AGV
-        self.agvs = [AGV(i) for i in range(self.cfg.NUM_AGVS)]
+        self.agvs = [AGV(i,reserve_without_wait=getattr(self.cfg,'AGV_RESERVE_WITHOUT_WAIT',False))
+                     for i in range(self.cfg.NUM_AGVS)]
 
         # 工件和任务池
         self.jobs = []
@@ -80,6 +94,7 @@ class ShopEnv:
         self.cum_machine_idle_time = 0.0
 
         # 扰动事件状态/统计
+        self.n_rescheduled = 0
         self.n_breakdowns = 0     # 累计机器故障次数
         self.n_repairs = 0        # 累计修复次数
         self.jobs_interrupted = 0  # 因故障被打断（从头再来）的工件次数
@@ -163,8 +178,8 @@ class ShopEnv:
                 t_sec = a_min + frac * (a_max - a_min)
         # 论文：模糊运输时间——波动概率约 10%、幅度 [0,10%]（IV-B 4)）
         if (self._disruption_on('transport')
-                and random.random() < getattr(self.cfg, 'TRANSPORT_VARIANCE_PROB', 0.1)):
-            t_sec *= 1.0 + random.uniform(0.0, getattr(self.cfg, 'TRANSPORT_VARIANCE', 0.1))
+                and self.rng.random() < getattr(self.cfg, 'TRANSPORT_VARIANCE_PROB', 0.1)):
+            t_sec *= 1.0 + self.rng.uniform(0.0, getattr(self.cfg, 'TRANSPORT_VARIANCE', 0.1))
         return t_sec / 60.0
 
     # ============ 扰动事件开关与机器故障（论文 IV-B 2)、式(4)）============
@@ -200,7 +215,7 @@ class ShopEnv:
 
     def _schedule_next_failure(self, m, t):
         """按 exp(1/MTBF) 采样该机器下次故障时刻"""
-        m.next_failure_time = t + random.expovariate(1.0 / self._mtbf())
+        m.next_failure_time = t + self.rng.expovariate(1.0 / self._mtbf())
 
     def _break_machine(self, m, t):
         """机器故障：立即停机；正在加工的工件按论文"从零开始 + 打断重排"退回输入缓冲区
@@ -211,30 +226,25 @@ class ShopEnv:
         """
         m.n_breakdowns += 1
         m.next_failure_time = float('inf')    # 修好之后再排下一次
-        repair = random.expovariate(1.0 / self._mttr())
+        repair = self.rng.expovariate(1.0 / self._mttr())
         m.broken_since = t
         m.current_repair_time = repair
         m.broken_until = t + repair
         m.total_repair_time += repair
         self.n_breakdowns += 1
         if m.current_job is not None:
-            job = m.current_job
-            m.current_job = None
-            m.busy_until = 0
-            # 必须无条件放回本机输入缓冲区队首（从头再来）。之前多写了一个
-            # `if job.location != 'waiting_agv'` 的保护，结果是"已预指派下一段运输"
-            # 的工件被从机器上摘掉却没有落到任何缓冲区 —— 工件悬空、在途 AGV 等的
-            # 是这道工序永远不完成的工件，episode 直接跑不完（而 total_tardiness_cost
-            # 只在 done 时赋值，于是被误读成 TTC=0 的完美解）。
-            job.location = f'machine_{m.machine_id}'
-            m.input_buffer.appendleft(job)
             self.jobs_interrupted += 1
+        self._reschedule_machine_queue([m], 'machine_failure', include_running=True)
+        self._restart_idle_agvs()
 
     def _repair_machine(self, m, t):
         """机器修复：恢复加工能力，并重新排下一次故障"""
         m.broken_until = 0.0
         self.n_repairs += 1
         self._schedule_next_failure(m, t)
+        self._reschedule_machine_queue([x for x in self.machines if x.machine_type == m.machine_type],
+                                      "machine_repair", include_running=False)
+        self._restart_idle_agvs()
 
     def machine_available(self, machine_id, t=None):
         """该机器当前是否可用（未故障）"""
@@ -261,7 +271,8 @@ class ShopEnv:
         if agv.task_list:
             return agv.task_list[-1].get("to_loc", "finished")
         if agv.current_task is not None:
-            return agv.current_task.get("to_loc", "finished")
+            return (agv.current_task["from"] if agv.current_task.get("cancelled")
+                    else agv.current_task.get("to_loc", "finished"))
         return agv.location
 
     def _agv_projected_free_time(self, agv):
@@ -272,6 +283,18 @@ class ShopEnv:
         也是为什么候选集必须是**全部AGV**（只看空闲AGV时这一列恒为常数）。
         """
         t = max(self.current_time, agv.busy_until)
+        nominal = getattr(self.cfg,'TRANSPORT_FORECAST_MODE','nominal') == 'nominal'
+        if agv.current_task and agv.current_task.get('cancelled'):
+            tk=agv.current_task
+            end=(tk['pickup_start']+tk['pickup_time']) if nominal else tk['pickup_end']
+            t = max(self.current_time,end)
+        elif agv.current_task and getattr(agv,'phase','delivery') == 'delivery' and nominal:
+            tk=agv.current_task
+            t=max(self.current_time,tk['delivery_start']+tk['delivery_time'])
+        elif agv.current_task and getattr(agv, 'phase', 'delivery') != 'delivery':
+            tk = agv.current_task
+            arrival = (tk['pickup_start']+tk['pickup_time']) if nominal else tk.get('pickup_end',self.current_time)
+            t = max(self.current_time, arrival, self._job_ready_time(tk['job'], tk)) + tk['delivery_time']
         for tk in agv.task_list:
             t += tk["pickup_time"] + tk["delivery_time"]
         return t
@@ -299,15 +322,28 @@ class ShopEnv:
 
     def reset(self):
         """重置环境，生成初始工件"""
-        self.__init__(self.cfg) if hasattr(self, 'cfg') else None
+        # 重新走 __init__ 时**必须带上 seed**，否则 random.seed() 不重播，
+        # 实例生成会依赖调用点的全局 random 状态（同 seed ≠ 同实例）。
+        # 见 __init__ 里 self.seed 的说明与实测证据。
+        self.__init__(self.cfg, getattr(self, 'seed', None)) if hasattr(self, 'cfg') else None
         # 重新初始化
         self.machines = []
         mid = 0
         for mt, count in enumerate(self.cfg.MACHINES_PER_TYPE):
             for _ in range(count):
-                self.machines.append(Machine(mid, mt))
+                self.machines.append(Machine(mid, mt, queue_mode=getattr(self.cfg,'MACHINE_QUEUE_MODE','assignment_fcfs')))
                 mid += 1
-        self.agvs = [AGV(i) for i in range(self.cfg.NUM_AGVS)]
+        self.agvs = [AGV(i,reserve_without_wait=getattr(self.cfg,'AGV_RESERVE_WITHOUT_WAIT',False))
+                     for i in range(self.cfg.NUM_AGVS)]
+        # 论文 Fuzzy Transportation Time（拥塞效应）：按 config 启用。amp=0 严格退化到原环境（bit-exact）。
+        # 用 ShopEnv 种子初始化模糊 RNG，保证每集可复现、且跨参数（amp）同实例可比。
+        _agv.set_fuzzy(
+            amp=getattr(self.cfg, 'MAPPO_FUZZY_AMP', 0.0),
+            prob=getattr(self.cfg, 'MAPPO_FUZZY_PROB', 1.0),
+            seed=(getattr(self.cfg,'EVALUATION_FUZZY_SEED',None)
+                  if getattr(self.cfg,'EVALUATION_FUZZY_SEED',None) is not None
+                  else getattr(self, 'seed', 0) or 0),
+            scope=getattr(self.cfg,'FUZZY_SCOPE','task'))
         self.jobs = []
         self.task_pool = []
         self.next_job_id = 0
@@ -319,21 +355,27 @@ class ShopEnv:
 
         # 论文 Section V-A：2) Number of new job arrivals Jnew: randi[100,200]
         # 每个实例采样一次（必须放在重新初始化之后、生成初始工件之前）
-        self.n_dynamic_jobs = random.randint(self.cfg.DYNAMIC_JOBS_MIN,
+        self.n_dynamic_jobs = self.rng.randint(self.cfg.DYNAMIC_JOBS_MIN,
                                             self.cfg.DYNAMIC_JOBS_MAX)
         self.n_total_jobs = self.cfg.INITIAL_JOBS + self.n_dynamic_jobs
 
         # 生成初始工件（全部在原材料区）
         for _ in range(self.cfg.INITIAL_JOBS):
-            job = generate_job(self.next_job_id, 0, self.cfg)
+            job = generate_job(self.next_job_id, 0, self.cfg, self.rng)
             self.next_job_id += 1
             self.jobs.append(job)
             self._release_next_task(job)
             self.jobs_arrived += 1
 
-        # 设置下一个动态到达时间
-        if hasattr(self.cfg, 'ENABLE_DYNAMIC_ARRIVAL') and self.cfg.ENABLE_DYNAMIC_ARRIVAL:
-            self.next_arrival_time = random.expovariate(1.0 / self.cfg.ARRIVAL_INTERVAL_MEAN)
+        # Freeze exogenous job arrivals independently of scheduling/disturbance draws.
+        from collections import deque
+        self.future_jobs = deque()
+        arrival = 0.0
+        if self.cfg.ENABLE_DYNAMIC_ARRIVAL:
+            for i in range(self.n_dynamic_jobs):
+                arrival += self.rng.expovariate(1.0 / self.cfg.ARRIVAL_INTERVAL_MEAN)
+                self.future_jobs.append(generate_job(self.next_job_id + i, arrival, self.cfg, self.rng))
+        self.next_arrival_time = self.future_jobs[0].arrival_time if self.future_jobs else float('inf')
 
         # 每台机器按 exp(1/MTBF) 排定首次故障时刻（论文式(4)：Ag = MTTR/(MTBF+MTTR)）
         self.n_breakdowns = 0
@@ -423,9 +465,59 @@ class ShopEnv:
                 return None
         return None
 
+    def _remaining_resource_maps(self):
+        key = '_resources'
+        if key not in self._attribute_cache:
+            running = {m.current_job.job_id: m for m in self.machines if m.current_job}
+            delivery = {}
+            for a in self.agvs:
+                for tk in a.task_list:
+                    delivery[(tk['job'].job_id, tk['op_idx'])] = tk['delivery_time']
+                if a.current_task and not a.current_task.get("cancelled"):
+                    tk = a.current_task
+                    nominal = getattr(self.cfg,'TRANSPORT_FORECAST_MODE','nominal') == 'nominal'
+                    remaining=(max(0.0,tk['delivery_time']-max(0.0,self.current_time-tk['delivery_start']))
+                               if nominal else min(tk['delivery_time'],max(0.0,a.busy_until-self.current_time)))
+                    delivery[(tk['job'].job_id, tk['op_idx'])] = (remaining
+                        if getattr(a, 'phase', 'delivery') == 'delivery' else tk['delivery_time'])
+            self._attribute_cache[key] = running, delivery
+        return self._attribute_cache[key]
+
+    def remaining_processing(self, job, stop=None):
+        """式(5)/(6)：指定工序范围内尚未完成的加工量。"""
+        stop = len(job.operations) if stop is None else min(stop, len(job.operations))
+        key = ('processing', job.job_id, stop)
+        if key in self._attribute_cache:
+            return self._attribute_cache[key]
+        running_map, _ = self._remaining_resource_maps()
+        total = 0.0
+        for idx in range(job.current_op_idx, stop):
+            op = job.operations[idx]
+            mid = op.get('machine_id')
+            pt = (op.get('processing_times') or {}).get(mid, op['processing_time'])
+            running = running_map.get(job.job_id) if idx == job.current_op_idx else None
+            total += max(0.0, running.busy_until - self.current_time) if running else pt
+        self._attribute_cache[key] = total
+        return total
+
+    def remaining_delivery(self, job, stop=None):
+        """剩余配送量；不把排队、取料空驶或等待时间当成配送量。"""
+        stop = len(job.operations) + 1 if stop is None else stop
+        key = ('delivery', job.job_id, stop)
+        if key in self._attribute_cache:
+            return self._attribute_cache[key]
+        _, delivery_map = self._remaining_resource_maps()
+        total = 0.0
+        for idx in range(job.deliveries_completed, stop):
+            duration = delivery_map.get((job.job_id, idx), float(self.cfg.TLT_SEC) / 60.0)
+            total += duration
+        self._attribute_cache[key] = total
+        return total
+
     def _pt_on_machine(self, machine, job):
         """job 的当前工序在 machine 上的加工时间"""
-        op = job.current_operation()
+        idx = machine.queue_operations.get(job.job_id, job.current_op_idx)
+        op = job.operations[idx] if idx < len(job.operations) else None
         if op is None:
             return 0.0
         pts = op.get("processing_times")
@@ -440,7 +532,7 @@ class ShopEnv:
         否则会把还没加工完的工件"运走"，仿真就错了。
         """
         if task["type"] == "to_finished":
-            return job.completed
+            return job.current_op_idx >= len(job.operations)
         i = task.get("op_idx", 0)
         if i == 0:
             return True
@@ -452,7 +544,7 @@ class ShopEnv:
         它是"乐观估计"：若估早了，_advance_time 里的安全网会在运输完成事件处
         发现工件还没就绪，把 busy_until 往后推并重新等待（不会提前运走工件）。
         """
-        if task["type"] == "to_finished" or task.get("op_idx", 0) == 0:
+        if self._task_ready(job, task) or task.get("op_idx", 0) == 0:
             return self.current_time
         i = task["op_idx"]
         if job.completed or job.current_op_idx >= i:
@@ -503,6 +595,11 @@ class ShopEnv:
         if (getattr(self.cfg, 'REQUIRE_READY_TASK', False)
                 and not self._has_ready_task()):
             return False
+        # 预约制：只要有车还能再挂任务就构成决策点（车不必空闲——它可以把
+        # 未来任务排进队列，到点再执行）。AGV_RESERVE_CAP=0 时退回"必须有空闲车"。
+        cap = int(getattr(self.cfg, 'AGV_RESERVE_CAP', 0) or 0)
+        if cap > 0:
+            return any(len(agv.task_list) < cap for agv in self.agvs)
         for agv in self.agvs:
             if agv.is_idle:
                 return True
@@ -561,14 +658,28 @@ class ShopEnv:
             if machine_id is None or not self.machine_available(machine_id):
                 return self._get_state(), self._compute_reward(), False, {}
 
+        # 预约容量：一辆车最多挂 AGV_RESERVE_CAP 个"未来任务"。超了就换一辆；
+        # 全都满了就拒绝本次指派（任务留在池里），避免 t=0 无限派单。
+        cap = int(getattr(self.cfg, 'AGV_RESERVE_CAP', 0) or 0)
+        if cap > 0 and len(self.agvs[agv_id].task_list) >= cap:
+            alt = next((a.agv_id for a in self.agvs if len(a.task_list) < cap), None)
+            if alt is None:
+                return self._get_state(), self._compute_reward(), False, {}
+            agv_id = alt
+
         # 校验通过才真正出池
+        self._attribute_cache.clear()
         self.task_pool.pop(task_idx)
         job = task["job"]
 
         # 分配机器
         if task["type"] == "to_machine" and machine_id is not None:
             machine = self.machines[machine_id]
-            job.current_operation()["machine_id"] = machine_id
+            op_idx = int(task['op_idx'])
+            if machine.machine_type != job.operations[op_idx]['machine_type']:
+                raise ValueError('Selected machine has the wrong operation type')
+            job.operations[op_idx]["machine_id"] = machine_id
+            machine.reserve_operation(job, op_idx)
             agv = self.agvs[agv_id]
             # 运输时间由位置决定（论文 t(L1,L2)，物流任务含 pickup + delivery 两段）：
             #   pickup 段   = t(AGV预期位置, 取料位置)   -> 与"选哪辆 AGV"有关
@@ -587,14 +698,31 @@ class ShopEnv:
                 "delivery_time": delivery_time,
                 "type": "to_machine",
                 "op_idx": task.get("op_idx", 0),
+                # 指派前的位置：AGV 到达时若工件仍不可取（AGV_DROP_UNREADY），
+                # 要靠它把工件放回原处，否则状态会被写坏。
+                "prev_loc": job.location,
             })
-            job.location = "waiting_agv"
+            # 预约下一道运输不移动仍在加工/运输中的工件。
             job.transport_dst = machine_id          # 下一个运输任务的取料点
             job.assigned_count += 1
             job.pending_released = False
-            # AGV如果空闲，立即开始任务（可能要等工件加工完，见 _job_ready_time）
+            if self.task_release_moment == 'assign':
+                # "指派即释放下一段"（论文 B 节的字面规则）：任务一被指派就释放
+                # 该工件的下一段运输任务，池子更深、可以提前给下一道工序派车。
+                self._maybe_release_task(job)
+            # AGV如果空闲，立即开始任务。
+            #   AGV_DROP_UNREADY=True：**立刻出发**，到了取料点若工件还没就绪就把
+            #       任务退回池子（不在这里把 busy_until 推到就绪时刻，否则 AGV 等于
+            #       原地被占住一整道工序，正是"未就绪任务长期占住 AGV"的根源）。
+            #   False：旧行为，等到就绪时刻再出发。
             if agv.is_idle:
-                agv.start_next_task(self.current_time, self._job_ready_time(job, task))
+                _rdy = self._task_ready(job, task)
+                if _rdy or not getattr(self.cfg, 'AGV_RESERVE_WITHOUT_WAIT', True):
+                    agv.start_next_task(
+                        self.current_time,
+                        self.current_time if _rdy else self._job_ready_time(job, task))
+                # 否则：任务只进队（预约），车继续接别的活；工件就绪后由
+                # _advance_time 的"触发段"自动开工。
         elif task["type"] == "to_finished":
             # 运回成品区
             agv = self.agvs[agv_id]
@@ -610,21 +738,27 @@ class ShopEnv:
                 "delivery_time": delivery_time,
                 "type": "to_finished",
                 "op_idx": task.get("op_idx", len(job.operations)),
+                "prev_loc": job.location,
             })
-            job.location = "waiting_agv"
+            # 实际位置由运输完成和加工事件更新。
             job.assigned_count += 1
             job.pending_released = False
+            if self.task_release_moment == 'assign':
+                self._maybe_release_task(job)
             if agv.is_idle:
-                agv.start_next_task(self.current_time, self._job_ready_time(job, task))
+                _rdy = self._task_ready(job, task)
+                if _rdy or not getattr(self.cfg, 'AGV_RESERVE_WITHOUT_WAIT', True):
+                    agv.start_next_task(
+                        self.current_time,
+                        self.current_time if _rdy else self._job_ready_time(job, task))
 
         # 工件已被AGV取走，从**取料机器**的输出缓冲区移除。
         # 注意必须按 task["from"] 取机器，不能用 job.last_machine_id：任务现在是
         # 提前释放/指派的，指派时工件可能早已在别的机器上（last_machine_id 已被
         # start_processing 改写），按它去删会删错机器、留下永远清不掉的陈旧条目
         # （实测结束时输出缓冲区里能积 300+ 条，而它的长度正是 SF2 的特征之一）。
-        src_machine = self._machine_by_loc(task.get("from"))
-        if src_machine is not None:
-            src_machine.remove_from_output_buffer(job)
+        # ⚠️ 不在**指派**时就删：AGV_DROP_UNREADY 下任务可能被退回，工件若已被
+        # 从缓冲区摘掉就再也回不去（实测所有工件都不完工、TTC=0）。改为送达时删。
 
         # 计算奖励
         reward = self._compute_reward()
@@ -666,12 +800,39 @@ class ShopEnv:
 
         return (task_idx, machine_id, agv_id)
 
+    def _begin_ready_deliveries(self):
+        for a in self.agvs:
+            if not a.current_task:
+                continue
+            tk = a.current_task
+            if a.phase == 'pickup' and a.busy_until <= self.current_time:
+                a.location = tk['from']
+                if tk.get('cancelled'):
+                    a.current_task = None
+                    a.busy_until = self.current_time
+                    self._refresh_agv_queue(a)
+                    if a.task_list:a.start_next_task(self.current_time,self.current_time)
+                    self._attribute_cache.clear()
+                    continue
+                a.phase = 'waiting'
+                a.busy_until = float('inf')
+            if a.phase == 'waiting' and self._task_ready(tk['job'], tk):
+                self.agv_wait_total += max(0.0, self.current_time-tk['pickup_end'])
+                a.phase = 'delivery'
+                tk['delivery_start'] = self.current_time
+                a.busy_until = self.current_time + tk['delivery_duration']
+                self._attribute_cache.clear()
+
     def _advance_time(self):
         """推进时间，处理所有事件直到下一个决策点"""
         max_steps = 10000
         step = 0
 
         while step < max_steps:
+            all_arrived = (not self.cfg.ENABLE_DYNAMIC_ARRIVAL or self.jobs_arrived >= self.n_total_jobs)
+            if all_arrived and all(job.completed for job in self.jobs):
+                break  # Future failures must not extend an already completed order.
+            self._begin_ready_deliveries()
             # 当前时刻已经满足"任务池非空 + 有空闲AGV"，就不要再推进时间。
             # 旧实现只在每次事件处理完之后才检查决策点，于是当多台AGV同时空闲时，
             # 每到达一个事件（如一次6分钟的运输完成）才允许上层分配 1 个任务，
@@ -693,7 +854,9 @@ class ShopEnv:
 
             # AGV完成运输事件
             for agv in self.agvs:
-                if agv.current_task and agv.busy_until > self.current_time:
+                if agv.current_task and agv.phase == "delivery":
+                    next_event_time = min(next_event_time, max(self.current_time, agv.busy_until))
+                elif agv.current_task and agv.busy_until > self.current_time:
                     next_event_time = min(next_event_time, agv.busy_until)
 
             # 机器故障/修复事件（必须算进事件集，否则车间会"冻住"）
@@ -721,6 +884,7 @@ class ShopEnv:
 
             # 推进时间
             self.current_time = next_event_time
+            self._attribute_cache.clear()
 
             # 累计 [t_prev, t_new] 区间内各机器的空闲时长（论文式(20) 的 ITM_xk）。
             # 此刻事件尚未处理，m.current_job 反映的正是该区间内的机器状态。
@@ -761,13 +925,13 @@ class ShopEnv:
                 if self.jobs_arrived < self.n_total_jobs:
                     if self.current_time >= self.next_arrival_time:
                         # 生成新工件
-                        job = generate_job(self.next_job_id, self.current_time, self.cfg)
+                        job = self.future_jobs.popleft()
                         self.next_job_id += 1
                         self.jobs.append(job)
                         self._release_next_task(job)
                         self.jobs_arrived += 1
                         # 设置下一个到达时间
-                        self.next_arrival_time = self.current_time + random.expovariate(1.0 / self.cfg.ARRIVAL_INTERVAL_MEAN)
+                        self.next_arrival_time = self.future_jobs[0].arrival_time if self.future_jobs else float('inf')
 
             # 处理机器完成加工
             for m in self.machines:
@@ -777,38 +941,43 @@ class ShopEnv:
                     # === 扰动事件：返工（论文 IV-B 3)：质量不合格需返工）===
                     rework = False
                     if self._disruption_on('rework'):
-                        if random.random() < self.cfg.REWORK_RATE:
+                        if self.rng.random() < self.cfg.REWORK_RATE:
                             rework = True
 
                     m.finish_processing(self.current_time)
                     if rework:
-                        # 本道工序作废、在原机器上重新加工（最小一致模型）：
-                        #   不进输出缓冲区、不额外释放运输任务（该工序的下一段运输
-                        #   任务此前已按协议释放），工件直接回到输入缓冲区队首重做。
-                        # 这样"返工"只体现为额外的加工时间，不会出现同一工序挂两段
-                        # 运输任务、也不会让在途 AGV 空等陈旧任务。
-                        m.remove_from_output_buffer(job)
                         job.current_op_idx -= 1
-                        job.completed = False
-                        job.completion_time = None
                         job.location = f"machine_{m.machine_id}"
-                        m.input_buffer.appendleft(job)
+                        self._reschedule_operation(job, job.current_op_idx, 'job_rework')
+                        self._restart_idle_agvs()
                         self.jobs_reworked += 1
                     elif self.task_release_moment == 'process_finish':
                         # 默认协议：工序加工完成、工件已进输出缓冲区，此时才释放
                         # 下一段运输任务 —— 池中的任务都是"工件已就绪等车"。
                         self._maybe_release_task(job)
+                    if not rework:
+                        # B 节的任务完成包括该工序的加工；仅运输送达不算完成。
+                        job.assigned_count = max(job.assigned_count - 1, 0)
+                        if self.task_release_moment == 'assign':
+                            self._maybe_release_task(job)
 
-            # 处理AGV完成运输
+            self._begin_ready_deliveries()
+            # Actual pickup -> waiting -> delivery events. Readiness forecasts
+            # are for observations only and never control physical completion.
             for agv in self.agvs:
-                if agv.current_task and agv.busy_until <= self.current_time:
+                if agv.current_task:
                     cur = agv.current_task
-                    cur_job = cur["job"]
-                    # 安全网：任务是提前指派的，工件可能还没加工完 ——
-                    # 此时不能交货，AGV 继续等（把 busy_until 推到新的就绪估计）
-                    if not self._task_ready(cur_job, cur):
-                        nxt = self._job_ready_time(cur_job, cur) + cur["delivery_time"]
-                        agv.busy_until = max(nxt, self.current_time + 1e-6)
+                    cur_job = cur['job']
+                    if agv.phase == 'pickup' and agv.busy_until <= self.current_time:
+                        agv.location = cur['from']
+                        agv.phase = 'waiting'
+                        agv.busy_until = float('inf')
+                    if agv.phase == 'waiting' and self._task_ready(cur_job, cur):
+                        self.agv_wait_total += max(0.0, self.current_time-cur['pickup_end'])
+                        agv.phase = 'delivery'
+                        cur['delivery_start'] = self.current_time
+                        agv.busy_until = self.current_time + cur['delivery_duration']
+                    if agv.phase != 'delivery' or agv.busy_until > self.current_time:
                         continue
                     task = agv.finish_task(self.current_time)
                     if task:
@@ -818,21 +987,39 @@ class ShopEnv:
                             machine = self.machines[task["to"]]
                             machine.add_to_input_buffer(job)
                             job.location = f"machine_{task['to']}"
+                            # 送达时再从取料机器的输出缓冲区移除（见指派处的说明）
+                            src_m = self._machine_by_loc(task.get("from"))
+                            if src_m is not None:
+                                src_m.remove_from_output_buffer(job)
                         elif task["type"] == "to_finished":
                             job.location = "finished"
                         # 该工件少了一个"已指派未完成"的运输任务
-                        job.assigned_count = max(job.assigned_count - 1, 0)
+                        if task['type'] == 'to_finished':
+                            job.assigned_count = max(job.assigned_count - 1, 0)
+                        job.deliveries_completed += 1
+                        if (task['type'] == 'to_machine' and self.machines[task['to']].is_broken(self.current_time)):
+                            self._reschedule_operation(job, task['op_idx'], 'arrived_at_failed_machine')
                         if self.task_release_moment == 'transport_done':
                             # 提前释放协议：送达即释放下一段（更早，留给 SEAT 处理）
                             self._maybe_release_task(job)
 
-                    # AGV执行下一个任务
+                    # AGV执行下一个任务（同上：AGV_DROP_UNREADY 下立即出发）
                     if agv.task_list:
                         nxt = agv.task_list[0]
-                        agv.start_next_task(
-                            self.current_time,
-                            self._job_ready_time(nxt["job"], nxt))
+                        _hint = self.current_time \
+                            if getattr(self.cfg, 'AGV_DROP_UNREADY', True) \
+                            else self._job_ready_time(nxt["job"], nxt)
+                        agv.start_next_task(self.current_time, _hint)
 
+            # 预约而不占用：空闲 AGV 的队首任务一旦"就绪"，立刻开工。
+            # 没有这一段，被预约的未来任务永远等不到执行（AGV 空闲但队列不动）。
+            for agv in self.agvs:
+                if agv.is_idle and agv.task_list:
+                    head = agv.task_list[0]
+                    if self._task_ready(head["job"], head):
+                        agv.start_next_task(self.current_time, self.current_time)
+
+            self._restart_idle_agvs()
             # 处理机器开始加工（如果空闲且输入缓冲区有工件；故障机器不能开工）
             for m in self.machines:
                 if m.is_idle and m.input_buffer and not m.is_broken(self.current_time):
@@ -875,7 +1062,8 @@ class ShopEnv:
         （决策上限 / stall 保护）的 episode 都会留下 0 —— 看起来像"零拖期的完美解"，
         在 SP=(TTC_Y−TTC_X)/TTC_X 里还会直接变成 inf。所有评估入口都必须用这个值。
         """
-        self.total_tardiness_cost = sum(j.weighted_tardiness() for j in self.jobs)
+        self.total_tardiness_cost = (sum(j.weighted_tardiness() for j in self.jobs)
+                                     if self.done else float('inf'))
         return self.total_tardiness_cost
 
     def completion_stats(self):

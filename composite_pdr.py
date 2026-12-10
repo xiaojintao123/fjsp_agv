@@ -15,13 +15,73 @@
 """
 import sys
 sys.path.insert(0, '.')
+import contextlib
 import numpy as np
 from env.shop_env import ShopEnv
 from agent.state_action import (
     decode_task_action, decode_machine_action, decode_agv_action,
-    task_candidate_mask)
+    task_candidate_mask, task_candidate_features, candidate_final_scores,
+    CAND_PDR_K, score_pdr_machines, score_pdr_agvs)
 
-# 调整项开关用的 raw 值：sigmoid(∓12)≈1 / 6.1e-6
+# 复合 PDR 是否只在"可立即取料"的任务里派工（派工规则的语义：任务已就绪才派工）。
+#
+# 论文 Algorithm 1 line 4 只剔除"机器全故障"的任务，任务池里仍有"提前释放但工件还在
+# 上一道工序"的任务；这些任务被派出后 AGV 只能空等。论文用 SEAT/EATP 让**策略**学会
+# 避开它们，而 R1~R10 这十条规则**没有就绪项**，只能靠运气。
+# 实测（MAPPO_STRICT=1 + 论文口径，Jnew=100 三个实例）：
+#   全池      : R1=32226  R8=84683   → R8 比 R1 差 2.6 倍
+#   仅就绪集  : R1=24410  R8=27730   → R8≈R1，与论文 Table S-Ⅲ（39.0 vs 37.3）一致
+# 因此基线按"派工规则"语义限定在可执行任务集上；置 0 可退回旧行为做对照。
+PDR_READY_ONLY = False
+
+# 基线（R1~R10）是否关闭"调整项"（SEAT/SCTM/SCTA 的额外权重）。
+# 论文 D(7) 的 wTS/wMS/wAS=5/1/5 是 **MAPPO 方法**的固定超参，它出现在
+# Alg.1 line 3/9/16 的解码式里；复合 PDR 基线（补充材料 E-1）是一组
+# **纯规则**（BEWT+SCTM+SCTA 等），论文没有给它们配调整项。
+# 所以评估基线时把三个调整权重置 0，使 R1~R10 保持"纯规则"语义。
+PDR_BYPASS_W_ADJ_FIXED = True
+
+
+def _call_baseline(fn, *args):
+    """基线的解码调用：临时把调整权重置 0（关掉 SEAT/SCTM/SCTA 调整项），恢复后返回"""
+    if not PDR_BYPASS_W_ADJ_FIXED:
+        return fn(*args)
+    import config as _cfg
+    saved = dict(getattr(_cfg, 'W_ADJ_VALUES', {}))
+    try:
+        _cfg.W_ADJ_VALUES = {k: 0.0 for k in saved}
+        return fn(*args)
+    finally:
+        _cfg.W_ADJ_VALUES = saved
+
+
+@contextlib.contextmanager
+def pure_rule_caliber():
+    """基线（R1~R10）专用的解码口径：与模型侧口径**解耦**。
+
+    论文里 R1~R10 是**纯规则**（补充材料 E-1），没有 SEAT/SCTM/SCTA 调整项；
+    wTS/wMS/wAS=5/1/5 是 MAPPO 侧 Alg.1 line 3/9/16 解码式里的固定超参。
+    因此评估基线时必须把调整权重置 0，否则 R1 会变成"BEWT+5×SEAT"的混合体，
+    对手结构与论文不一致（此前 +7228% 的荒谬 SP 就是口径串味导致的）。
+
+    同时把 SIGMOID_SCOPE 设为 'all'：基线的 PDR 权重是 0/1 指示向量
+    （RULE_COMBOS 里就是 [1,0,0,0,0] 这种），过 sigmoid 后仍是 ≈0/1，
+    不过 sigmoid 时 raw 原值就是 0/1，两种口径一致。
+    """
+    import config as _cfg
+    saved_vals = dict(getattr(_cfg, 'W_ADJ_VALUES', {}))
+    saved_scope = getattr(_cfg, 'SIGMOID_SCOPE', None)
+    _cfg.W_ADJ_VALUES = {k: 0.0 for k in saved_vals}
+    _cfg.SIGMOID_SCOPE = 'all'
+    try:
+        yield
+    finally:
+        _cfg.W_ADJ_VALUES = saved_vals
+        if saved_scope is not None:
+            _cfg.SIGMOID_SCOPE = saved_scope
+
+
+# 调整项开关用的 raw 值：sigmoid(∓12)≈1 / 6.1e-6（口径见 pure_rule_caliber）
 ADJ_OFF = -12.0          # 关闭：该项不参与打分
 ADJ_ON = 12.0            # 打开：该项权重≈1
 RAW_CLIP = 1e-3          # 0/1 权重经 logit 后饱和到 ∓6.9，即"纯单规则"
@@ -47,6 +107,11 @@ def weights_to_raw(weights, adj_raw=ADJ_OFF):
     return np.concatenate([raw, adj])
 
 
+def _argmax_with_tiebreak(env, idx_list, scores):
+    """Equal priorities retain task release order, as in the actor decoder."""
+    return int(np.argmax(np.asarray(scores, dtype=np.float64)))
+
+
 class CompositePDR:
     """一条固定规则，运行在 DRL 的同一个动作空间里。
 
@@ -63,8 +128,13 @@ class CompositePDR:
     """
 
     def __init__(self, task_weights=None, machine_weights=None, agv_weights=None,
-                 adj=((ADJ_OFF, ADJ_OFF), ADJ_OFF, ADJ_OFF), wspt=False):
+                 adj=((ADJ_OFF,), ADJ_OFF, ADJ_OFF), wspt=False, srt=False,
+                 ready_only=None, name=None):
         self.wspt = bool(wspt)     # R8 专用：WSPT 无法用 5 列线性表达，走独立打分
+        self.srt = bool(srt)       # R9/R10 专用：S/RT 同理走独立打分，见 _decide_task_srt
+        # None -> 跟随全局 PDR_READY_ONLY；True/False -> 该条基线自己的口径
+        self.ready_only = ready_only
+        self.name = name
         if task_weights is None:
             task_weights = np.array([0.2, 0.2, 0.2, 0.3, 0.1])
         self.task_weights = np.asarray(task_weights, dtype=np.float64)
@@ -74,11 +144,13 @@ class CompositePDR:
         self.agv_weights = np.asarray(
             agv_weights if agv_weights is not None else [1 / 3] * 3,
             dtype=np.float64)
+        # 动作维度回到 6 后，任务侧只保留 w_TS 一个调整项；旧的 2 元组自动截断
+        adj_t = np.atleast_1d(np.asarray(adj[0], dtype=np.float64))[:1]
         # raw 权重：decode_* 的输入，与 DRL 策略输出同一个空间
-        self.raw_task = weights_to_raw(self.task_weights, adj[0])
+        self.raw_task = weights_to_raw(self.task_weights, adj_t)
         self.raw_machine = weights_to_raw(self.machine_weights, adj[1])
         self.raw_agv = weights_to_raw(self.agv_weights, adj[2])
-        self.adj = tuple(adj)
+        self.adj = (tuple(adj_t), adj[1], adj[2])
 
     def decide_task(self, env):
         """任务选择：交给 decode_task_action（与 DRL 同一路径）
@@ -88,7 +160,22 @@ class CompositePDR:
         """
         if self.wspt:
             return self._decide_task_wspt(env)
-        return decode_task_action(self.raw_task, env)
+        rdy = PDR_READY_ONLY if self.ready_only is None else bool(self.ready_only)
+        # 打分链路与 decode_task_action 完全一致：同一批候选特征 + 同一式(15)(18)(20)。
+        feats = task_candidate_features(env)
+        if feats is None:
+            return 0
+        valid = [int(i) for i in np.flatnonzero(task_candidate_mask(env) > 0)]
+        if not valid:
+            return 0
+        if rdy:
+            ready = [i for i in valid
+                     if env._task_ready(env.task_pool[i]['job'], env.task_pool[i])]
+            sel = ready or valid
+        else:
+            sel = valid
+        scores = feats[sel, :5] @ self.task_weights
+        return int(sel[_argmax_with_tiebreak(env, sel, scores)])
 
     def _decide_task_wspt(self, env):
         """WSPT：优先级 = 工件权重 / 该任务对应工序的加工时间，越大越优先
@@ -99,11 +186,31 @@ class CompositePDR:
         """
         # ⚠️ 必须和 decode_task_action 一样**只用有效候选**（掩码过滤）。否则会选到
         #    "工件还没就绪"的任务，AGV 被占住干等，TTC 直接爆掉（实测 178k vs 15k）。
+        #
+        # ⚠️ 掩码只挡"已指派"，不挡"未就绪"：'transport_done' 释放协议下任务池里
+        #    必然存在"工件还在上一道工序加工"的任务（论文正是靠 SEAT 让策略避开
+        #    它们）。但 WSPT 是**派工规则**，只有 w/p 一项、没有紧迫度/就绪项，
+        #    被派去空等的代价最重：实测同实例 R1=32226 / R6=31541 / R8=84683；
+        #    把 WSPT 限制在"可立即取料"的任务上后 R8=41035，与 R1 同量级，
+        #    才和论文 Table S-Ⅲ 里 R8≈R1 的关系对得上（39.0 vs 37.3）。
+        #    池里没有可执行任务时退回旧行为（掩码内全池），避免无解。
+        #
+        # 候选集**跟随全局 PDR_READY_ONLY**（与 _decide_task / _decide_task_srt 一致）：
+        #   此前硬编码"仅从可立即取料的任务里选"，导致切到全池口径时 R8 与其余
+        #   7 条面对不同候选集、造出虚假的高离散度（实测全池下 R8 的 TTC 只有
+        #   9300 而 R1~R7 是 70000）。当前就绪集口径下二者恰好相同，故无影响。
         mask = task_candidate_mask(env)
-        best_i, best_v = 0, -float('inf')
+        rdy = PDR_READY_ONLY if self.ready_only is None else bool(self.ready_only)
+        ready, masked = [], []
         for i, t in enumerate(env.task_pool):
             if i < len(mask) and mask[i] <= 0:
                 continue
+            masked.append(i)
+            if env._task_ready(t['job'], t):
+                ready.append(i)
+        best_i, best_v = 0, -float('inf')
+        for i in ((ready or masked) if rdy else masked):
+            t = env.task_pool[i]
             job = t['job']
             ops = getattr(job, 'operations', None)
             if not ops:
@@ -118,11 +225,16 @@ class CompositePDR:
 
     def decide_machine(self, env, task):
         """机器选择：交给 decode_machine_action（与 DRL 同一路径）"""
-        return decode_machine_action(self.raw_machine, env, task)
+        ids, scores = score_pdr_machines(env, task)
+        if ids is None:
+            return None
+        values = np.where([env.machine_available(mid) for mid in ids], scores @ self.machine_weights, -np.inf)
+        return ids[int(np.argmax(values))] if np.isfinite(values).any() else None
 
     def decide_agv(self, env, task, machine_id=None):
         """AGV选择：交给 decode_agv_action（与 DRL 同一路径）"""
-        return decode_agv_action(self.raw_agv, env, task)
+        ids, scores = score_pdr_agvs(env, task)
+        return ids[int(np.argmax(scores @ self.agv_weights))]
 
     def get_action(self, env):
         task_idx = self.decide_task(env)
@@ -195,8 +307,23 @@ def generate_composite_pdrs():
                          machine_weights=np.array(mw, dtype=float),
                          agv_weights=np.array(aw, dtype=float),
                          adj=(task_adj, ADJ_OFF, ADJ_OFF),
-                         wspt=(idx == 7))      # idx 7 == R8（WSPT）
+                         wspt=(idx == 7),      # idx 7 == R8（WSPT）
+                         srt=(idx in (8, 9)))  # idx 8/9 == R9/R10（S/RT）
             for idx, (tw, mw, aw, task_adj) in enumerate(RULE_COMBOS)]
+
+
+def generate_ready_variants():
+    """R1~R10 的"就绪优先"并列版本 R1r~R10r
+
+    与 R1~R10 唯一的差别：只在"工件已到取料点"的任务里派工。用作论文对手结构的
+    补充基线——纯规则（全池）会被未就绪任务拖住 AGV，就绪优先版则不会。
+    """
+    out = []
+    for i, cp in enumerate(generate_composite_pdrs()[:10]):
+        cp.ready_only = True
+        cp.name = f'R{i + 1}r'
+        out.append(cp)
+    return out
 
 
 def generate_single_pdrs():

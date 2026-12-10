@@ -1,0 +1,51 @@
+=== 口径训练：paper  episodes=40  tag=Aprime_softminmax_task_only ===
+  SCORE_AGG                    = softminmax
+  SIGMOID_SCOPE                = task_only
+  TASK_CANDIDATES_READY_ONLY   = False
+  REQUIRE_READY_TASK           = True
+  TASK_RELEASE_MOMENT          = assign
+  BREAKDOWN_STATE              = False
+  SEAT_MODE                    = wait
+  SOFT_NORM_TAU                = 1.0   (可微归一化：软 Min-Max，τ→0 收敛到式(18) 的硬 Min-Max)
+  扰动事件                         = 关（无扰动口径）
+  ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
+  周期评估(挑最优)                    = 每 10 ep 用 4 个实例 [独立选点集] seeds=[11000, 11001, 11002, 11003]，最优另存 models_<tag>/best/
+  模型目录 models_Aprime_softminmax_task_only   日志目录 logs_Aprime_softminmax_task_only
+
+  [选点评估] ep  10: 均值=    17386  [6636, 21795, 31781, 9330]   历史最优=    17386(ep10)  <- 新最优，已存 models_Aprime_softminmax_task_only\best
+  ep   10/40  TTC近10平均=    24761  最佳=     5849  决策=1347  更新=1  策略熵(task/machine/agv)=1.08/0.27/1.21
+  [选点评估] ep  20: 均值=    16362  [7492, 15516, 35817, 6621]   历史最优=    16362(ep20)  <- 新最优，已存 models_Aprime_softminmax_task_only\best
+  ep   20/40  TTC近10平均=    18126  最佳=     5849  决策=1601  更新=3  策略熵(task/machine/agv)=1.13/0.26/1.17
+  [选点评估] ep  30: 均值=    16616  [7380, 19037, 33167, 6876]   历史最优=    16362(ep20)
+  ep   30/40  TTC近10平均=    18515  最佳=     5849  决策=1461  更新=5  策略熵(task/machine/agv)=1.21/0.27/1.16
+  [选点评估] ep  40: 均值=    15895  [8141, 17232, 31634, 6569]   历史最优=    15895(ep40)  <- 新最优，已存 models_Aprime_softminmax_task_only\best
+  ep   40/40  TTC近10平均=    17150  最佳=     5849  决策=1081  更新=7  策略熵(task/machine/agv)=1.20/0.26/1.16
+
+留出评估(前4个实例, 确定性): 平均=    15583  [9243, 8483, 26466, 18136]
+  周期评估的历史最优: 15895 (ep40) —— 报数/出图优先用 models_<tag>/best/，最后这个 episode 的权重不保证最优
+  （上述选择是在 [11000, 11001, 11002, 11003] 上做的，与报表实例独立，SP 无选点高估。）
+
+=== 学到的权重（论文 Fig.9 口径，sigmoid 后；task_only 下机器/AGV 为原值）===
+  task     原始输出均值=[0.20999999344348907, -0.7900000214576721, 0.4399999976158142, -0.6800000071525574, 0.20999999344348907, -1.0399999618530273]
+  task     sigmoid后     ={'BEWT': 0.552, 'LWKR': 0.312, 'CR': 0.607, 'EDD': 0.336, 'S/RT': 0.553, 'w_TS': 0.261}
+  task     有效权重(解码用)={'BEWT': 0.552, 'LWKR': 0.312, 'CR': 0.607, 'EDD': 0.336, 'S/RT': 0.553, 'w_TS': 3.974}
+  machine  原始输出均值=[-0.029999999329447746, 0.03999999910593033, 0.07999999821186066, -0.009999999776482582]
+  machine  sigmoid后     ={'SURM': 0.493, 'SDPT': 0.511, 'SCTM': 0.521, 'w_MS': 0.497}
+  machine  有效权重(解码用)={'SURM': -0.028, 'SDPT': 0.044, 'SCTM': 0.082, 'w_MS': 0.993}
+  agv      原始输出均值=[0.05000000074505806, -0.10999999940395355, 0.10000000149011612, -0.18000000715255737]
+  agv      sigmoid后     ={'SPUT': 0.513, 'SCTA': 0.473, 'SCPT': 0.525, 'w_AS': 0.455}
+  agv      有效权重(解码用)={'SPUT': 0.053, 'SCTA': -0.107, 'SCPT': 0.102, 'w_AS': 4.822}
+  task     BEWT=0.55  LWKR=0.31  CR=0.61  EDD=0.34  S/RT=0.55  w_TS=0.26
+  machine  SURM=0.49  SDPT=0.51  SCTM=0.52  w_MS=0.50
+  agv      SPUT=0.51  SCTA=0.47  SCPT=0.53  w_AS=0.46
+
+=== Table III 自检（SCORE_AGG=softminmax, SIGMOID_SCOPE=task_only）: SP^X_Y (%) mean/std ===
+  X TTC = 15583
+  Sigmoid  TTC=    15348   SP=    +6.97% /   19.59
+  TS       TTC=        8   SP=   -99.92% /    0.15
+  MS       TTC=    11406   SP=   -24.87% /   15.70
+  AS       TTC=    13281   SP=    +3.85% /   41.72
+  [判读] TS/MS/AS 三列若都显著为正，说明 SEAT/SCTM/SCTA 真的在起作用；若仍≈0，说明该策略在训练里被自我关闭（需查口径或奖励）
+
+已保存权重 -> C:\Users\15971\Doubao\chats\2026-09-28\new-chat\fjsp_agv\models_Aprime_softminmax_task_only
+后续可用: python _ablate_decode.py --agg softminmax --no-verify models_Aprime_softminmax_task_only

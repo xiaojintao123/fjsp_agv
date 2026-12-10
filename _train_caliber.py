@@ -95,6 +95,11 @@ ap.add_argument('--Ag', type=float, default=None, help='机器故障率 Ag（论
 ap.add_argument('--JRP', type=float, default=None, help='返工率 JRP（论文 0.03/0.06）')
 ap.add_argument('--jnew', type=int, default=None,
                 help='新工件数（论文 100/150/200）；不给则每个实例 randi[100,200]')
+ap.add_argument('--stratify', type=str, default='table4',
+                choices=['table4', 'u', 'off'],
+                help='训练工况分层方式：table4 = 论文 Table IV 的 12 格 (Jnew,DDTH,U) '
+                     '按 epoch 轮转（默认，使训练分布 == 评估分布）；u = 只在 U 上轮转；'
+                     'off = 单一工况（历史行为，评估到别的格即为外推）')
 ap.add_argument('--snapshot-every', type=int, default=0,
                 help='每 N 个 episode 存一份权重快照（models_<tag>/epN/，0=不存）。'
                      '长训练（>300 ep）建议开：本脚本只把**最后一个** episode 的权重'
@@ -173,13 +178,45 @@ if args.disruption:
 
 import train_mappo as tm          # noqa: E402  （必须在口径设置之后导入）
 
+# ---- 训练工况分层网格（论文 Table IV 的 12 格评估网格）----
+# 论文 Algorithm 3 line 28："Regenerate a new training problem PROB" ——
+# 每个 epoch 重新生成随机训练问题。论文 Table IV 的评估网格是
+# (Jnew, DDTH, U) = {100,150,200}×{1.5,2.0}×{0.9,0.95}。
+# 训练若只覆盖单一工况，评估到其余格即为外推 ⇒ MAPPO 对工况的敏感度会被放大
+# （实测 ours U 维摆幅 22.2pp vs paper 9.0pp，且方向反转）。
+# 这里让训练按网格轮转，使训练分布 == 评估分布。
+TABLE_IV_GRID = [(j, d, u)
+                 for j in (100, 150, 200)
+                 for d in (1.5, 2.0)
+                 for u in (0.9, 0.95)]
+if args.stratify == 'off':
+    STRATIFY_GRID = None
+elif args.stratify == 'table4':
+    STRATIFY_GRID = TABLE_IV_GRID
+elif args.stratify == 'u':          # 只在 U 上轮转（DDTH/Jnew 固定）
+    j0 = args.jnew if args.jnew else 150
+    d0 = 1.5
+    STRATIFY_GRID = [(j0, d0, u) for u in (0.9, 0.95)]
+else:
+    STRATIFY_GRID = TABLE_IV_GRID
+if STRATIFY_GRID:
+    print(f'  {"训练工况分层":28s} = {len(STRATIFY_GRID)} 格轮转 '
+          f'(Jnew,DDTH,U) = {STRATIFY_GRID[:3]} ...')
+else:
+    print(f'  {"训练工况分层":28s} = 关闭（单一工况）')
+
 # 落盘用的口径记录：在 5 个解码口径项之外，把关键 PPO 超参一并记下来（复现/回溯用）。
 # apply_saved_caliber 只读它认识的那几个键，多出来的键会被忽略，所以是安全的。
 CAL_REC = dict(cal, SOFT_NORM_TAU=config.SOFT_NORM_TAU,
                ENTROPY_COEF=config.ENTROPY_COEF,
                ACTION_LOGIT_SCALE=tm.ACTION_LOGIT_SCALE,
+               ACTION_DIST=config.ACTION_DIST,
+               POPART_ENABLED=config.POPART_ENABLED,
+               W_ADJ_VALUES=dict(config.W_ADJ_VALUES),
                UPDATE_EPOCHS=tm.UPDATE_EPOCHS, LR_ACTOR=tm.LR_ACTOR,
-               MEMORY_SIZE=tm.MEMORY_SIZE, SEED=args.seed)
+               MEMORY_SIZE=tm.MEMORY_SIZE, SEED=args.seed,
+               TRAIN_STRATIFY=('off' if STRATIFY_GRID is None else
+                               ('table4' if STRATIFY_GRID == TABLE_IV_GRID else 'u')))
 from agent.state_action import (set_norm_training, state_norm_state_dict,  # noqa: E402
                                 load_state_norm, CAND_W_DIM)
 from config import EVAL_SEEDS, MEMORY_SIZE                          # noqa: E402
@@ -219,6 +256,8 @@ else:
           f'{config.DYNAMIC_JOBS_MIN}~{config.DYNAMIC_JOBS_MAX}')
 print(f'  {"ENTROPY_COEF σ":28s} = {config.ENTROPY_COEF}'
       f'   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)')
+print(f'  {"ALPHA_IDLE α":28s} = {config.ALPHA_IDLE}'
+      f'   (论文 D(8) = 10；奖励里的机器空闲项系数)')
 if args.eval_every:
     _src = ('独立选点集' if args.best_seed_base is not None else '留出集 EVAL_SEEDS(与报表重叠!)')
     print(f'  {"周期评估(挑最优)":28s} = 每 {args.eval_every} ep 用 {args.best_seeds} 个实例'
@@ -268,9 +307,24 @@ def _dump(sub):
 
 
 for ep in range(args.episodes):
+    tm.prepare_training_episode(agents, ep, args.episodes)
     set_norm_training(True)
+    # ---- 训练工况分层采样（论文 Algorithm 3 line 28："Regenerate a new training
+    # problem PROB" —— 每个 epoch 重新生成随机训练问题）----
+    # 论文 Table IV 的评估网格是 (Jnew, DDTH, U) = {100,150,200}×{1.5,2}×{0.9,0.95}。
+    # 若训练只覆盖单一工况（例如只 U=0.9、DDTH=1.5），评估到别的格就是**外推**，
+    # 这正是上一轮定位到的"水平缺口"：我们 U 维敏感度 22.2pp vs 论文 9.0pp，
+    # 且方向反转（U=0.9 吃亏 / U=0.95 占优，论文恰好相反）—— 基线对工况的响应
+    # 是两个数据集共有的，所以这部分只能来自策略侧。
+    # 这里按"每个 epoch 轮转一个网格点"的方式覆盖全部 12 格，使训练分布 == 评估分布。
+    if STRATIFY_GRID:
+        jnew_g, ddth_g, u_g = STRATIFY_GRID[ep % len(STRATIFY_GRID)]
+        config.apply_disturbance(jnew=jnew_g, ddth=ddth_g, utilization=u_g,
+                                  breakdown=False, rework=False, transport=False)
     ttc, nd, tb, mb, ab, info = tm.collect_episode(
         agents['task'], agents['machine'], agents['agv'], seed=ep, training=True)
+    if not info['done']:
+        raise RuntimeError(f'Incomplete training episode {ep}: {info["completed_jobs"]}/{info["n_jobs"]}')
     buffers['task'].extend(tb)
     buffers['machine'].extend(mb)
     buffers['agv'].extend(ab)
@@ -287,9 +341,11 @@ for ep in range(args.episodes):
     # 周期留出评估：论文是"从收敛阶段挑最优 DNN"，所以必须留下历史最优，而不是只看最后一个
     if args.eval_every and (ep + 1) % args.eval_every == 0:
         set_norm_training(False)
-        ev = tm.evaluate_policy(agents['task'], agents['machine'], agents['agv'],
-                                BEST_SEEDS)
-        m = float(np.mean(ev))
+        # 固定 12 格 Table IV 网格评估（与最终 _eval_table_iv.py 同协议），
+        # 避免继承"最后一次训练 episode 的轮转工况"造成曲线锯齿。
+        m, per_cell = tm.evaluate_policy_grid(
+            agents['task'], agents['machine'], agents['agv'],
+            tm.TABLE_IV_GRID, BEST_SEEDS[:2])
         flag = ''
         if m < best_eval:
             best_eval, best_ep = m, ep + 1
@@ -297,7 +353,8 @@ for ep in range(args.episodes):
             if not args.no_save:
                 flag = ('  <- 新最优，已存 '
                         f'{os.path.join(os.path.relpath(config.MODEL_DIR), "best")}')
-        print(f'  [选点评估] ep{ep + 1:4d}: 均值={m:9.0f}  {[int(v) for v in ev]}'
+        print(f'  [选点评估] ep{ep + 1:4d}: 12格网格均值={m:9.0f}  '
+              f'{[int(v) for v in per_cell]}'
               f'   历史最优={best_eval:9.0f}(ep{best_ep}){flag}')
     if (ep + 1) % 10 == 0:
         seg = np.array(hist[-10:])

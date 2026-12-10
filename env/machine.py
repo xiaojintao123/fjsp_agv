@@ -4,11 +4,15 @@ from collections import deque
 
 
 class Machine:
-    def __init__(self, machine_id, machine_type):
+    def __init__(self, machine_id, machine_type, queue_mode='assignment_fcfs'):
         self.machine_id = machine_id
         self.machine_type = machine_type
+        self.queue_mode = queue_mode
         self.input_buffer = deque()     # 输入缓冲区（等待加工的工件）
         self.output_buffer = deque()    # 输出缓冲区（加工完等AGV运走）
+        self.queue_operations = {}      # 已指派工序；入队顺序是资源分配顺序
+        self.queue_arrivals = {}
+        self.arrival_counter = 0
         self.current_job = None         # 正在加工的工件
         self.busy_until = 0             # 忙到什么时间
         self.idle_time = 0               # 累计空闲时间
@@ -58,11 +62,45 @@ class Machine:
 
     def add_to_input_buffer(self, job):
         """工件到达输入缓冲区"""
-        self.input_buffer.append(job)
+        if job not in self.input_buffer:
+            self.input_buffer.append(job)
+        self.queue_operations.setdefault(job.job_id, job.current_op_idx)
+        key = (job.job_id, self.queue_operations[job.job_id])
+        if key not in self.queue_arrivals:
+            self.queue_arrivals[key] = self.arrival_counter
+            self.arrival_counter += 1
+
+    def reserve_operation(self, job, op_idx):
+        if job not in self.input_buffer:
+            self.input_buffer.append(job)
+        self.queue_operations[job.job_id] = int(op_idx)
 
     def pick_next_job(self):
         """从输入缓冲区选一个工件加工（FCFS）"""
+        if self.queue_mode == 'arrival_fcfs':
+            ready = []
+            for job in self.input_buffer:
+                idx = self.queue_operations.get(job.job_id, job.current_op_idx)
+                key = (job.job_id, idx)
+                if (key in self.queue_arrivals and job.current_op_idx == idx
+                        and job.deliveries_completed > idx
+                        and job.location == f'machine_{self.machine_id}'):
+                    ready.append(job)
+            if not ready:
+                return None
+            job = min(ready, key=lambda j: self.queue_arrivals[(j.job_id, self.queue_operations[j.job_id])])
+            idx = self.queue_operations.pop(job.job_id)
+            self.queue_arrivals.pop((job.job_id, idx), None)
+            self.input_buffer.remove(job)
+            return job
         if self.input_buffer:
+            job = self.input_buffer[0]
+            idx = self.queue_operations.get(job.job_id, job.current_op_idx)
+            if (job.current_op_idx != idx or job.deliveries_completed <= idx
+                    or job.location != f'machine_{self.machine_id}'):
+                return None
+            self.queue_operations.pop(job.job_id, None)
+            self.queue_arrivals.pop((job.job_id, idx), None)
             return self.input_buffer.popleft()
         return None
 
@@ -77,7 +115,8 @@ class Machine:
         """利用率"""
         if current_time == 0:
             return 0
-        return self.total_busy_time / current_time
+        future = max(0.0, self.busy_until-current_time) if self.current_job else 0.0
+        return max(0.0, self.total_busy_time-future) / current_time
 
     def __repr__(self):
         status = "忙碌" if self.current_job else "空闲"

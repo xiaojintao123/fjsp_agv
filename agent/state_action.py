@@ -208,89 +208,213 @@ def get_agv_state(env, agv_id):
     return np.array(state, dtype=np.float32)
 
 
-# ============ 三个智能体的完整状态（论文 STS / SMS / SAS）============
-# 论文的状态是 {SF1,SF2,SF3} + 决策对象特征；这里额外把 PDR 打分的统计量
-# 也拼进去（原作如此，保留）。
+# ============ 三个智能体的完整状态（论文 Table II：SF1~SF6）============
+#
+# 论文 Table II 的状态是**统计量**，不是"每台机器/每辆AGV各几维"：
+#   SF1 订单/工件完成率：完成率、所有工件完成率的 mean/std
+#   SF2 机器：利用率 mean/std、CTM mean/std、故障机占比
+#   SF3 AGV ：利用率 mean/std、CTA mean/std
+#   SF4 任务池：任务数、任务加工时间 mean/std、工件完成率 mean/std、
+#              RT_g mean/std、EATP_g mean/std/min/max、EWTP_g mean/std/min/max
+#   SF5 选中工件的机器候选：利用率 mean/std、DPT mean/std、候选故障占比、
+#              选中工件的 EATP/EWTP
+#   SF6 选中工件的AGV候选：每辆 AGV 的 CTA+PUT、选中工件的 EATP/EWTP、
+#              被选AGV的 CTA
+# STS={SF1,SF2,SF3,SF4}、SMS={...SF5}、SAS={...SF6}，Z-Score 归一化见 get_norm。
+
+def _tlt_min(env):
+    """一个物流任务（pickup+delivery）的标称运输时间 TLT（min）"""
+    return float(getattr(env.cfg, "TLT_SEC", 221.0)) / 60.0
+
+
+def _job_rate(job):
+    """工件完成率 = 已完成工序数 / 总工序数"""
+    return job.current_op_idx / max(len(job.operations), 1)
+
+
+def _job_rt(env, job):
+    """式(5) RT_g：剩余加工时间 + 剩余运输时间（含成品运输那一段）"""
+    if job.completed:
+        return 0.0
+    return env.remaining_processing(job) + env.remaining_delivery(job)
+
+
+def _job_eatp(env, job, task=None):
+    """式(6) EATP_g = Σ_{a≤Jth}(TDLT−FTDLT) + Σ_{j≤Jth}(TPT−FTPT)
+
+    literal_eq6 按 Table I 的一基工序编号，包含当前任务对应工序与配送。
+    pickup_prefix 为旧的“取料前所需时间”解释，只累加前序工序。
+    两种解释的差异记录在 v5 审计中；物理取料条件不由该估计控制。
+    """
+    if job.completed:
+        return 0.0
+    n = len(job.operations)
+    cur = int(job.current_op_idx)
+    if task is not None and task.get("type") == "to_finished":
+        jth = n
+    elif task is not None:
+        jth = int(task.get("op_idx", cur) or 0)
+    else:
+        jth = cur
+    if getattr(env.cfg,'EATP_INDEX_MODE','literal_eq6') == 'literal_eq6':
+        # Table I defines Jth as the 1-based operation number; printed Eq.(6)
+        # includes this operation and delivery. Physical pickup readiness remains
+        # a separate event condition. The prose can also suggest a prior prefix;
+        # preserve that historical interpretation only when explicitly selected.
+        jth = min(jth+1,n+1)
+    return env.remaining_processing(job, jth) + env.remaining_delivery(job, jth)
+
+
+def _job_ewt(env, job):
+    """式(7) EWTP_g = max(0, t + RTP_g − D_g)·w_g"""
+    if job.completed:
+        return max(0.0, job.completion_time - job.due_date) * job.weight
+    return max(0.0, env.current_time + _job_rt(env, job) - job.due_date) * job.weight
+
+
+def _machine_ctm(env, m):
+    """式(8) CTM_xk = 剩余加工至空闲 + 输入缓冲区排队加工的时长（相对当前时刻）"""
+    t = max(env.current_time, float(m.busy_until))
+    for j in list(getattr(m, "input_buffer", [])):
+        idx = m.queue_operations.get(j.job_id, j.current_op_idx)
+        if idx < len(j.operations):
+            op = j.operations[idx]
+            t += float((op.get('processing_times') or {}).get(m.machine_id, op['processing_time']))
+    return max(0.0, t - env.current_time)
+
+
+def _agv_cta(env, agv):
+    """式(10) CTA_y = 剩余在途时间 + 任务列表各物流任务时长（相对当前时刻）"""
+    t = env._agv_projected_free_time(agv)
+    return max(0.0, t - env.current_time)
+
+
+def _stat_pair(vals):
+    a = np.asarray(vals, dtype=np.float64)
+    if a.size == 0:
+        return 0.0, 0.0
+    return float(a.mean()), float(a.std())
+
+
+def get_global_state(env):
+    """SF1 + SF2 + SF3（三个智能体共用）"""
+    t = env.current_time
+    jobs = list(env.jobs)
+    rates = [_job_rate(j) for j in jobs]
+    done = sum(1 for j in jobs if j.completed)
+
+    sf1 = [done / max(len(jobs), 1), *_stat_pair(rates)]
+
+    util_m = [m.utilization(t) for m in env.machines]
+    ctm = [_machine_ctm(env, m) for m in env.machines]
+    faulty = sum(1 for m in env.machines if m.is_broken(t)) / max(len(env.machines), 1)
+    sf2 = [*_stat_pair(util_m), *_stat_pair(ctm), faulty]
+
+    util_a = [a.utilization(t) for a in env.agvs]
+    cta = [_agv_cta(env, a) for a in env.agvs]
+    sf3 = [*_stat_pair(util_a), *_stat_pair(cta)]
+
+    return np.asarray(sf1 + sf2 + sf3, dtype=np.float32)
+
+
+def _job_pool_stats(env):
+    """SF4：任务池统计量（论文 Table II 第 4 行）"""
+    pool = list(env.task_pool)
+    n = len(pool)
+    pt = []
+    for tk in pool:
+        job = tk["job"]
+        idx = int(tk.get("op_idx", 0) or 0)
+        ops = job.operations
+        op = ops[idx] if 0 <= idx < len(ops) else None
+        pt.append(float(op.get("processing_time", 0.0)) if op else 0.0)
+
+    rates = [_job_rate(tk["job"]) for tk in pool]
+    rts = [_job_rt(env, tk["job"]) for tk in pool]
+    eatps = [_job_eatp(env, tk["job"], tk) for tk in pool]
+    ewts = [_job_ewt(env, tk["job"]) for tk in pool]
+
+    ea = np.asarray(eatps) if eatps else np.zeros(1)
+    ew = np.asarray(ewts) if ewts else np.zeros(1)
+    return [
+        n,
+        *_stat_pair(pt), *_stat_pair(rates), *_stat_pair(rts),
+        float(ea.mean()), float(ea.std()), float(ea.min()), float(ea.max()),
+        float(ew.mean()), float(ew.std()), float(ew.min()), float(ew.max()),
+    ]
+
 
 def build_task_state(env, gs=None):
-    """任务选择智能体的状态（gs 可由调用方传入以复用，避免重复计算）"""
+    """STS = {SF1, SF2, SF3, SF4}"""
     if gs is None:
         gs = get_global_state(env)
-
-    pdr = score_pdr_tasks(env)
-    if len(pdr) > 0:
-        stats = np.concatenate([pdr.max(0), pdr.min(0), pdr.mean(0), pdr.std(0)])
-    else:
-        stats = np.zeros(20, dtype=np.float32)
-
-    task_features = []
-    for i in range(min(3, len(env.task_pool))):
-        task_features.extend(get_task_state(env, i).tolist())
-    while len(task_features) < 24:
-        task_features.append(0.0)
-
-    extra = np.array([
-        len(env.task_pool) / 20.0,
-        np.mean([m.utilization(env.current_time) for m in env.machines]),
-        sum(1 for a in env.agvs if a.is_idle) / max(len(env.agvs), 1),
-        env.current_time / 1500.0,
-    ], dtype=np.float32)
-
-    state = np.concatenate([gs, stats, np.array(task_features, dtype=np.float32), extra])
+    state = np.concatenate([gs, np.asarray(_job_pool_stats(env), dtype=np.float32)])
     return get_norm('task', len(state))(state)
 
 
 def build_machine_state(env, task, gs=None):
-    """机器选择智能体的状态（全局 + 被选中任务的作业特征 + 候选机器状态）"""
+    """SMS = {SF1, SF2, SF3, SF5}"""
     if gs is None:
         gs = get_global_state(env)
+    t = env.current_time
+    job = task["job"]
+    mids, _ = score_pdr_machines(env, task)
+    mids = list(mids or [])
+    util, dpt = [], []
+    for mid in mids:
+        m = env.machines[mid]
+        util.append(m.utilization(t))
+        idx = int(task.get("op_idx", 0) or 0)
+        ops = job.operations
+        op = ops[idx] if 0 <= idx < len(ops) else ops[-1]
+        pts = op.get("processing_times") or {}
+        p = float(pts.get(mid, op.get("processing_time", 0.0)))
+        src = task.get("from")
+        leg = 0.0
+        if src:
+            try:
+                leg = float(env.leg_transport(src, f"machine_{mid}"))
+            except Exception:
+                leg = 0.0
+        dpt.append(leg + p)
 
-    # 被选中任务的作业特征（原实现错误地固定取任务池第0个）
-    ts = get_job_state(env, task["job"], task["type"])
-
-    mids, pdr = score_pdr_machines(env, task)
-    # 每台候选机器6维；候选数上限 = 同类型机器最大台数
-    mpt = list(getattr(env.cfg, "MACHINES_PER_TYPE", [2]) or [2])
-    pad_to = max(mpt) * 6
-    machine_features = []
-    if mids:
-        for mid in mids:
-            machine_features.extend(get_machine_state(env, mid).tolist())
-    while len(machine_features) < pad_to:
-        machine_features.append(0.0)
-
-    if pdr is not None and len(pdr) > 0:
-        mstats = np.concatenate([pdr.max(0), pdr.min(0), pdr.mean(0)])
-    else:
-        mstats = np.zeros(9, dtype=np.float32)
-
-    state = np.concatenate([gs, ts, np.array(machine_features, dtype=np.float32), mstats])
+    # 论文 SF5 的候选集是"该工件的机器候选"，故障占比按全部候选算
+    cands = [m.machine_id for m in env.machines if m.machine_type == task['machine_type']]
+    faulty = sum(1 for mid in cands
+                 if env.machines[mid].is_broken(t)) / max(len(cands), 1)
+    ctm = [_machine_ctm(env, env.machines[mid]) for mid in mids]
+    paper_sf5 = getattr(env.cfg, 'MACHINE_STATE_SF5_PAPER', False)
+    ctm_features = _stat_pair(ctm) if paper_sf5 else (_stat_pair(ctm)[0],)
+    dpt_features = (_stat_pair(dpt)[0],) if paper_sf5 else _stat_pair(dpt)
+    sf5 = [*_stat_pair(util), *ctm_features, *dpt_features, faulty,
+           _job_eatp(env, job, task), _job_ewt(env, job)]
+    state = np.concatenate([gs, np.asarray(sf5, dtype=np.float32)])
     return get_norm('machine', len(state))(state)
 
 
-def build_agv_state(env, task, gs=None):
-    """AGV选择智能体的状态（全局 + 被选中任务的作业特征 + 候选AGV状态）"""
+def build_agv_state(env, task, gs=None, machine_id=None):
+    """SAS = {SF1, SF2, SF3, SF6}"""
     if gs is None:
         gs = get_global_state(env)
-
-    ts = get_job_state(env, task["job"], task["type"])
-
-    aids, pdr = score_pdr_agvs(env, task)
-    # 每辆AGV 3维；候选数 = 全部AGV（固定维度，不能写死12）
-    pad_to = max(len(env.agvs), 1) * 3
-    agv_features = []
-    if aids:
-        for aid in aids:
-            agv_features.extend(get_agv_state(env, aid).tolist())
-    while len(agv_features) < pad_to:
-        agv_features.append(0.0)
-
-    if pdr is not None and len(pdr) > 0:
-        astats = np.concatenate([pdr.max(0), pdr.min(0), pdr.mean(0)])
-    else:
-        astats = np.zeros(9, dtype=np.float32)
-
-    state = np.concatenate([gs, ts, np.array(agv_features, dtype=np.float32), astats])
+    job = task["job"]
+    src = task.get("from")
+    aids, _ = score_pdr_agvs(env, task)
+    aids = list(aids or [])
+    rows, ctas = [], []
+    for aid in aids:
+        agv = env.agvs[aid]
+        cta = _agv_cta(env, agv)
+        put = 0.0
+        if src:
+            try:
+                put = float(env.leg_transport(env._agv_projected_location(agv), src))
+            except Exception:
+                put = 0.0
+        ctas.append(cta)
+        rows.append(cta + put)
+    machine_ctm = _machine_ctm(env, env.machines[machine_id]) if machine_id is not None else 0.0
+    sf6 = [*rows, _job_eatp(env, job, task), _job_ewt(env, job), machine_ctm]
+    state = np.concatenate([gs, np.asarray(sf6, dtype=np.float32)])
     return get_norm('agv', len(state))(state)
 
 
@@ -330,7 +454,7 @@ def score_pdr_tasks(env):
 
     for i, t in enumerate(tasks):
         job = t["job"]
-        rtp = job.remaining_processing_time
+        rtp = _job_rt(env, job)
         due = job.due_date
         w = job.weight
 
@@ -345,8 +469,14 @@ def score_pdr_tasks(env):
         scores[i, 1] = rtp
 
         # CR: 临界比 = (due - current_time) / rtp（越小越优先）
-        if rtp > 0:
-            scores[i, 2] = (due - env.current_time) / rtp
+        # 注：维持仅含加工的 rtp（调度文献 critical ratio 惯例，论文将 CR 单列为独立于
+        # LWKR"least RTP_g" 的规则）。R4/R5 基线所需的 RTP_g 版 CR 在 composite_pdr.py
+        # 走独立分支 _decide_task_cr，不影响 MAPPO 的输入分布。
+        cr_remaining = (env.remaining_processing(job)
+                        if getattr(env.cfg,'CR_REMAINING_MODE','processing_reference6') == 'processing_reference6'
+                        else rtp)
+        if cr_remaining > 0:
+            scores[i, 2] = (due - env.current_time) / cr_remaining
         else:
             scores[i, 2] = 10.0
 
@@ -389,7 +519,9 @@ def score_pdr_machines(env, task):
         return None, None
 
     mt = task["machine_type"]
-    if hasattr(env, 'candidate_machines'):
+    if getattr(env.cfg, 'DECODE_FILTER_ORDER', 'before_priority') == 'after_priority':
+        candidates = [m for m in env.machines if m.machine_type == mt]
+    elif hasattr(env, 'candidate_machines'):
         candidates = env.candidate_machines(mt)
     else:                                     # 兼容没有扰动机制的旧环境
         candidates = [m for m in env.machines if m.machine_type == mt]
@@ -399,7 +531,7 @@ def score_pdr_machines(env, task):
     n = len(candidates)
     scores = np.zeros((n, 3), dtype=np.float32)
 
-    op = task["job"].current_operation()
+    op = task['job'].operations[int(task['op_idx'])]
     pts = op.get("processing_times") if op else None
     for i, m in enumerate(candidates):
         # SURM: 利用率（越小越好）
@@ -409,12 +541,15 @@ def score_pdr_machines(env, task):
             scores[i, 1] = pts[m.machine_id]
         else:
             scores[i, 1] = op["processing_time"] if op else 0.0
+        scores[i, 1] += env.leg_transport(task.get('from') or task['job'].location,
+                                         f'machine_{m.machine_id}')
         # SCTM（论文式(8)）: CTM_xk = RTINGM_xk + Σ_{w=1}^{N_xk} TPT_xkw
         #   = 本机当前加工剩余时间 + 输入缓冲区里已排队工件的加工时间之和
         # 旧实现只用了 m.busy_until，漏掉排队项 -> 机器越忙反而看起来越空。
         ctm = max(env.current_time, m.busy_until)
         for queued in m.input_buffer:
-            qop = queued.current_operation()
+            qidx = m.queue_operations.get(queued.job_id, queued.current_op_idx)
+            qop = queued.operations[qidx] if qidx < len(queued.operations) else None
             if qop is None:
                 continue
             qpts = qop.get("processing_times")
@@ -532,10 +667,30 @@ READY_SCALE = 4.0
 #   READY_SCALE 只在 TASK_CANDIDATES_READY_ONLY=False（旧口径，池里含未就绪任务）
 #   时才是那个"刀刃阈值"旋钮（阈值 = 1/READY_SCALE，见上面的实测记录）。
 
+# ============ 动作空间维度：严格按论文 = 5 / 3 / 3 ============
+# 论文式(16) 原文：Sigmoid(a_TS(t)) ∈ R^{1×5}   —— 任务智能体只输出 5 个 PDR 权重。
+# 论文式(13)：a_MS(t) = [wSURM, wSDPT, wSCTM] ∈ R^{1×3}
+# 论文式(14)：a_AS(t) = [wSPUT, wSCTA, w_SCPT] ∈ R^{1×3}
+# 调整权重 wTS/wMS/wAS 是**固定超参**（补充材料 D(7)：5/1/5），不是动作的一维，
+# 它在 Algorithm 1 line 3/9/16 的解码式里作为标量系数出现：
+#     PVTS = Norm(Sigmoid(aTS)·PDRTS) + wTS·PVSEAT
+#     PVMS = Norm(aMS·PDRMS)        + wMS·PVSCTM
+#     PVAS = Norm(aAS·PDRAS)        + wAS·PVSCTA
+# 所以 **actor 的输出维度 = PDR 个数**（5/3/3），不含调整权重。
+#
+# 但**特征矩阵**仍是 K+1 列：末列是调整项的特征值
+#   task    : PVSEAT（EATP 的 min-max 归一化，式(19)）
+#   machine : PVSCTM（= PDRMS 的第 3 列，Alg.1 line 9 用它做调整项）
+#   agv     : PVSCTA（= PDRAS 的第 2 列，Alg.1 line 16 用它做调整项）
+# 即"特征有 K+1 列、动作只有 K 维、调整权重是解码时的固定标量"。
+#
+# 历史实现把 w_TS/w_MS/w_AS 也当成动作的一维（6/4/4），这与论文不符：
+#   ① 动作空间多出一维，等价于让网络学一个论文规定为常数的量；
+#   ② 高斯探索下这一维的 σ=1 噪声会污染 log_prob 与 PPO ratio（多一维方差）。
 CAND_PDR_K = {"task": 5, "machine": 3, "agv": 3}      # PDR 权重个数
-CAND_FEAT_DIM = {"task": 7, "machine": 4, "agv": 4}   # K + 调整项个数
-CAND_ADJ_COLS = {"task": (5, 6), "machine": (3,), "agv": (3,)}   # 调整项列号
-CAND_W_DIM = {"task": 7, "machine": 4, "agv": 4}      # actor 输出维度（= CAND_FEAT_DIM）
+CAND_FEAT_DIM = {"task": 6, "machine": 4, "agv": 4}   # 特征列 = PDR 列 + 调整项列
+CAND_ADJ_COLS = {"task": (5,), "machine": (3,), "agv": (3,)}     # 调整项列号
+CAND_W_DIM = {"task": 5, "machine": 3, "agv": 3}      # actor 输出维度（= PDR 个数，论文式13/14/16）
 
 
 def _minmax(v, larger_better=True):
@@ -666,43 +821,41 @@ def ablated(name):
 def decode_weights(raw_weights, k_pdr, role=None):
     """raw 权重 → (w_pdr[K], w_adj[J], normalize)
 
+    **动作维度按论文 = PDR 个数**（式(13)(14)(16)）：raw_weights 只有 K 维，
+    调整权重 w_TS/w_MS/w_AS **不在动作里**，而是补充材料 D(7) 的固定超参 5/1/5，
+    在解码式（Alg.1 line 3/9/16）里作为标量系数出现。
+
     正常（不消融）：
-        w = sigmoid(raw[:K]), w_adj = sigmoid(raw[K:]), normalize=True
-        final = Σ_k w_k·S_k / Σ_k w_k + Σ_j w_adj_j·adj_j
-    消融 'sigmoid'（论文 Table III 的 Sigmoid 列："Sigmoid operation can
-        effectively integrate various tardiness-oriented PDRs"）：
-        w = raw[:K], w_adj = raw[K:]（恒等映射，权重不再被压进 (0,1)）
-    消融 'nonorm'：不加 Σ_k w_k 归一化（final = Σ_k w_k·S_k + Σ_j w_adj_j·adj_j）。
-        'sigmoid' 与 'nonorm' 可叠加 = 把"sigmoid 限幅 + 归一化"这套 PDR 整合
-        整体去掉；单用 'sigmoid' 则只去掉限幅、仍保留加权平均。
-    消融 role 对应的调整列（ts/ms/as）：把该列的权重置 0（等于该策略不生效），
-    其余列不变 —— 这样同一份训练权重可以同时用于 X 与 Y。
+        w = sigmoid(raw[:K])（仅 task 头，式(16)），w_adj = 固定超参
+        final = Norm(Σ_k w_k·S_k) + Σ_j w_adj_j·adj_j
+    消融 'sigmoid'（论文 Table III 的 Sigmoid 列）：w = raw[:K]（恒等映射）。
+    消融 'nonorm'：不加归一化。
+    消融 role 对应的调整列（ts/ms/as）：把该调整权重置 0（该策略不生效）。
 
     cfg.SIGMOID_SCOPE='task_only'（论文式(16) 口径）时：只有任务智能体的 5 个
-    PDR 权重过 sigmoid，机器/AGV 的权重与三家的调整权重都取 raw 原值 ——
+    PDR 权重过 sigmoid，机器/AGV 的权重取 raw 原值 ——
     这样消融 'sigmoid' 才恰好等于论文那列（只动任务智能体）。
     """
     raw = np.asarray(raw_weights, dtype=np.float64).ravel()
     scope = sigmoid_scope()
     if ablated('sigmoid'):
         w = raw[:k_pdr].copy()
-        w_adj = raw[k_pdr:].copy()
     else:
         sig_pdr = (scope == 'all') or (scope == 'task_only' and role == 'task')
         w = (1.0 / (1.0 + np.exp(-raw[:k_pdr]))) if sig_pdr else raw[:k_pdr].copy()
-        # 调整权重 w_TS/w_MS/w_AS：论文里都是原值（式(19)(20)、Alg.1 line 9/16）
-        w_adj = (1.0 / (1.0 + np.exp(-raw[k_pdr:]))) if scope == 'all' else raw[k_pdr:].copy()
-    # 论文补充材料 Section D(7)：wTS/wMS/wAS = 5/1/5 是**固定超参**，不由网络学习。
-    # 必须与 train_mappo.candidate_logits 的 W_ADJ_FIXED 分支严格同值，
-    # 否则 numpy 解码与 torch 采样分布会分叉。任务头的第 2 列是本项目自创的
-    # READY（论文 Table II 无此特征），这里保持 0 使其完全失效。
+
+    # 调整权重 w_TS/w_MS/w_AS：论文补充材料 Section D(7) 固定为 5/1/5，
+    # **不是动作的一维**（式(13)(14)(16) 的动作只有 PDR 权重）。
+    # 消融某一项 = 把对应调整权重置 0。
     try:
         import config as _cfg
-        if getattr(_cfg, 'W_ADJ_FIXED', False) and w_adj.size:
-            w_adj = np.zeros_like(w_adj)
-            w_adj[0] = float(_cfg.W_ADJ_VALUES.get(role, 0.0))
+        w_adj = np.zeros(1, dtype=np.float64)
+        if role:
+            w_adj[0] = float(getattr(_cfg, 'W_ADJ_VALUES', {}).get(role, 0.0))
+            if ablated(ROLE_ABLATION_NAME.get(role, '')):
+                w_adj[0] = 0.0        # 该调整策略失效
     except Exception:
-        pass
+        w_adj = np.zeros(1, dtype=np.float64)
 
     normalize = not ablated('nonorm')
 
@@ -767,8 +920,19 @@ def task_candidate_mask(env):
     if n == 0:
         return np.zeros(0, dtype=np.float32)
     valid = task_schedulable_flags(env)
+    # "提前释放、到点指派"协议：任务可以提前进池（SEAT 才有意义），但**同一工件
+    # 同时只允许一个在途运输**。否则规则会把"下一段"也派给 AGV，而工件还在上一道
+    # 工序，AGV 一到位就干等 25 min；车一多反而互相抢未来的任务，实测 assign 释放
+    # + 无此约束时 120 件 0 完工。
+    if getattr(env.cfg, 'TASK_ASSIGN_ONE_INFLIGHT', True):
+        owned = np.array([1.0 if getattr(t['job'], 'assigned_count', 0) == 0 else 0.0
+                          for t in env.task_pool], dtype=np.float64)
+        valid = valid * owned
     if ready_only_candidates():
         valid = valid * task_ready_flags(env)
+    if getattr(env.cfg, 'DECODE_FILTER_ORDER', 'before_priority') == 'after_priority':
+        # -1: real but unavailable candidate; 0 is reserved for batch padding.
+        return np.where(valid > 0, 1., -1.).astype(np.float32)
     return valid.astype(np.float32)
 
 
@@ -800,10 +964,10 @@ def task_ready_flags(env):
 
 
 def task_candidate_features(env):
-    """任务智能体的候选特征 [n, 7]；任务池为空时返回 None
+    """任务智能体的候选特征 [n, 6]；任务池为空时返回 None
 
-    列顺序: 0-4 = BEWT/LWKR/CR/EDD/S-RT ∈[0,1]，5 = SEAT ∈[0,1]，
-            6 = 取料就绪 × READY_SCALE ∈{0, READY_SCALE}（都是越大越好）
+    列顺序: 0-4 = BEWT/LWKR/CR/EDD/S-RT ∈[0,1]，5 = SEAT ∈[0,1]（都是越大越好）。
+    论文 Table II 没有"就绪"这一列，readiness 由 SEAT/EATP 表达。
     """
     n = len(env.task_pool)
     if n == 0:
@@ -812,23 +976,10 @@ def task_candidate_features(env):
     pdr = score_pdr_tasks(env)                                   # [n,5]，越大越好
     mode = seat_mode()
     if mode == 'eatp':
-        # 论文式(6)：EATP_g = Σ(剩余运输时间) + Σ(剩余加工时间)
-        #   · 加工侧：工件在取料点就绪还需多久（env._job_ready_time − now）
-        #   · 运输侧：从工件当前所在位置到本任务取料点的一段运输时间 t(L1,L2)
-        # 两项相加即"取到这个工件还要等多久"，就绪任务≈0，未就绪任务为正。
-        rows = []
-        for t in env.task_pool:
-            job = t["job"]
-            wait = max(0.0, env._job_ready_time(job, t) - env.current_time)
-            trans = 0.0
-            src = t.get("from")
-            if src and getattr(job, "location", None) not in (None, src):
-                try:
-                    trans = max(0.0, env.leg_transport(job.location, src))
-                except Exception:
-                    trans = 0.0
-            rows.append(wait + trans)
-        eatps = np.array(rows, dtype=np.float64)
+        # 论文式(6)：EATP_g = Σ_{a≤Jth}(TDLT−FTDLT) + Σ_{j≤Jth}(TPT−FTPT)
+        #   即"到本任务取料为止"的剩余加工 + 剩余运输，见 _job_eatp()。
+        eatps = np.array([_job_eatp(env, t["job"], t) for t in env.task_pool],
+                         dtype=np.float64)
     elif mode == 'wait':
         # 只含加工侧的中间口径（保留用于对照，不是论文口径）
         eatps = np.array([max(0.0, env._job_ready_time(t["job"], t)
@@ -839,9 +990,9 @@ def task_candidate_features(env):
         eatps = np.array([t["job"].remaining_processing_time for t in env.task_pool],
                          dtype=np.float64)
     seat = _minmax(eatps, larger_better=False)                   # SEAT：EATP 越小越好
-    ready = READY_SCALE * task_ready_flags(env)                  # 就绪 = READY_SCALE
-    return np.concatenate([pdr, seat[:, None], ready[:, None]],
-                          axis=1).astype(np.float32)
+    # 论文动作维度是 6：5 个 PDR 权重 + w_TS。就绪性不再作为一列特征，
+    # 交给 SEAT（EATP 越小越优先）表达。
+    return np.concatenate([pdr, seat[:, None]], axis=1).astype(np.float32)
 
 
 def machine_candidate_features(env, task):
@@ -912,8 +1063,10 @@ def decode_task_action(raw_weights, env):
     valid = np.flatnonzero(task_candidate_mask(env) > 0)
     if len(valid) == 0:                    # 理论上被 env 门控挡住
         return 0
-    scores = candidate_final_scores(raw_weights, feats[valid], CAND_PDR_K["task"],
-                                    role="task")
+    if getattr(env.cfg, 'DECODE_FILTER_ORDER', 'before_priority') == 'after_priority':
+        scores = candidate_final_scores(raw_weights, feats, CAND_PDR_K['task'], role='task')[valid]
+    else:
+        scores = candidate_final_scores(raw_weights, feats[valid], CAND_PDR_K['task'], role='task')
     return int(valid[int(np.argmax(scores))])
 
 
@@ -926,6 +1079,9 @@ def decode_machine_action(raw_weights, env, task):
         return None
     scores = candidate_final_scores(raw_weights, feats, CAND_PDR_K["machine"],
                                     role="machine")
+    scores = np.where([env.machine_available(mid) for mid in ids], scores, -np.inf)
+    if not np.isfinite(scores).any():
+        return None
     return ids[int(np.argmax(scores))]
 
 

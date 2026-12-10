@@ -76,7 +76,7 @@ def load_agents():
     load_state_norm(ck['norm'])
     set_norm_training(False)          # 评估：冻结状态归一化统计量
     ags = {}
-    for name, ad in [('task', 7), ('machine', 4), ('agv', 4)]:
+    for name, ad in [('task', 6), ('machine', 4), ('agv', 4)]:   # 论文动作维度 6/4/4
         a = PPOAgent(dims[name], ad, 'cpu', name)
         a.actor.load_state_dict(torch.load(os.path.join(MODEL_DIR, f'{name}_actor.pth'),
                                            map_location='cpu', weights_only=True))

@@ -1,0 +1,37 @@
+=== 口径训练：paper  episodes=900  tag=paper900_fixG1500s51 ===
+  SCORE_AGG                    = minmax
+  SIGMOID_SCOPE                = task_only
+  TASK_CANDIDATES_READY_ONLY   = False
+  REQUIRE_READY_TASK           = False
+  TASK_RELEASE_MOMENT          = transport_done
+  BREAKDOWN_STATE              = False
+  SEAT_MODE                    = eatp
+  扰动事件                         = 关（无扰动口径）
+  ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
+  周期评估(挑最优)                    = 每 50 ep 用 4 个实例 [独立选点集] seeds=[11000, 11001, 11002, 11003]，最优另存 models_<tag>/best/
+  模型目录 models_paper900_fixG1500s51   日志目录 logs_paper900_fixG1500s51
+
+  热启动：已从 models_paper600_paperFixG600s51 载入三个 actor/critic 与状态归一化统计量
+  ep   10/900  TTC近10平均=    29115  最佳=    12377  决策=1393  更新=1  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   20/900  TTC近10平均=    22209  最佳=    12377  决策=1625  更新=3  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   30/900  TTC近10平均=    25039  最佳=     9900  决策=1489  更新=5  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   40/900  TTC近10平均=    23746  最佳=     9900  决策=1146  更新=7  策略熵(task/machine/agv)=9.93/5.68/5.68
+  [选点评估] ep  50: 均值=    21608  [12254, 21028, 37770, 15377]   历史最优=    21608(ep50)  <- 新最优，已存 models_paper900_fixG1500s51\best
+  ep   50/900  TTC近10平均=    21580  最佳=     9900  决策=1019  更新=9  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   60/900  TTC近10平均=    24761  最佳=     9900  决策=1157  更新=11  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   70/900  TTC近10平均=    24598  最佳=     9900  决策=1639  更新=13  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   80/900  TTC近10平均=    20773  最佳=     9900  决策=1083  更新=14  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep   90/900  TTC近10平均=    27426  最佳=     9900  决策=1060  更新=16  策略熵(task/machine/agv)=9.93/5.68/5.68
+  [快照] ep100 权重 -> models_paper900_fixG1500s51\ep100
+  [选点评估] ep 100: 均值=    24197  [17486, 24410, 36873, 18018]   历史最优=    21608(ep50)
+  ep  100/900  TTC近10平均=    27564  最佳=     8483  决策=1334  更新=18  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep  110/900  TTC近10平均=    21411  最佳=     8483  决策=1219  更新=20  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep  120/900  TTC近10平均=    21900  最佳=     8483  决策=1270  更新=22  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep  130/900  TTC近10平均=    32302  最佳=     8483  决策=1552  更新=24  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep  140/900  TTC近10平均=    24607  最佳=     8483  决策=954  更新=25  策略熵(task/machine/agv)=9.93/5.68/5.68
+  [选点评估] ep 150: 均值=    21012  [13627, 22613, 32310, 15497]   历史最优=    21012(ep150)  <- 新最优，已存 models_paper900_fixG1500s51\best
+  ep  150/900  TTC近10平均=    27300  最佳=     8483  决策=993  更新=27  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep  160/900  TTC近10平均=    32081  最佳=     8483  决策=1376  更新=29  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep  170/900  TTC近10平均=    24729  最佳=     8483  决策=1263  更新=31  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep  180/900  TTC近10平均=    26967  最佳=     8483  决策=1170  更新=33  策略熵(task/machine/agv)=9.93/5.68/5.68
+  ep  190/900  TTC近10平均=    27441  最佳=     8483  决策=1468  更新=35  策略熵(task/machine/agv)=9.93/5.68/5.68

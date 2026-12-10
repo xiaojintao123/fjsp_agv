@@ -1,0 +1,18 @@
+{
+  "method_version": 7,
+  "status": "reconstruction_with_explicit_interpretations",
+  "reference_repository": "https://github.com/farhanhanafi/skripsi",
+  "reference_commit": "006aff77202c330700c12e41fd99b832410d4d7f",
+  "author_original_code_verified": false,
+  "changes": [
+    {"item":"Action decoding filter order", "basis":"Paper Algorithm 1 lines 3-5 and 9-11", "choice":"Normalize and weight all real candidates first, mask failed candidates only before argmax. Padding does not participate."},
+    {"item":"SF5 machine statistics", "basis":"Paper Table II SF5 includes the proportion of faulty machines among all candidates", "choice":"Compute utilization, CTM and DPT statistics over all machines of the required type; retain the faulty proportion."},
+    {"item":"FCFS service order", "basis":"Paper IV-A machine FCFS; reference event_manager.py machine queue appended at actual delivery", "choice":"Use actual physical arrival order for machine service, while keeping advance reservations visible in the assigned input buffer and CTM", "certainty":"Explicit reconstruction choice, not uniquely confirmed author semantics. Assignment-FCFS is retained as paired control."}
+  ],
+  "preserved": ["Full anticipatory task pool for the learned method", "Improved release window", "AGV FAFS with actual pickup waiting", "Three actors and three critics", "TTC and paper Eq26 SP", "Task-only sigmoid", "Fixed decoder weights 5/1/5", "Gaussian std=1", "128/64/64 MLP", "MUC=6400, minibatch512, 8 update epochs", "PopArt, GAE, periodic critic noise", "Original 23x23 transport matrix"],
+  "not_adopted_from_reference": ["Objective Agent", "Energy objective or lambda mixture", "Sigmoid for machine and AGV weights", "Late release of final transport", "Shared CR and SRT denominator by default"],
+  "remaining_uncertainties": ["Author original simulator and exact instance files unavailable", "Baseline eligibility is not fully specified; report all three variants", "Literal Eq6 indices and SEAT sign conflict retained as previously declared", "Exact route-weighted mean delivery duration not published; keep 110.5 seconds", "Physical arrival FCFS versus assignment FCFS is not settled by public text alone", "Online Z-score warmup, clipping and tie behavior are implementation choices"],
+  "comparison": {"family":"nominal", "cases":12, "instances_per_case":5, "queue_modes":["assignment_fcfs","arrival_fcfs"], "baseline_eligibility":["full_pool","ready_priority","ready_wait"], "schedules":3840, "unchanged_v6_bridge_schedules":660, "sp_is_not_a_gate":true},
+  "training": {"families":["nominal","transport","breakdown","rework"], "models_per_family":1, "seed":50, "episodes":2000, "fresh_start":true, "queue_mode":"arrival_fcfs", "eligibility":"full_pool", "select_checkpoint":"fixed validation only; no test-set selection"},
+  "gates": ["36 unit tests", "32 preflight episodes finish", "Actual actor and critic parameter updates are finite", "Reward telescope identity", "All 3840 controls finish with independently checked TTC", "Instance fingerprints equal", "660 unchanged controls reproduce frozen v6 exactly", "Frozen source hashes unchanged"]
+}

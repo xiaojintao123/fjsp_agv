@@ -1,0 +1,49 @@
+{
+  "repository": "https://github.com/farhanhanafi/skripsi",
+  "commit": "006aff77202c330700c12e41fd99b832410d4d7f",
+  "purpose": "read-only source comparison",
+  "files": [
+    {
+      "path": "LICENSE",
+      "github_blob_sha": "87f35613057c0796278cc080d54e19d9d1580c70",
+      "declared_bytes": 1079,
+      "downloaded_chars": 1079
+    },
+    {
+      "path": "config/env.yaml",
+      "github_blob_sha": "7b177e0d17dc2efd51f7c4f2275bec264a2b6d58",
+      "declared_bytes": 14033,
+      "downloaded_chars": 14031
+    },
+    {
+      "path": "scripts/evaluate_baseline.py",
+      "github_blob_sha": "6a865b415719b71e13fe05404f8b320d3f731544",
+      "declared_bytes": 66457,
+      "downloaded_chars": 66457
+    },
+    {
+      "path": "src/comparison_method/composite_pdr_rules.py",
+      "github_blob_sha": "69578b5d8c544de8deeb59cb0284b8572b4c174a",
+      "declared_bytes": 14628,
+      "downloaded_chars": 14628
+    },
+    {
+      "path": "src/environment/decoder.py",
+      "github_blob_sha": "6bc66b2226e09b73bce37a41148e60987fe0e718",
+      "declared_bytes": 41725,
+      "downloaded_chars": 41725
+    },
+    {
+      "path": "src/environment/dfjsp_env.py",
+      "github_blob_sha": "e78b7f14dc5249f378a0ee257c3c1c90fb932d69",
+      "declared_bytes": 228153,
+      "downloaded_chars": 228143
+    },
+    {
+      "path": "src/environment/event_manager.py",
+      "github_blob_sha": "2eed118c349b00b85d638100164e0a0b450f5b3c",
+      "declared_bytes": 161213,
+      "downloaded_chars": 161211
+    }
+  ]
+}

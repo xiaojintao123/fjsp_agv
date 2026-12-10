@@ -1,0 +1,36 @@
+=== 口径训练：paper  episodes=20  tag=canaryA2_softminmax_task_only ===
+  SCORE_AGG                    = softminmax
+  SIGMOID_SCOPE                = task_only
+  TASK_CANDIDATES_READY_ONLY   = False
+  REQUIRE_READY_TASK           = True
+  TASK_RELEASE_MOMENT          = assign
+  BREAKDOWN_STATE              = False
+  SEAT_MODE                    = wait
+  SOFT_NORM_TAU                = 1.0   (可微归一化：软 Min-Max，τ→0 收敛到式(18) 的硬 Min-Max)
+  扰动事件                         = 关（无扰动口径）
+  ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
+  模型目录 models_canaryA2_softminmax_task_only   日志目录 logs_canaryA2_softminmax_task_only
+
+  ep   10/20  TTC近10平均=    36208  最佳=    15129  决策=1319  更新=1  策略熵(task/machine/agv)=1.18/0.27/1.33
+  ep   20/20  TTC近10平均=    28883  最佳=    15129  决策=1608  更新=3  策略熵(task/machine/agv)=1.19/0.27/1.33
+
+留出评估(前4个实例, 确定性): 平均=    34642  [22569, 20357, 42517, 53121]
+
+=== 学到的权重（论文 Fig.9 口径，sigmoid 后；task_only 下机器/AGV 为原值）===
+  task     原始输出均值=[0.5, -0.5600000023841858, -0.36000001430511475, -0.2199999988079071, -0.3799999952316284, -0.7300000190734863]
+  task     sigmoid后     ={'BEWT': 0.623, 'LWKR': 0.363, 'CR': 0.41, 'EDD': 0.446, 'S/RT': 0.406, 'w_TS': 0.326}
+  machine  原始输出均值=[0.05000000074505806, -0.07000000029802322, 0.0, -0.1599999964237213]
+  machine  sigmoid后     ={'SURM': 0.512, 'SDPT': 0.484, 'SCTM': 0.5, 'w_MS': 0.46}
+  agv      原始输出均值=[0.009999999776482582, -0.019999999552965164, 0.05999999865889549, -0.12999999523162842]
+  agv      sigmoid后     ={'SPUT': 0.503, 'SCTA': 0.494, 'SCPT': 0.514, 'w_AS': 0.469}
+  task     BEWT=0.62  LWKR=0.36  CR=0.41  EDD=0.45  S/RT=0.41  w_TS=0.33
+  machine  SURM=0.51  SDPT=0.48  SCTM=0.50  w_MS=0.46
+  agv      SPUT=0.50  SCTA=0.49  SCPT=0.51  w_AS=0.47
+
+=== Table III 自检（SCORE_AGG=softminmax, SIGMOID_SCOPE=task_only）: SP^X_Y (%) mean/std ===
+  X TTC = 34642
+  Sigmoid  TTC=    37480   SP=    +5.49% /    8.88
+  TS       TTC=        0   SP=  -100.00% /    0.00
+  MS       TTC=    82646   SP=  +158.12% /   67.72
+  AS       TTC=    53639   SP=   +38.56% /   42.65
+  [判读] TS/MS/AS 三列若都显著为正，说明 SEAT/SCTM/SCTA 真的在起作用；若仍≈0，说明该策略在训练里被自我关闭（需查口径或奖励）

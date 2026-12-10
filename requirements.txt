@@ -1,0 +1,6 @@
+# 运行环境：Python 3.12（Windows / Linux 均可）
+# 实测版本：torch 2.5.1 / numpy 2.5.3 / matplotlib 3.11.2
+# 说明：训练默认强制 CPU（config.FORCE_CPU = True），GPU 版 torch 亦可运行。
+torch>=2.5
+numpy>=2.0
+matplotlib>=3.8

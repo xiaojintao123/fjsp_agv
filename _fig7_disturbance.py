@@ -40,6 +40,7 @@ import json
 import argparse
 
 sys.path.insert(0, '.')
+os.environ.setdefault('MAPPO_STRICT', '1')   # strict 检查点（见 _eval_kit.py）
 import numpy as np
 import torch
 
@@ -167,10 +168,14 @@ def run_mappo(ags, seed):
 def run_rule(policy, seed):
     """跑一个实例的固定规则；返回 (ttc, 是否跑完)
 
-    用 env.finalize()（run_episode 内部已调用）：提前结束的 episode 不再是 TTC=0。
+    必须套 pure_rule_caliber()：论文的 R1~R10 是**纯规则**，没有 SEAT/SCTM/SCTA
+    调整项（wTS/wMS/wAS=5/1/5 是 MAPPO 解码式里的超参）。不套的话 ADJ_OFF(-12)
+    会原样参与打分，把基线打成 5 万量级（SP 被虚高 10 倍），与 Table IV 口径不一致。
     """
-    env = ShopEnv(seed=seed)
-    ttc = env.run_episode(policy.get_action)
+    from composite_pdr import pure_rule_caliber
+    with pure_rule_caliber():
+        env = ShopEnv(seed=seed)
+        ttc = env.run_episode(policy.get_action)
     done, _, _ = env.completion_stats()
     return ttc, done
 

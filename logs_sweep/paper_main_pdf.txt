@@ -1,0 +1,1716 @@
+
+===== PAGE 1 =====
+2120
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 3, MARCH 2025
+Real-Time Scheduling for Flexible Job Shop With
+AGVs Using Multiagent Reinforcement Learning
+and Efﬁcient Action Decoding
+Yuxin Li
+, Qingzheng Wang, Xinyu Li
+, Member, IEEE, Liang Gao
+, Senior Member, IEEE,
+Ling Fu
+, Yanbin Yu, and Wei Zhou
+Abstract—The application of automated guided vehicle (AGV)
+greatly improves the production efﬁciency of workshop. However,
+machine ﬂexibility and limited logistics equipment increase the
+complexity of collaborative scheduling, and frequent dynamic
+events bring uncertainty. Therefore, this article proposes a
+real-time scheduling method for dynamic ﬂexible job shop
+scheduling problem with AGVs using multiagent reinforcement
+learning (MARL). Speciﬁcally, a real-time scheduling framework
+is proposed in which a multiagent scheduling architecture is
+designed for achieving task selection, machine allocation and
+AGV allocation. Then, an action space and an efﬁcient action
+decoding algorithm are proposed, which enable agents to explore
+in the high-quality solution space and improve the learning
+efﬁciency. In addition, a state space with generalization, a
+reward function considering machine idle time and a strategy
+for handling four disturbance events are designed to minimize
+the total tardiness cost. Comparison experiments show that the
+proposed method outperforms the priority dispatching rules,
+genetic programming and four popular reinforcement learning
+(RL)-based methods, with performance improvements mostly
+exceeding 10%. Furthermore, experiments considering four dis-
+turbance events demonstrate that the proposed method has strong
+robustness, and it can provide appropriate scheme for uncertain
+manufacturing system.
+Index Terms—Automated guided vehicle (AGV), disturbance
+events, ﬂexible job shop, multiagent reinforcement learning
+(MARL).
+Received 11 September 2024; revised 4 November 2024; accepted 8
+December 2024. Date of publication 7 January 2025; date of current version
+19 February 2025. This work was supported in part by the National Natural
+Science Foundation of China under Grant 52188102 and Grant U21B2029; in
+part by the Fundamental Research Funds for the Central Universities under
+Grant 2024BRA004; and in part by the Key Research and Development
+Program of Hubei Province under Grant 2021AAB001. This article was
+recommended by Associate Editor D. O. Olson. (Corresponding author:
+Xinyu Li.)
+Yuxin Li, Qingzheng Wang, Xinyu Li, and Liang Gao are with
+the State Key Laboratory of Intelligent Manufacturing Equipment and
+Technology, Huazhong University of Science and Technology, Wuhan
+430074, China (e-mail: liyuxinsc@outlook.com; wqzheng98@hust.edu.cn;
+lixinyu@mail.hust.edu.cn; gaoliang@mail.hust.edu.cn).
+Ling Fu and Yanbin Yu are with the Department of Simulation
+and
+Digital
+Twin,
+Siemens
+Technology,
+Shanghai
+200082,
+China
+(e-mail: ling.fu@siemens.com; yanbin.yu@siemens.com).
+Wei Zhou is with the Department of Simulation and Digital Twin, Siemens
+Technology, Wuhan 430074, China (e-mail: zhou.charles@siemens.com).
+This
+article
+has
+supplementary
+material
+provided
+by
+the
+authors
+and
+color
+versions
+of
+one
+or
+more
+ﬁgures
+available
+at
+https://doi.org/10.1109/TSMC.2024.3520381.
+Digital Object Identiﬁer 10.1109/TSMC.2024.3520381
+I. INTRODUCTION
+W
+ITH the arrival of mass customization [1], enterprises
+have widely adopted logistics systems to accelerate
+material transfer and timely handle diverse customer needs.
+However, research on production systems shows that trans-
+portation costs account for 20%–50% of total costs [2].
+Meanwhile, the timeliness of job transmission greatly affects
+the processing efﬁciency of machines [3]. Therefore, the
+efﬁcient collaboration between production resources and trans-
+portation resources (such as AGV, i.e., automated guided
+vehicle) has become a key issue. In addition, due to a series
+of inevitable and unpredictable dynamic events such as order
+placement and machine breakdown [4], the manufacturing
+systems are required to have strong timely response capability
+and self-organization. Therefore, it is of great signiﬁcance to
+design a method to efﬁciently solve dynamic ﬂexible job shop
+scheduling problem with AGVs (DFJSP-AGVs).
+Flexible job shop scheduling problem (FJSP) is an NP-hard
+problem, and the addition of AGVs makes it more difﬁcult.
+DFJSP-AGVs has the following characteristics: 1) machine
+ﬂexibility, limited AGVs, and highly coupled production-
+logistics process [5] make the problem very complex;
+2) customers have a requirement on delivery time [6]; and
+3) disturbance events occur frequently in the workshop. It makes
+the static scheduling method infeasible, such as mixed integer
+linear programming (MILP) [7]. Because each event makes the
+original scheme inconsistent with the actual production.
+The uncertainty of manufacturing process [8] has forced
+scholars to develop many dynamic scheduling methods. The
+commonly used method in actual production is the priority
+dispatching rule (PDR), such as shortest processing time (SPT)
+and ﬁrst come ﬁrst service (FCFS). Although PDR can provide
+a scheme within seconds, its performance cannot be guaran-
+teed. Because no single PDR can provide strong performance
+along all objectives in various manufacturing scenarios [6].
+To this end, scholars have proposed hyper-heuristics, such
+as genetic programming (GP). It explores a search space of
+heuristics to discover those that work effectively through a
+series of operators [9]. However, the composite rules generated
+by hyper-heuristics still rely on simple computations and logi-
+cal operations [6]. In addition, in order to pursue high-quality
+schedules, scholars have designed rescheduling methods using
+meta-heuristics. However, these methods require the time-
+consuming process of iterative evaluation to regenerate a new
+2168-2216 c⃝2025 IEEE. All rights reserved, including rights for text and data mining, and training of artiﬁcial intelligence
+and similar technologies. Personal use is permitted, but republication/redistribution requires IEEE permission.
+See https://www.ieee.org/publications/rights/index.html for more information.
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 2 =====
+LI et al.: REAL-TIME SCHEDULING FOR FLEXIBLE JOB SHOP WITH AGVs
+2121
+scheme, which does not meet the need of rapid response for
+enterprises [10].
+Since Mnih et al. [11] proposed the standard deep Q
+network (DQN) algorithm in 2015, deep reinforcement learn-
+ing (DRL) has become a hot research ﬁeld in artiﬁcial
+intelligence. DRL has the ability to process complex data with
+the help of deep neural network (DNN), and can provide
+appropriate decisions based on the environment state. These
+features make DRL a promising scheduling approach in a data-
+intensive manufacturing system [6]. However, DRL is mostly
+used in classic problems such as job shop scheduling problem
+(JSP) [12] and FJSP [6], but the logistics factor is not taken
+into account. At the same time, current research often only
+considers the new job arrival [10] or machine breakdown [4],
+while ignoring other disturbance events.
+To address the above challenges, this article proposes a real-
+time scheduling method for DFJSP-AGVs to minimize the
+total tardiness cost using multiagent reinforcement learning
+(MARL). The main contributions of this article are as follows.
+1) A real-time scheduling framework is proposed for
+DFJSP-AGVs, and a multiagent scheduling architec-
+ture is designed to realize the resource allocation. It
+can achieve the precise update of task pool, and the
+sequential decision-making and collaborative training of
+multiple agents.
+2) An action space and an efﬁcient action decoding algo-
+rithm are proposed using PDR weighting and PDR
+adjustment. It not only enables agents to obtain all
+possible solutions, but also guides them to explore
+high-quality solution spaces and improves the learning
+efﬁciency.
+3) A generic state space and a reward function considering
+machine idle time are designed. In addition, the strategy
+for handling disturbance events is given to enhance
+robustness.
+4) Experimental results show that the proposed method has
+superiority and generality compared with other methods,
+and can effectively deal with various disturbance events.
+The remainder of this article is organized as follows.
+Section II introduces the related literature and techniques.
+Section III deﬁnes the research problem. Section IV provides
+the implementation details of the proposed method. Section V
+presents the experimental results. Finally, Section VI con-
+cludes the work and discusses the future research direction.
+II. RELATED WORK
+A. Production-Logistics Collaborative Scheduling
+The static scheduling methods mainly include the exact
+algorithm, heuristics and meta-heuristics. Exact algorithms
+can obtain the optimal solution, such as [7], [13], and [14].
+But they are only suitable for solving small-scale prob-
+lems. Heuristics are constructed from human experience.
+Zhang et al. [15] proposed a shifting bottleneck heuristic for
+JSP with transportation constraints. Amirteimoori et al. [16]
+developed a novel parallel heuristic for hybrid JSP with
+conﬂict-free AGV routing. But the performance of heuris-
+tics cannot be guaranteed. Meta-heuristics can achieve a
+good balance between the superiority and efﬁciency of
+solutions [17]. Pan et al. [18] proposed a learning-based
+multipopulation evolutionary optimization for FJSP with ﬁnite
+AGVs. Liu et al. [19] designed an improved genetic algorithm
+for integrated process planning and scheduling problem con-
+sidering AGVs.
+Research on dynamic scheduling is little, and methods include
+meta-heuristics [2], multiagent system [20], DRL [21], etc.
+Luo et al. [22] proposed a real-time edge scheduling framework
+for order-level requirements of smart factory. Cai et al. [23]
+proposed the earliest task release moment and a new real-time
+scheduling model for JSP with AGVs. Zhang et al. [24] proposed
+a graph neural network (GNN) and DRL based method for
+FJSP with AGVs. However, these methods do not fully explore
+the underlying laws behind the production data, and there is
+still room for further optimization.
+B. DRL-Based Dynamic Scheduling Approaches
+Due to DRL’s outstanding performance in complex prob-
+lems such as Go and autonomous driving, many dynamic
+scheduling methods have been developed in recent years.
+The neural network models used include fully connected
+network [4], convolution neural network [25], GNN [26], etc.
+From the perspective of action space, DRL-based methods
+mainly include: 1) PDR-based; 2) end-to-end; and 3) special.
+PDR-based methods utilize directly rules as actions to realize
+the decision-making, such as [6] and [10]. However, such
+methods cannot obtain many feasible schedules [27]. At
+the same time, end-to-end methods can explore all possible
+solutions of problem through special action design, such
+as [12] and [26]. Special action space can achieve the full
+coverage of solution space [27], [28] or the action quality
+improvement [21] through careful design.
+On the other hand, the multiple resources of manufacturing
+system facilitate the integration of MARL and scheduling
+methods. The agents in MARL can be physical entities, such as
+tasks [29], machines [30], equipment [31] and jobs [32]. At the
+same time, the agents in MARL can be subproblems, such as
+job selection. Wang et al. [33] proposed a MARL approach for
+hybrid ﬂow shop with batch machines. Zhu et al. [34] proposed
+a three-agents-based real-time scheduling method using DRL
+for dual-resource ﬂexible job shop. Luo et al. [4] used MARL
+to solve the dynamic partial-no-wait multiobjective FJSP.
+The above methods rely on MARL and reliable architecture
+to collaboratively train multiple agents, thereby achieving
+efﬁcient scheduling.
+In summary, although there exist many studies on DRL-
+based scheduling, the logistics factor is often overlooked.
+Meanwhile, the existing methods often ignore the design of
+efﬁcient actions. In addition, disturbance events in the existing
+studies are insufﬁcient. Therefore, the goal of this article is
+to design an efﬁcient real-time scheduling method for DFJSP-
+AGVs considering various disturbance events using MARL.
+III. PROBLEM FORMULATION FOR DFJSP-AGVS
+A. Problem Description
+The DFJSP-AGVs is deﬁned as follows. The layout of
+ﬂexible job shop with AGVs is shown in Fig. 1. There exist
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 3 =====
+2122
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 3, MARCH 2025
+Fig. 1.
+Layout of ﬂexible job shop with AGVs.
+multiple types of machines M = {Mx, x = 1, . . . , m} in the
+workshop, and each type contains multiple machines Mx =
+{Mxk, k = 1, . . . , Nx}. Each machine has an input buffer and an
+output buffer for temporary job storage. Meanwhile, multiple
+AGVs V = {Vy, y = 1, . . . , l} are running in the workshop.
+All AGVs are at the AGV area in the beginning, and they are
+responsible for transferring jobs from one location to another
+location for operation processing.
+In the production process, many jobs J = {Ji, i = 1, . . . , n}
+are successively released to the workshop, and the arrival time
+and due date of job Ji are Ai and Di respectively. Each job
+consists of a set of operations Ji = {Oij, j = 1, . . . , Ni}, which
+need to be processed in sequence. Each operation Oij can
+be processed on any one in a prespeciﬁed type of machines
+Mx with different processing times. Two successive operations
+correspond to different machine types. When a new job arrival
+occurs, the job is initially stored in the raw material area. After
+ﬁnishing all processing tasks, the job needs to return to the
+ﬁnished product area for storage. When all jobs are ﬁnished,
+the production process ends. In addition, the assumptions are
+given in the “Section A of Supplementary Material”.
+The objective of DFJSP-AGVs is to minimize the total
+tardiness cost (TTC), and it is calculated by
+min TTC = min
+n
+
+i=1
+(wi · max (0, Ci −Di))
+(1)
+where wi is the weight of job Ji and it represents the urgency
+degree; Ci is the completion time of job Ji.
+B. Disturbance Events
+1) New Job Arrivals: There exist some jobs in the work-
+shop at the beginning, and new jobs arrive following Poisson
+distribution. In other words, the interarrival time between
+successive job arrivals is subjected to exponential distribu-
+tion exp(1/MTBA), where MTBA represents the mean time
+between arrivals. Referring to [6], this article designed the
+formula of MTBA considering logistics factor, and it is
+shown in
+MTBA =
+Nope · TPT
+U · m
+x=1 Nx
++
+
+Nope + 1
+
+· TLT
+U · l
+(2)
+where U is the utilization rate of workshop; Nope is the mean
+of operation numbers for jobs; TPT is the mean of times for all
+processing tasks; TLT is the mean of times for delivery parts
+of all logistics tasks. It represents that the interarrival time is
+equal to the ratio of total task quantity to workshop capacity
+(processing and logistics). It should be noted that the higher
+the utilization rate U, the more frequent the new job arrival.
+The due date of job adopts the Total Work Content
+method [4]. Considering logistics factor, its formula is
+shown in
+Di = Ai + DDTi ·
+Ni
+
+j=1
+ Nx
+
+k=1
+TPT
+ijxk/Nx
+
++ DDTi · (Ni + 1) · TLT
+(3)
+where DDTi is the due date tightness of job Ji; TPT
+ijxk is the
+time of processing task for operation Oij on machine Mxk. The
+smaller the DDTi, the more likely the job Ji is to delay.
+2) Machine Breakdowns and Repairs: The relevant details
+are as follows. 1) When a machine fails, it needs to stop
+processing immediately. When a machine is repaired, its
+processing capacity is restored. 2) For the job that is being
+processed when the machine fails, this article adopts the from
+scratch with the interrupt-repeat mode [21]. 3) The repair time
+of the machine is unpredictable.
+The interval time between two successive machine break-
+downs and the repair time of failed machine both follow
+the exponential distribution, and they are exp(1/MTBF) and
+exp(1/MTTR) respectively [4]. MTBF is the mean time
+between failures, and MTTR is the mean time to repair. The
+breakdown level of workshop Ag is expressed by
+Ag = MTTR/(MTBF + MTTR).
+(4)
+Note that when MTTR is ﬁxed, the larger the Ag, the smaller
+the MTBF, and the more frequent machine failures occur.
+3) Job Reworks: In actual production, the material quality,
+improper worker operation and other reasons will cause the
+job quality to be unqualiﬁed, which leads to the requirement
+of job rework.
+4) Fuzzy Transportation Time: Due to path congestion,
+AGV acceleration, AGV deceleration and other reasons, the
+actual transportation time of AGV will ﬂuctuate based on the
+predetermined time.
+IV. MARL-BASED REAL-TIME SCHEDULING METHOD
+A. Overall Framework
+1) Ofﬂine Training and Online Application: The proposed
+real-time scheduling framework is shown in Fig. 2. It includes
+the shop ﬂoor environment and decision system, which interact
+with real-time information, including job data, machine data
+and AGV data. The decision system mainly includes the task
+pool and the neural network models of three agents. The task
+pool stores a series of tasks, and each task is an operation or
+the last logistics task of a job.
+The real-time scheduling framework has two modes: ofﬂine
+training and online application.
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 4 =====
+LI et al.: REAL-TIME SCHEDULING FOR FLEXIBLE JOB SHOP WITH AGVs
+2123
+Fig. 2.
+Proposed real-time scheduling framework.
+a) Ofﬂine training:
+Step 1: When the task pool is not empty and there exists
+one or more idle AGVs, the current time is the decision point.
+Step 2: When the current time is a decision point, the
+decision system calculates six kinds of state features based on
+synchronized information. After inputting the state, the neural
+network models of agents output multiple actions. Through
+action decoding, the agents complete the machine allocation
+and AGV allocation of a task. Finally, the selected processing
+task is added to the input buffer of a machine, and the selected
+logistics task is added to the task list of an AGV.
+Step 3: After receiving the task assigned by agents, the
+machine/AGV continues to run according to its own logic, and
+the shop ﬂoor environment runs to the next decision point.
+The running logic of machine/AGV is given below.
+Machine: 1) Input Buffer: Store jobs that need processing;
+2) Output Buffer: Store jobs that have ﬁnished processing; and
+3) Processing Part: When the machine is idle, it uses FCFS
+to select a job from the input buffer for processing.
+AGV: 1) Task List: Store logistics tasks that need to be
+executed and 2) Transporting Part: When the AGV is idle, it
+uses ﬁrst assign ﬁrst service (FAFS) to select a logistics task
+from the task list to execute.
+Step 4: The neural network models receive a reward from
+the shop ﬂoor environment. Then, repeat steps 2, 3 and 4.
+Step 5: Based on a series of exploration trajectories, the
+neural network models utilize multiagent proximal policy
+optimization (MAPPO) [35] for self-updating, and eventually
+can provide appropriate allocation commands according to the
+real-time workshop state.
+b) Online application: After ofﬂine training is com-
+pleted, practitioners can enter the “online application” mode.
+Based on the trained DNNs, the decision system continuously
+Fig. 3.
+Resource allocation process of agents.
+performs the interactions in steps 2 and 3 to efﬁciently ﬁnish
+the production of an order.
+In addition, it should be emphasized that in the ofﬂine
+training or online application, when one disturbance event
+occurs, the decision system adopts the strategy to handle it.
+2) Update of Task Pool:
+a) Task release: When the current time is the task release
+moment, the shop ﬂoor environment adds a task into task pool.
+Based on the earliest task release moment in [23], this article
+proposes an improved task release moment. At the beginning,
+the job releases the task of the ﬁrst operation. Then, when the
+job only has one task that has been assigned an AGV but is
+not ﬁnished, it releases its next task. This task release moment
+can not only reduce the job’s waiting time for AGV, but also
+avoid unnecessary premature decision-making. More details
+are given in the “Section B of Supplementary Material.”
+b) Task deletion: After the neural network models make
+a decision, the task pool deletes the assigned tasks.
+3) Multiagent Scheduling Architecture: The core of ofﬂine
+training lies in the resource allocation of step 2. Therefore, this
+article establishes a multiagent scheduling architecture, which
+is shown in Fig. 3.
+The shop ﬂoor environment forms the global states and task
+pool. The task pool contains two types of tasks. 1) TPool
+1
+: Its
+destination is the machine, and it corresponds to an operation
+of a job. It consists of a processing task and a logistics task.
+2) TPool
+2
+: Its destination is the ﬁnished product area, and it
+corresponds to the last logistics task of a job. It only contains
+one logistics task. Note that the logistics task in each task
+consists of two parts: pickup part and delivery part.
+At each decision point, the details of resource allocation
+process are given below.
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 5 =====
+2124
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 3, MARCH 2025
+TABLE I
+REAL-TIME ATTRIBUTES OF WORKSHOP
+Step 1: The task selection agent receives the normalized
+global states and task pool states and outputs an action.
+Through action decoding and removing unavailable tasks (all
+machine candidates of the task are faulty), a task is selected
+from the task pool.
+Step 2: Determine the machine candidates of the selected
+task. The machine selection agent receives the normalized
+global states and machine candidate states and outputs an
+action. If the selected task belongs to TPool
+1
+, one machine is
+selected from all candidates for processing by action decoding
+and removing failed machines. If the selected task belongs to
+TPool
+2
+, set the agent’s action as the do-nothing action δ0.
+Step 3: The AGV selection agent receives the normalized
+global states and AGV candidate states (all AGVs) and outputs
+an action. Through action decoding, one AGV is selected from
+all AGVs for transportation.
+B. Real-Time Workshop Attribute Model
+To facilitate the description of state, action and reward in
+the multiagent scheduling architecture, a real-time workshop
+attribute model is established. It is shown in Table I.
+Some attributes in Table I need further elaboration. RTP
+g,
+EATP
+g and EWTP
+g are given in
+RTP
+g = Ng
+j=1
+
+TPT
+gj −FTPT
+gj
+	
++ Ng+1
+a=1
+
+TDLT
+ga
+−FTDLT
+ga
+	
+(5)
+TABLE II
+SIX KINDS OF STATE FEATURES
+EATP
+g = Jth
+a=1
+
+TDLT
+ga
+−FTDLT
+ga
+	
++ Jth
+j=1
+
+TPT
+gj −FTPT
+gj
+	
+(6)
+EWTP
+g = max
+
+0, t + RTP
+g −Dg
+	
+· wg.
+(7)
+Deﬁne the location of previous task of TP
+g as L1, and the
+location of machine Mxk as L2. The processing time of task
+TP
+g on machine Mxk is set as TPT
+gxk. Hence, CTM
+xk and DPTgxk
+are calculated by
+CTM
+xk = RTINGM
+xk + Nxk
+w=1 TPT
+xkw
+(8)
+DPTgxk = t(L1, L2) + TPT
+gxk.
+(9)
+Deﬁne the destination of task TLT
+yNy as L1, and the pickup
+location of the selected task TP
+g as L2. Therefore, CTA
+y and
+PUTyg are expressed by
+CTA
+y = RTINGA
+y + Ny
+e=1 TLT
+ye
+(10)
+PUTyg = t(L1, L2).
+(11)
+C. State Space
+The real-time workshop state is divided into six parts,
+where {SF1, SF2, SF3} represents the global states, and
+{SF4, SF5, SF6} describes different decision objects. They
+are given in Table II. The state spaces of three agents are
+STS = {SF1, SF2, SF3, SF4}, SMS = {SF1, SF2, SF3, SF5},
+and SAS = {SF1, SF2, SF3, SF6} respectively. Most state
+features are statistical, and each agent can understand real-time
+production information through the input state. It should be
+noted that this article adopts Z-Score normalization to alleviate
+the negative effects caused by scale differences of different
+state features.
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 6 =====
+LI et al.: REAL-TIME SCHEDULING FOR FLEXIBLE JOB SHOP WITH AGVs
+2125
+The input-output of three agents adopts a serial relationship.
+In this way, each agent can clarify the decision object and use
+its detailed data as input, so as to make reasonable decisions.
+D. Action Space
+Based on PDR weighting and PDR adjustment, this article
+designs an action space and an efﬁcient action decoding
+algorithm to ensure efﬁcient training and learning of agents.
+1) Task Selection Agent: The involved PDRs are given
+below. 1) BEWT / 2) LWKR / 3) CR [6] / 4) EDD / 5)
+S/RT: the job with biggest EWTP
+g / least RTP
+g / smallest critical
+ratio/earliest Dg/smallest slack per remaining time is selected
+ﬁrst. Therefore, the agent outputs a rule weight vector, which
+is shown in
+aTS(t) =
+
+wBEWT, wLWKR, wCR, wEDD, wS/RT
+
+.
+(12)
+2) Machine Selection Agent: The involved PDRs are given
+below. 1) SURM / 2) SDPT / 3) SCTM: the machine with
+smallest utilization rate / smallest DPTgxk / smallest CTM
+xk is
+selected ﬁrst. Therefore, the agent outputs a rule weight vector,
+which is shown in
+aMS(t) = [wSURM, wSDPT, wSCTM].
+(13)
+3) AGV Selection Agent: The involved PDRs are given
+below. (1) SPUT / (2) SCTA / (3) SCPT: the AGV with
+smallest PUTyg / smallest CTA
+y / smallest CTA
+y + PUTyg is
+selected ﬁrst. Therefore, the agent outputs a rule weight vector,
+and it is shown in
+aAS(t) = [wSPUT, wSCTA, wSCPT].
+(14)
+4) Action
+Decoding
+Algorithm: Based
+on
+the
+above
+actions, this article proposes an action decoding algorithm,
+and it is shown in Algorithm 1. First, the PDR priority set
+(PDRTS, PDRMS, PDRAS) is calculated. Then, the priority
+vectors about all tasks, all machine candidates and all AGV
+candidates (PVTS, PVMS, PVAS) can be obtained based on
+PDR weighting and PDR adjustment. Finally, three agents can
+give the appropriate task selection and resource allocation.
+Next, take the task selection agent (line 2 and 3) as an example
+for explanation.
+1) Deﬁne PDR p
+∈
+P, where the PDR set P
+=
+{BEWT, LWKR, CR, EDD, S/RT}.
+2) Calculate the priority vector of PDR p: PVp ∈R1×NTP.
+First, deﬁne the production attribute vector of PDR p as
+[SVp,g, g = 1, . . . , NTP]. For example, the SVp,g of
+BEWT or LWKR is EWTP
+g or −RTP
+g. Then, PVp using
+Min-Max normalization is as follows:
+PVp =
+
+SVp,g −SVmin
+p
+SVmax
+p
+−SVmin
+p
+, g = 1, . . . , NTP
+
+. (15)
+3) Calculate Sigmoid(aTS(t)) ∈R1×5 based on aTS(t)
+Sigmoid
+
+aTS(t)
+	
+=
+
+1
+1 + e−wp , wp ∈aTS(t)
+
+. (16)
+Algorithm 1 Action Decoding
+1: Task selection agent receives STS, and output aJS(t)
+2: Calculate PDRTS = [PVBEWT, PVLWKR, PVCR, PVEDD,
+PVS/RT]
+3: Calculate PVTS = Norm
+
+Sigmoid
+
+aTS(t)
+
+· PDRTS
+
++wTS·
+PVSEAT
+4: Consider machine breakdown and remove unavailable
+tasks
+5: Select the task with highest priority from the task pool
+6: Machine selection agent receives SMS, and output aMS(t)
+7: if the selected task TP
+g ∈TPool
+1
+then
+8:
+Calculate PDRMS = [PVSURM, PVSDPT, PVSCTM]
+9:
+Calculate PVMS
+= Norm
+
+aMS(t) · PDRMS
+
++ wMS ·
+PVSCTM
+10:
+Remove failed machines
+11:
+select the machine with highest priority from all
+machine candidates
+12: else
+13:
+Set aMS(t) = δ0 (δ0 = [0, 0, 0]), and represents the
+do-nothing action
+14: AGV selection agent receives SAS and output aAS(t)
+15: Calculate PDRAS = [PVSPUT, PVSCTA, PVSCPT]
+16: Calculate PVAS = Norm
+
+aAS(t) · PDRAS
+
++ wAS · PVSCTA
+17: Select the AGV with highest priority from all AGV
+candidates
+4) Deﬁne X = [xg, g = 1, . . . , NTP] = Sigmoid(aTS(t))·
+PDRTS. Its matrix shape is R1×5 · R5×NTP = R1×NTP
+xg =
+
+p∈P
+
+1
+1 + e−wp ·
+SVp,g −SVmin
+p
+SVmax
+p
+−SVmin
+p
+
+.
+(17)
+5) Based on Min-Max normalization, the half of PVTS, i.e.,
+Y = Norm(Sigmoid(aTS(t)) · PDRTS) = Norm(X) ∈
+R1×NTP, is as follows:
+Y =
+
+xg −xmin
+g
+xmax
+g
+−xmin
+g
+, g = 1, . . . , NTP
+
+.
+(18)
+6) Another half of PVTS is Z = wTS · PVSEAT ∈R1×NTP.
+wTS is the adjustment weight. Rule SEAT represents that
+the task with smallest EATP
+g is selected ﬁrst, and the
+SVp,g of SEAT is EATP
+g. So Z is as follows:
+Z =
+
+wTS ·
+SVp,g −SVmin
+p
+SVmax
+p
+−SVmin
+p
+, g = 1, . . . , NTP, p = SEAT
+
+.
+(19)
+7) Finally, the decision basis PVTS of task selection agent
+is equal to Y +Z, and its shape is R1×NTP. Each element
+Pg in PVTS is expressed by (20), and it represents the
+priority of task TP
+g in task pool
+Pg =
+xg −xmin
+g
+xmax
+g
+−xmin
+g
++ wTS ·
+SVp,g −SVmin
+p
+SVmax
+p
+−SVmin
+p
+.
+(20)
+In the action decoding of task selection agent, Y represents
+PDR weighting, which ensures that the agent can select
+different tasks based on different states (covering all possible
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 7 =====
+2126
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 3, MARCH 2025
+Algorithm 2 Reward Calculation
+1: for job i = 1 to n do
+2:
+if job Ji has been ﬁnished then
+3:
+Calculate EWTi = max(0, Ci −Di) · wi
+4:
+else
+5:
+Calculate EWTi = max(0, t + RTi −Di) · wi
+6:
+end if
+7: next for
+8: Calculate rt = n
+i=1 EWTi(t) −n
+i=1 EWTi(t + 1)
+9: Calculate rt = rt −α ·
+m
+x=1
+Nx
+k=1 ITMxk
+	
+/ m
+x=1 Nx
+solutions). Z represents PDR adjustment, which ensures that
+the selection logic of task selection agent is close to the rule
+SEAT, that is, the task selection agent tends to choose the
+task with smaller EATP
+g. It can reduce the waiting time of
+AGV for the job. Furthermore, since all PDRs in P have a
+positive effect on reducing TTC, Sigmoid operation is used
+in (16) to transform aTS(t) into a vector containing positive
+values. Therefore, the above action decoding can make task
+selection agent explore in a good trajectory direction, and
+ﬁnally improve the production efﬁciency.
+Similar to line 2 and 3 in Algorithm 1 for task selection
+agent, line 8 and 9 represent the action decoding of machine
+selection agent, and line 15 and 16 represent the action
+decoding of AGV selection agent. wMS and wAS are the
+corresponding adjustment weights. Rule SCTM and SCTA
+enable the job to start processing and transporting as quickly
+as possible. Moreover, in the machine selection part, we set a
+do-nothing action δ0 to deal with the situation that the selected
+task is only the last logistics task of a job, which does not
+need machine assignment.
+E. Reward Function
+The goal of DRL is to maximize cumulative rewards. The
+purpose of DFJSP-AGVs is to minimize TTC. To connect the
+two objectives, this article designs a reward function based
+on the estimated weighted tardiness (EWT) of jobs, while
+considering the machine idle time. It is shown in Algorithm 2.
+It should be noted that three agents act together at each
+decision point to achieve the resource allocation of a job and
+optimize TTC. Therefore, three agents share a reward.
+In Algorithm 2, RTi is the remaining time of job Ji, and
+its formula is shown in (5); EWTi(t) is the EWT of job Ji at
+time t; ITMxk is the idle time of machine Mxk between t and
+t + 1; α represents the inﬂuence degree of machine idle time
+to reward. Line 7 represents that the agents are encouraged to
+make decisions that reduce tardiness of each transition. Line 8
+indicates that the agents will try to keep all machines busy
+during training.
+F. MAPPO-Based Training Algorithm
+MAPPO is a classic MARL algorithm, and its details
+are provided in the “Section C of Supplementary Material.”
+Therefore, based on the above designs, this article proposes a
+MAPPO-based training algorithm, as shown in Algorithm 3.
+Algorithm 3 MAPPO-Based Training Algorithm
+1: Initialize the actor networks of three agents πTS(θTS),
+πMS(θMS), πAS(θAS); the critic networks of three agents
+vTS(φTS), vMS(φMS), vAS(φAS); three memory buffers
+MBTS, MBMS, MBAS
+2: Initialize all hyperparameters of MAPPO, memory num-
+ber MN = 0
+3: for episode = 1: L do
+4:
+Initialize the shop ﬂoor environment using problem
+PROB
+5:
+while all jobs have not returned to the ﬁnished product
+area do
+6:
+Implement Algorithm 1, and assign resources to the
+selected task
+7:
+Execute three actions, and machines and AGVs keep
+running
+8:
+Update task pool in action execution process
+9:
+Observe the new state {SF1, SF2, SF3, SF4}t+1
+10:
+Calculate the reward rt based on Algorithm 2
+11:
+if the current state is the terminal state then
+12:
+Capture the observations {SF5, SF6}t+1
+13:
+end if
+14:
+Put
+
+STS(t), aTS(t), rt, STS(t + 1)
+
+into MBTS
+15:
+Put
+
+SMS(t), aMS(t), rt, SMS(t + 1)
+
+into MBMS
+16:
+Put
+
+SAS(t), aAS(t), rt, SAS(t + 1)
+
+into MBAS
+17:
+Update the memory number MN = MN + 1
+18:
+if one disturbance event occurs then
+19:
+Execute the corresponding strategy to handle it
+20:
+end if
+21:
+end while
+22:
+Form trajectory τ using the transitions of current
+episode
+23:
+Compute advantage estimate A via GAE using PopArt
+24:
+Compute reward-to-go R on τ and normalize with
+PopArt
+25:
+if MN ≥memory update capacity MUC then
+26:
+Adam
+update
+{πTS(θTS),
+πMS(θMS),
+πAS(θAS)}
+with (21)
+27:
+Adam
+update
+{vTS(φTS),
+vMS(φMS),
+vAS(φAS)}
+with (23)
+28:
+Regenerate a new training problem PROB
+29:
+Clear memory buffers {MBTS, MBMS, MBAS} and set
+MN = 0
+30:
+end if
+31: next for
+Lines 1 and 2 represent the initialization step. Lines 6–17
+represent the agents’ exploration and memory storage. Lines
+18–20 represent the timely response to disturbance events. Lines
+22–30 represent the update of all DNN models. Line 28 means
+that the agents use a randomly generated training problem in
+each epoch, which enhances the generalization of the trained
+DNNs.
+In line 26, each actor network is trained to maximize the
+objective
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 8 =====
+LI et al.: REAL-TIME SCHEDULING FOR FLEXIBLE JOB SHOP WITH AGVs
+2127
+L(θ) = 1/B ·
+B
+
+i=1
+(min(ri(θ) · Ai,
+clip(ri(θ), 1 −ϵ, 1 + ϵ) · Ai) + σ · S[π(oi; θ)]) (21)
+where B is the minibatch size; θ is one of {θTS, θMS, θAS}; Ai
+is the advantage estimation in A; ϵ is the clipping parameter;
+σ is the entropy coefﬁcient; S is the policy entropy; oi is
+one of three observations {STS(t), SMS(t), SAS(t)}; ri(θ) is the
+probability ratio, and it is calculated by
+ri(θ) = π(ai|oi; θ)/π(ai|oi; θold).
+(22)
+Each critic network is trained to minimize the loss
+L(φ) = 1/B ·
+B
+
+i=1
+(max(H
+
+v(si; φ) −Ri
+
+H(clip(v(si; φ), v(si; φold) −ϵ, v(si; φold) + ϵ) −Ri)))
+(23)
+where φ is one of {φTS, φMS, φAS}; Ri is the discounted
+reward-to-go in R; si is the concatenated state, and it is
+calculated by
+si = concat
+
+{SF1, SF2, SF3, SF4}, N(0, ε2)
+	
+(24)
+where N(0, ε2) is a gaussian noise vector. This article
+randomly generates a noise vector every 100 episodes. It can
+mitigate the multiagent policies overﬁtting [36], and more
+details are given in the “Section C of Supplementary Material.”
+H(x1, x2) is the Huber loss, and it can bring the improvement
+of training stability [27], which is given below
+LH(x1, x2) =
+
+0.5 · (x1 −x2)2, if |x1 −x2| < 1
+|x1 −x2| −0.5, otherwise.
+(25)
+During the training process, each weight provided by each
+actor network is sampled from a Gaussian distribution where
+the mean is the output value and the standard deviation is 1.
+In this way, the agents can obtain different trajectories and
+learn from them. In the application process, each output value
+of each actor network is directly used as a PDR weight.
+G. Strategy for Handling Disturbance Events
+In essence, the DRL-based scheduling method is to form
+an effective mapping relationship between workshop state and
+action. Therefore, the strategy is to transform the occurrence of
+disturbance events into changes in the workshop state, which
+is beneﬁcial for agents’ perception. On this basis, the agents
+can learn to deal with disturbance events effectively through
+the training on relevant instances.
+1) New Job Arrivals: When a new job arrives at the
+workshop, the decision system puts its ﬁrst task into the task
+pool, so that the agents can assign machine and AGV to it.
+2) Machine Breakdowns: When a machine fails, determine
+the corresponding disrupted tasks and put them into the task
+pool. These tasks include: 1) tasks being processed by the
+faulty machine; 2) tasks in the input buffer of the faulty
+machine; and 3) tasks of the above jobs that are assigned in
+advance. The agents will reallocate the disrupted tasks based
+on the workshop state and job urgency degree, which prevents
+these jobs from having a large tardiness due to machine failure.
+When the machine has ﬁnished repairing, determine the
+corresponding disrupted tasks and put them into the task pool.
+These tasks include: 1) tasks in the input buffers of same-
+kind machines; 2) tasks of the above jobs that are assigned
+in advance; (note that exclude tasks that are being delivered).
+The agents will reallocate the disrupted tasks based on the
+workshop state and job urgency degree, which can prevent the
+repaired machine from being idle for a long time.
+3) Job Rework: When a job rework event occurs, put the
+task corresponding to the rework operation into the task pool,
+and the agents can reassign machine and AGV to it.
+4) Fuzzy Transportation Time: The DRL-based agents can
+learn to allocate manufacturing resources reasonably under
+fuzzy transportation time through the relevant training.
+V. NUMERICAL EXPERIMENTS
+In this section, the experimental settings are given ﬁrst.
+Second, the training and evaluation are executed. Third, the
+ablation experiments on action decoding and reward function
+are implemented. Fourth, the comparison with composite
+PDRs is conducted. Fifthly, the proposed method is compared
+with GP and four popular DRL methods under various dis-
+turbance events. Finally, the behavior analysis of the trained
+DNN models and some discussions are provided.
+We deﬁne a performance comparison index to conduct the
+ablation experiment and comparison experiments, i.e., superior
+proportion SPx
+y of method X to method Y, and it is as follows:
+SPX
+Y = (TTCY −TTCX)/TTCX · 100%
+(26)
+where TTCX and TTCY are the TTC of method X and
+method Y respectively. The larger SPx
+y, the better method X is
+compared to method Y.
+Moreover, due to the space limitation, the transportation
+time matrix, hyperparameter tuning, the details of comparison
+methods (composite PDRs, GP, four DRL methods), some
+detailed ablation/comparison results, real-time performance
+test, and plant simulation model are given in the “Section D–I
+of Supplementary Material.”
+A. Experimental Settings
+This article used Tecnomatix Plant Simulation software to
+establish a model based on the deﬁned workshop layout,
+which is shown in Fig. 4. It is used to test the transportation
+times of AGV between different locations. Meanwhile, it
+is used to measure the probability and amplitude of time
+ﬂuctuations considering path congestion, AGV acceleration,
+AGV deceleration and other factors.
+The production conﬁgurations are given below. 1) Number
+of machine types m: 8, Nx: [2, 3, 2, 3, 2, 3, 3, 2]; 2) Number of
+AGVs l: 10; 3) Number of initial jobs: 20; 4) Number of
+operations for a job: randi [4, 10]; 5) Processing time of each
+operation: randi [10, 30] (unit: min); 6) The range of trans-
+portation time for each delivery task is in [17, 204] (unit:
+second);
+7) The job weight: wi ∈{1, 2, 4}, and the
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 9 =====
+2128
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 3, MARCH 2025
+Fig. 4.
+Plant simulation model. (a) 2-D model. (b) 3-D model.
+Fig. 5.
+Evaluation results under different problem settings. (a) Problem
+setting 1. (b) Problem setting 2. (c) Problem setting 3.
+corresponding proportions are 20%, 60%, and 20%; and 8)
+Due date tightness DDTi: randf[1, DDTH], DDTH ∈{1.5, 2}.
+The settings of disturbance events are as follows: 1)
+Utilization rate of workshop: U ∈{0.9, 0.95}; 2) Number
+of new job arrivals Jnew: randi[100, 200]; 3) Mean time to
+repair: MTTR = 3 · TPT; 4) Breakdown level of workshop:
+Ag
+∈{0.025, 0.05}; 5) Probability of job rework JRP:
+{0.03, 0.06}; 6) Through the established Plant Simulation
+model considering path occupancy, AGV acceleration and
+AGV deceleration, we found that when the AGV performs a
+task, the probability of transportation time ﬂuctuation is about
+10%, and the amplitude is [0, 10%]. It should be noted that
+the symbols “randi” and “randf” denote uniform distribution
+of integers and real numbers, respectively.
+B. Training and Evaluation
+The proposed method is implemented by PyTorch and runs
+on a server with Intel Xeon W-3365 CPU @ 2.70 GHz and
+125-GB RAM. This article adopts the random search [37] to
+achieve the best-performing hyperparameters.
+To evaluate the convergence and generalization of the
+proposed method, we set three problem settings with different
+parameters. Each problem setting contains ﬁve randomly
+generated instances. The DNNs saved during the training
+process were evaluated on these instances, and the results are
+shown in Fig. 5. Each blue curve represents the mean of total
+tardiness costs on 5 instances, and the 90% conﬁdence interval
+is shown shaded in red. The proposed method can decline and
+converge on instances with different scales, which indicates
+that it has generalization. It should be noted that due to the
+TABLE III
+ABLATION OF FOUR STRATEGIES IN ACTION DECODING
+addition of rule adjustment, the agents only explore within
+a solution space ﬁlled with good schemes, so the decrease
+in the curve is relatively small. This article selects the best-
+performing DNNs from the convergence stage for the next
+comparison experiments.
+C. Ablation Experiment
+1) Ablation on Four Strategies in Action Decoding: To
+demonstrate the effectiveness of four strategies in action
+decoding, 10 MAPPO models and 20 instances were randomly
+generated for ablation experiments. Here X is the proposed
+method, and Y is method X without one strategy. In terms of
+four strategies, the SPX
+Y of each MAPPO model on 20 instances
+is shown in Table III, which is represented by mean/standard
+deviation. TS adjustment, MS adjustment and AS adjustment
+refer to the rule adjustments among three agents. It can
+be observed that each strategy has brought performance
+improvements to the proposed method. The reasons are as
+follows: 1) Sigmoid operation can effectively integrate various
+tardiness-oriented PDRs; 2) some tasks in the task pool are
+put in advance, and their jobs may be being processed on the
+machine. If these tasks are selected, a long-time wait of AGV
+will occur. Rule SEAT can avoid this situation; 3) rule SCTM
+can balance the load of each machine and try to keep each
+machine running for a long time; 4) rule SCTA can enable
+each logistics task to be executed as soon as possible.
+2) Ablation on Reward Function: At the same time, this
+article conducted the ablation experiment on reward function.
+Here X is the proposed reward, and Y is a commonly used
+EWTs difference reward [28], [31], i.e., line 7 in Algorithm 2.
+X adds the part of machine idle time on the basis of Y, i.e.,
+line 8 in Algorithm 2. This article carried out two trainings
+based on X and Y separately. The trained models were tested
+on 30 randomly generated instances, and the results are shown
+in Fig. 6. The proposed method achieves better results in
+83.3% of instances. The number on each instance represents
+the corresponding SPX
+Y. Fig. 6 also shows the box plot of 30
+SPX
+Y, with an average of 5.66%. It can be found that by adding
+machine idle time, the proposed reward can better guide the
+training and learning of agents.
+D. Comparison With Composite PDRs
+PDR is a popular real-time scheduling method. Based on
+previous research, this article selected some common job
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 10 =====
+LI et al.: REAL-TIME SCHEDULING FOR FLEXIBLE JOB SHOP WITH AGVs
+2129
+Fig. 6.
+Ablation of machine idle time in reward function.
+TABLE IV
+COMPARISON WITH COMPOSITE PDRS CONSIDERING
+NEW JOB ARRIVALS
+sorting PDRs, machine selection PDRs and AGV selection
+PDRs, and execute combination to form 10 best-performing
+composite PDRs (Ri, i = 1, . . . , 10) for experiments.
+Here, X is the proposed method, and Y is one composite
+PDR. Based on the three parameters (Jnew, DDTH, U),
+12 sets of instances were generated that consider the new job
+arrivals, and each set contains ﬁve instances. The results are
+shown in Table IV where each number represents the mean
+of the corresponding 5 SPX
+Y. The proposed method can obtain
+better solutions than composite PDR on different instances.
+The performance improvement is at least 14.58%, with most
+exceeding 20%. In summary, the agents can make appropriate
+decisions based on real-time workshop information through
+training, thereby achieving efﬁcient production.
+In order to verify the robustness of the proposed method,
+this article conducted comparison experiments under four
+disturbance events. Fig. 7(a) is presented in six sets of
+parameters (Ag/Jnew), Fig. 7(b) is presented in six sets of
+parameters (JRP/Jnew), and Fig. 7(c) is presented in three sets
+of parameters (Jnew). Each set contains 10 randomly generated
+instances. The comparison results between the proposed method
+and composite PDRs are shown in Fig. 7. In box plots of
+Fig. 7(a), the proposed method is lower than R8 by −0.54% on
+only one instance. In box plots of Fig. 7(b), the proposed method
+can achieve better results on all instances. In Fig. 7(c), fuzzy
+transportation time leads to the fact that a method can obtain
+different solutions on one instance. Therefore, a method runs 5
+Fig. 7.
+Comparison with composite PDRs under various disturbance.
+(a) Robustness comparison under new job arrivals and machine break-
+downs. (b) Robustness comparison under new job arrivals and job reworks.
+(c) Robustness comparison under new job arrivals and fuzzy transportation
+time.
+times on an instance, and the mean is taken as the ﬁnal result.
+Each bar represents the mean of the corresponding 10 SPX
+Y,
+and the three numbers above it represent the mean, standard
+deviation, and median respectively. The mean of all SPX
+Y is much
+greater than 0. In summary, the proposed method can obtain
+better schemes on instances under various disturbance events,
+and the performance improvement is mostly more than 20%.
+This indicates that the proposed method has robustness and can
+ensure stable production through the designed strategy.
+E. Comparison With GP and DRL-Based Methods
+In order to further demonstrate the superiority, this article
+selects the well-known GP [21] and four DRL-based methods
+(Luo et al. [4], Park and Park [27], Li et al. [21], Lei et al. [26])
+for comparison.
+Here, X is deﬁned as the proposed method, and Y is one of
+comparison methods mentioned above. The comparison results
+on 60 instances considering new job arrivals are shown in
+Table V, which is presented in a similar manner to Table IV.
+It can be found that compared with other real-time scheduling
+methods, the proposed method has superiority and can obtain
+better schemes on most instances. The superior proportion
+mostly exceeds 5%. This indicates that the proposed method
+can provide appropriate PDR weight vectors according to the
+real-time workshop state, so as to make reasonable allocation
+of manufacturing resources.
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 11 =====
+2130
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 3, MARCH 2025
+TABLE V
+COMPARISON WITH GP AND DRL CONSIDERING NEW JOB ARRIVALS
+Fig. 8.
+Comparison with GP and DRL under various disturbance events.
+(a) Robustness comparison under new job arrivals and machine breakdowns.
+(b) Robustness comparison under new job arrivals and job reworks. (c)
+Robustness comparison under new job arrivals and fuzzy transportation time.
+Similar to Fig. 7, Fig. 8 shows the comparison results of
+150 instances considering various disturbance events, which
+are presented in the form of SPX
+Y box plots. All methods
+are retrained because four disturbance events are considered.
+In three subgraphs of Fig. 8, the proposed method only
+achieves poor solutions on a few instances compared to
+other methods, with the worst amplitude being near –10%.
+However, the proposed methods can obtain better solutions
+on most instances. The performance improvement for GP
+rules, Luo, Park, and Li is mostly more than 10%, while the
+performance improvement for Lei is mostly more than 5%.
+This proves that the proposed method can implement the
+reasonable reallocation based on the job urgency degree and
+Fig. 9.
+Heatmap of actions on three instances. (a) Task selection agent.
+(b) Machine selection agent. (c) AGV selection agent.
+resource information when disturbance events occur, thereby
+maintaining efﬁcient production.
+F. Behavior Analysis and Discussions
+We tested the trained DNN models on three instances
+(100 jobs, 150 jobs, 200 jobs), and collected the PDR weight
+vectors output by agents. Its heatmap is shown in Fig. 9, where
+the output of task selection agent has been reprocessed by
+Sigmoid operation. It can be found that the machine selection
+agent is more biased to make decisions based on SCTM,
+because rule SCTM can effectively balance the loads of all
+machines and enable each job to start processing as soon as
+possible. The job selection agent and AGV selection agent
+can favor different rules at different moments under PDR
+adjustment, thus achieving reasonable decision-making.
+The reasons for the poor performance of the above real-time
+scheduling methods are as follows.
+1) One PDR is only suitable for solving partial scheduling
+instances, and the quality of solution is not satisfactory.
+2) Although GP overcomes the shortcoming of PDR
+through evolution, it still remains a ﬁxed decision
+logic, which does not map with the constantly changing
+workshop state during the scheduling process.
+3) Due to the rule-based action space, method Luo
+or method Li can only select the job with maxi-
+mum/minimum attribute at each decision point. As a
+result, these methods miss many good solutions and the
+training effect is poor.
+4) Although end-to-end or special action design can explore
+all possible solutions, method Park or method Lei is easy
+to get lost in the huge solution space of DFJSP-AGVs.
+In summary, PDR weighting ensures that the proposed
+method does not miss good solutions, and PDR adjustment
+gives the agents the ability to obtain good solutions through
+directional exploration. Ultimately, the agents can make appro-
+priate decisions based on real-time workshop state through
+training, and effectively deal with various disturbance events.
+VI. CONCLUSION AND FUTURE WORK
+Dynamic scheduling method with timely response capa-
+bility is an important part of future factory. This article
+proposes a MARL-based real-time scheduling method for
+DFJSP-AGVs to minimize the total tardiness cost. First, a
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 12 =====
+LI et al.: REAL-TIME SCHEDULING FOR FLEXIBLE JOB SHOP WITH AGVs
+2131
+real-time scheduling framework is proposed, and a multiagent
+scheduling architecture is designed to realize the task selection,
+machine allocation and AGV allocation. Second, based on the
+PDR weighting and PDR adjustment, the action space and
+action decoding algorithm are proposed for the full exploration
+and improvement of learning efﬁciency. Third, a generic state
+space, a reward function considering machine idle time, and a
+strategy for handling four disturbance events are designed to
+improve performance and enhance robustness.
+Extensive experiments demonstrate that the action decoding
+and reward function are effective, and the proposed method
+is superior to composite PDRs, GP and four DRL methods.
+When various disturbance events occur, the proposed method
+can provide the appropriate resource allocation in time through
+the trained state-action mapping relationship, and ensures the
+stable and efﬁcient operation of workshop.
+However, compared to other methods, the proposed method
+cannot achieve the best solution on all instances. The supe-
+riority and stability of algorithm deserve further exploration.
+Therefore, future research directions are as follows: 1)
+integrate more domain knowledge into the action space decod-
+ing; 2) use state-of-the-art deep learning models; and 3) design
+better reward function based on domain knowledge or inverse
+reinforcement learning.
+REFERENCES
+[1] S. Guo, T.-M. Choi, B. Shen, and S. Jung, “Coordination and enhance-
+ment schemes for quick response mass customization supply chains
+with consumer returns and salvage value considerations,” IEEE Trans.
+Syst., Man, Cybern., Syst., vol. 50, no. 2, pp. 673–685, Feb. 2020,
+doi: 10.1109/TSMC.2017.2766207.
+[2] A. Goli, E. B. Tirkolaee, and N. S. Aydin, “Fuzzy integrated cell
+formation and production scheduling considering automated guided
+vehicles and human factors,” IEEE Trans. Fuzzy Syst., vol. 29, no. 12,
+pp. 3686–3695, Dec. 2021, doi: 10.1109/TFUZZ.2021.3053838.
+[3] Z. Li, H. Sang, Q. Pan, K. Gao, Y. Han, and J. Li, “Dynamic
+AGV scheduling model with special cases in matrix production work-
+shop,” IEEE Trans. Ind. Informat., vol. 19, no. 6, pp. 7762–7770,
+Jun. 2023, doi: 10.1109/TII.2022.3211507.
+[4] S. Luo, L. Zhang, and Y. Fan, “Real-time scheduling for dynamic
+partial-no-wait multiobjective ﬂexible job shop by deep reinforcement
+learning,” IEEE Trans. Autom. Sci. Eng., vol. 19, no. 4, pp. 3020–3038,
+Oct. 2022, doi: 10.1109/TASE.2021.3104716.
+[5] M. Li, M. Li, D. Guo, T. Qu, and G. Q. Huang, “Real-time data-
+driven out-of-order synchronization for production and intralogistics
+in multiresource-constrained assembly systems,” IEEE Trans. Syst.,
+Man, Cybern., Syst., vol. 53, no. 12, pp. 7513–7525, Dec. 2023,
+doi: 10.1109/TSMC.2023.3298927.
+[6] R.
+Liu,
+R.
+Piplani,
+and
+C.
+Toro,
+“Deep
+reinforcement
+learning
+for
+dynamic
+scheduling
+of
+a
+ﬂexible
+job
+shop,”
+Int.
+J.
+Prod.
+Res.,
+vol. 60,
+no. 13,
+pp. 4049–4069,
+Jul.
+2022,
+doi: 10.1080/00207543.2022.2058432.
+[7] Y.
+Yao
+et
+al.,
+“A
+novel
+mathematical
+model
+for
+the
+ﬂexible
+job-shop scheduling problem with limited automated guided vehi-
+cles,” IEEE Trans. Autom. Sci. Eng., early access, Jan. 30, 2024,
+doi: 10.1109/TASE.2024.3356255.
+[8] Z. Pan, D. Lei, and L. Wang, “A bi-population evolutionary algo-
+rithm with feedback for energy-efﬁcient fuzzy ﬂexible job shop
+scheduling,” IEEE Trans. Syst., Man, Cybern., Syst., vol. 52, no. 8,
+pp. 5295–5307, Aug. 2022, doi: 10.1109/TSMC.2021.3120702.
+[9] J. Branke, S. Nguyen, C. W. Pickardt, and M. Zhang, “Automated
+design
+of
+production
+scheduling
+heuristics:
+A
+review,”
+IEEE
+Trans.
+Evol.
+Comput.,
+vol. 20,
+no. 1,
+pp. 110–124,
+Feb.
+2016,
+doi: 10.1109/TEVC.2015.2429314.
+[10] S. Luo, “Dynamic scheduling for ﬂexible job shop with new job
+insertions by deep reinforcement learning,” Appl. Soft Comput., vol. 91,
+Jun. 2020, Art. no. 106208, doi: 10.1016/j.asoc.2020.106208.
+[11] V.
+Mnih
+et
+al.,
+“Human-level
+control
+through
+deep
+reinforce-
+ment learning,” Nature, vol. 518, no. 7540, pp. 529–533, Feb. 2015,
+doi: 10.1038/nature14236.
+[12] C.-L. Liu and T.-H. Huang, “Dynamic job-shop scheduling problems
+using graph neural network and deep reinforcement learning,” IEEE
+Trans. Syst., Man, Cybern., Syst., vol. 53, no. 11, pp. 6836–6848,
+Nov. 2023, doi: 10.1109/TSMC.2023.3287655.
+[13] S.
+M.
+Homayouni
+and
+D.
+B.
+M.
+M.
+Fontes,
+“Production
+and
+transport
+scheduling
+in
+ﬂexible
+job
+shop
+manufacturing
+systems,” J. Glob. Optim., vol. 79, no. 2, pp. 463–502, Feb. 2021,
+doi: 10.1007/s10898-021-00992-6.
+[14] A. Ham, “Transfer-robot task scheduling in ﬂexible job shop,” J.
+Intell.
+Manuf.,
+vol. 31,
+no. 7,
+pp. 1783–1793,
+Oct.
+2020,
+doi: 10.1007/s10845-020-01537-6.
+[15] Q. Zhang, H. Manier, and M.-A. Manier, “A modiﬁed shifting bottleneck
+heuristic and disjunctive graph for job shop scheduling problems
+with transportation constraints,” Int. J. Prod. Res., vol. 52, no. 4,
+pp. 985–1002, Feb. 2014, doi: 10.1080/00207543.2013.828164.
+[16] A. Amirteimoori, E. B. Tirkolaee, V. Simic, and G.-W. Weber, “A
+parallel heuristic for hybrid job shop scheduling problem considering
+conﬂict-free AGV routing,” Swarm Evol. Comput., vol. 79, Jun. 2023,
+Art. no. 101312, doi: 10.1016/j.swevo.2023.101312.
+[17] Y. Yao, C. Wang, X. Li, and L. Gao, “A knowledge-driven hybrid
+algorithm for solving the integrated production and transportation
+scheduling problem in job shop,” IEEE Trans. Intell. Transp. Syst., early
+access, Dec. 17, 2024, doi: 10.1109/TITS.2024.3511998.
+[18] Z. Pan, L. Wang, J. Zheng, J.-F. Chen, and X. Wang, “A learning-
+based
+multipopulation
+evolutionary
+optimization
+for
+ﬂexible
+job
+shop scheduling problem with ﬁnite transportation resources,” IEEE
+Trans. Evol. Comput., vol. 27, no. 6, pp. 1590–1603, Dec. 2023,
+doi: 10.1109/TEVC.2022.3219238.
+[19] Q. Liu, C. Wang, X. Li, and L. Gao, “An improved genetic algo-
+rithm with modiﬁed critical path-based searching for integrated process
+planning and scheduling problem considering automated guided vehicle
+transportation task,” J. Manuf. Syst., vol. 70, pp. 127–136, Oct. 2023,
+doi: 10.1016/j.jmsy.2023.07.004.
+[20] C. Sahin, M. Demirtas, R. Erol, A. Baykaso˘glu, and V. Kaplano˘glu,
+“A multiagent based approach to dynamic scheduling with ﬂexible
+processing capabilities,” J. Intell. Manuf., vol. 28, no. 8, pp. 1827–1845,
+Dec. 2017, doi: 10.1007/s10845-015-1069-x.
+[21] Y. Li, W. Gu, M. Yuan, and Y. Tang, “Real-time data-driven dynamic
+scheduling for ﬂexible job shop with insufﬁcient transportation resources
+using hybrid deep Q network,” Robot. Comput.-Integr. Manuf., vol. 74,
+Apr. 2022, Art. no. 102283, doi: 10.1016/j.rcim.2021.102283.
+[22] Y. Luo, W. Li, W. Yang, and G. Fortino, “A real-time edge scheduling
+and adjustment framework for highly customizable factories,” IEEE
+Trans. Ind. Informat., vol. 17, no. 8, pp. 5625–5634, Aug. 2021,
+doi: 10.1109/TII.2020.3044698.
+[23] L. Cai, W. Li, Y. Luo, and L. He, “Real-time scheduling simulation
+optimisation of job shop in a production-logistics collaborative envi-
+ronment,” Int. J. Prod. Res., vol. 61, no. 5, pp. 1373–1393, Mar. 2023,
+doi: 10.1080/00207543.2021.2023777.
+[24] M. Zhang, L. Wang, F. Qiu, and X. Liu, “Dynamic scheduling for
+ﬂexible job shop with insufﬁcient transportation resources via graph
+neural network and deep reinforcement learning,” Comput. Ind. Eng.,
+vol. 186, Dec. 2023, Art. no. 109718, doi: 10.1016/j.cie.2023.109718.
+[25] C.-L. Liu, C.-J. Tseng, T.-H. Huang, and J.-W. Wang, “Dynamic
+Parallel machine scheduling with deep Q-network,” IEEE Trans. Syst.,
+Man, Cybern., Syst., vol. 53, no. 11, pp. 6792–6804, Nov. 2023,
+doi: 10.1109/TSMC.2023.3289322.
+[26] K. Lei, P. Guo, Y. Wang, J. Zhang, X. Meng, and L. Qian,
+“Large-scale dynamic scheduling for ﬂexible job-shop with random
+arrivals of new jobs by hierarchical reinforcement learning,” IEEE
+Trans. Ind. Informat., vol. 20, no. 1, pp. 1007–1018, Jan. 2024,
+doi: 10.1109/TII.2023.3272661.
+[27] I.-B.
+Park
+and
+J.
+Park,
+“Scalable
+scheduling
+of
+semiconductor
+packaging
+facilities
+using
+deep
+reinforcement
+learning,”
+IEEE
+Trans.
+Cybern.,
+vol. 53,
+no. 6,
+pp. 3518–3531,
+Jun.
+2023,
+doi: 10.1109/TCYB.2021.3128075.
+[28] Y. Gui, D. Tang, H. Zhu, Y. Zhang, and Z. Zhang, “Dynamic
+scheduling for ﬂexible job shop using a deep reinforcement learning
+approach,” Comput. Ind. Eng., vol. 180, Jun. 2023, Art. no. 109255,
+doi: 10.1016/j.cie.2023.109255.
+[29] X. Wang et al., “Dynamic scheduling of tasks in cloud manufacturing
+with multi-agent reinforcement learning,” J. Manuf. Syst., vol. 65,
+pp. 130–145, Oct. 2022, doi: 10.1016/j.jmsy.2022.08.004.
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 
+
+===== PAGE 13 =====
+2132
+IEEE TRANSACTIONS ON SYSTEMS, MAN, AND CYBERNETICS: SYSTEMS, VOL. 55, NO. 3, MARCH 2025
+[30] I.-B. Park, J. Huh, J. Kim, and J. Park, “A reinforcement learning
+approach to robust scheduling of semiconductor manufacturing facil-
+ities,” IEEE Trans. Autom. Sci. Eng., vol. 17, no. 3, pp. 1420–1431,
+Jul. 2020, doi: 10.1109/TASE.2019.2956762.
+[31] Y. Gui, Z. Zhang, D. Tang, H. Zhu, and Y. Zhang, “Collaborative
+dynamic scheduling in a self-organizing manufacturing system using
+multi-agent reinforcement learning,” Adv. Eng. Informat., vol. 62,
+Oct. 2024, Art. no. 102646, doi: 10.1016/j.aei.2024.102646.
+[32] X. Wang, L. Zhang, T. Lin, C. Zhao, K. Wang, and Z. Chen, “Solving job
+scheduling problems in a resource preemption environment with multi-
+agent reinforcement learning,” Robot. Comput.-Integr. Manuf., vol. 77,
+Oct. 2022, Art. no. 102324, doi: 10.1016/j.rcim.2022.102324.
+[33] M. Wang, J. Zhang, P. Zhang, L. Cui, and G. Zhang, “Independent dou-
+ble DQN-based multi-agent reinforcement learning approach for online
+two-stage hybrid ﬂow shop scheduling with batch machines,” J. Manuf.
+Syst., vol. 65, pp. 694–708, Oct. 2022, doi: 10.1016/j.jmsy.2022.11.001.
+[34] X. Zhu, J. Xu, J. Ge, Y. Wang, and Z. Xie, “Multi-task multi-agent
+reinforcement learning for real-time scheduling of a dual-resource ﬂex-
+ible job shop with robots,” Processes, vol. 11, no. 1, p. 267, Jan. 2023,
+doi: 10.3390/pr11010267.
+[35] C. Yu et al., “The surprising effectiveness of PPO in cooperative multi-
+agent games,” in Proc. 36th Int. Conf. Neural Inf. Process. Syst., 2022,
+pp. 1–14.
+[36] S. Wang, W. Chen, J. Hu, S. Hu, and L. Huang, “Noise-regularized
+advantage value for multi-agent reinforcement learning,” Mathematics,
+vol. 10, no. 15, p. 2728, Aug. 2022, doi: 10.3390/math10152728.
+[37] J. Bergstra and Y. Bengio, “Random search for hyper-parameter
+optimization,” J. Mach. Learn. Res., vol. 13, pp. 281–305, Feb. 2012.
+Yuxin Li received the B.S. and M.S. degrees
+in mechanical engineering from the College of
+Mechanical
+and
+Electrical
+Engineering,
+Hohai
+University, Changzhou, China, in 2019 and 2022,
+respectively. He is currently pursuing the Ph.D.
+degree in mechanical engineering with the School
+of Mechanical Science and Engineering, Huazhong
+University of Science and Technology, Wuhan,
+China.
+His current research interests are focused on
+production scheduling, deep reinforcement learning,
+and large language model.
+Qingzheng Wang received the B.S. degree in
+mechanical engineering from Qingdao University,
+Qingdao, China, in 2021. He is currently pursuing
+the M.S. degree in industrial engineering and man-
+agement with the School of Mechanical Science and
+Engineering, Huazhong University of Science and
+Technology, Wuhan, China.
+His current research interests primarily revolve
+around production and logistics integration schedul-
+ing, metaheuristic, and multiobjective algorithms.
+Xinyu Li (Member, IEEE) received the Ph.D.
+degree in industrial engineering from the Huazhong
+University of Science and Technology (HUST),
+Wuhan, China, 2009.
+He is a Professor with the Department
+of
+Industrial and Manufacturing Systems Engineering,
+State Key Laboratory of Intelligent Manufacturing
+Equipment and Technology, School of Mechanical
+Science and Engineering, HUST. He had published
+more than 100 refereed papers. His research interests
+include intelligent algorithm, big data, and machine
+learning etc.
+Prof. Li currently serves as an Associate Editor for IEEE TRANSACTIONS
+ON AUTOMATION SCIENCE AND ENGINEERING and the Expert Systems With
+Applications.
+Liang Gao (Senior Member, IEEE) received the
+Ph.D. degree in mechatronic engineering from the
+Huazhong University of Science and Technology
+(HUST), Wuhan, China, in 2002.
+He is
+a Professor with the Department of
+Industrial and Manufacturing System Engineering,
+State Key Laboratory of Intelligent Manufacturing
+Equipment and Technology, School of Mechanical
+Science and Engineering, HUST. He had published
+more than 400 refereed papers. His research interests
+include operations research and optimization, big
+data, and machine learning.
+Prof. Gao currently serves as the Co-Editor-in-Chief for IET Collaborative
+Intelligent
+Manufacturing,
+and
+an
+Associate
+Editor
+for
+Swarm
+and
+Evolutionary Computation and the Journal of Industrial and Production
+Engineering.
+Ling Fu received the Ph.D. degree in applied
+physics from Stanford University, Stanford, CA,
+USA, in 2010.
+She is the Principal Key Expert Research Scientist
+of Siemens Technology, Alpharetta, GA, USA, and
+she drives the digital twin-based solutions in the
+respective ﬁeld with Siemens Technology and across
+businesses. Since, she joined Siemens in 2010, she
+has taken various technology innovation responsi-
+bilities at the corporate level, including in-house
+research and development activities, new prod-
+uct/solution creation and incubation, open innovation ecosystem engagement,
+and strategic investment.
+Yanbin Yu received the M.S. degree in com-
+puter science from Shanghai Jiao Tong University,
+Shanghai, China, in 2008.
+He is the Head of Research Group, Siemens
+Technology, Beijing, China, where he leads the
+development of digital twin and simulation technol-
+ogy. Prior to this role, he served in various positions
+with Siemens, including the Product Manager,
+the Project Manager, and the Venture Technology
+Manager. He has over ten years of experience in
+open innovation, as well as ﬁve years of experience
+in digital twin technology research. His expertise includes digital twin and
+simulation technology, and enterprize digital transformation and upgrading.
+Wei Zhou received the M.S. degree in industrial
+engineering
+from
+the
+Huazhong
+University
+of
+Science and Technology, Wuhan, China, in 2019.
+He is a Research Scientist with the Production
+Digitalization
+and
+Optimization
+Department,
+Siemens Technology, Beijing, China. His areas of
+research include production system modeling and
+simulation, logistic optimization, digital twin in
+production, and advanced planning and scheduling.
+Authorized licensed use limited to: BEIJING INSTITUTE OF TECHNOLOGY. Downloaded on March 21,2025 at 11:30:30 UTC from IEEE Xplore.  Restrictions apply. 

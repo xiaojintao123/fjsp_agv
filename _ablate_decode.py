@@ -41,6 +41,7 @@ import glob
 import argparse
 
 sys.path.insert(0, '.')
+os.environ.setdefault('MAPPO_STRICT', '1')   # 见 _eval_kit.py 顶部说明
 import numpy as np
 import torch
 
@@ -77,14 +78,15 @@ def verify_equivalence(trials=200):
     bad = []
     for name, flags in CONDITIONS:
         sa.set_ablations(flags)
-        for role, dim in [('task', 7), ('machine', 4), ('agv', 4)]:
+        for role in ('task', 'machine', 'agv'):
+            nw, nf = sa.CAND_W_DIM[role], sa.CAND_FEAT_DIM[role]
             for _ in range(trials):
                 n = int(rng.randint(1, 10))
                 nv = int(rng.randint(1, n + 1))
-                feats = rng.rand(1, n, dim).astype(np.float32)
+                feats = rng.rand(1, n, nf).astype(np.float32)   # PDR 列 + 调整列
                 mask = np.zeros((1, n), np.float32)
                 mask[0, :nv] = 1.0
-                raw = (rng.randn(1, dim) * 3).astype(np.float32)
+                raw = (rng.randn(1, nw) * 3).astype(np.float32)  # 动作 = PDR 权重数
                 logits = tm.candidate_logits(role, torch.from_numpy(raw),
                                              torch.from_numpy(feats),
                                              torch.from_numpy(mask),
@@ -102,18 +104,13 @@ def verify_equivalence(trials=200):
 
 
 def load_agents(model_dir, dims):
-    """装载某个检查点的归一化统计量 + 三个 actor（顺序见 _eval_saved.load_agents）"""
-    ck = torch.load(os.path.join(model_dir, 'state_norm.pth'),
-                    map_location='cpu', weights_only=False)
-    assert ck['dims'] == dims, f'{model_dir}: 模型维度 {ck["dims"]} != 当前 {dims}'
-    sa.load_state_norm(ck['norm'])
-    sa.set_norm_training(False)
-    ags = {}
-    for name, ad in [('task', 7), ('machine', 4), ('agv', 4)]:
-        a = tm.PPOAgent(dims[name], ad, 'cpu', name)
-        a.actor.load_state_dict(torch.load(os.path.join(model_dir, f'{name}_actor.pth'),
-                                          map_location='cpu', weights_only=True))
-        ags[name] = a
+    """装载某个检查点的归一化统计量 + 三个 actor
+
+    委托给 _eval_kit：它按 state_dict 推断网络宽度（strict 检查点是 128-64-64，
+    config.NET_HIDDEN 不可靠），动作维度取 CAND_W_DIM（论文口径 5/3/3）。
+    """
+    from _eval_kit import load_agents as _load
+    ags, _ = _load(model_dir)
     return ags
 
 

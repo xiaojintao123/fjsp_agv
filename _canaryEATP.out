@@ -1,0 +1,39 @@
+=== 口径训练：paper  episodes=15  tag=canaryEATP_softminmax_task_only ===
+  SCORE_AGG                    = softminmax
+  SIGMOID_SCOPE                = task_only
+  TASK_CANDIDATES_READY_ONLY   = False
+  REQUIRE_READY_TASK           = True
+  TASK_RELEASE_MOMENT          = assign
+  BREAKDOWN_STATE              = False
+  SEAT_MODE                    = eatp
+  SOFT_NORM_TAU                = 1.0   (可微归一化：软 Min-Max，τ→0 收敛到式(18) 的硬 Min-Max)
+  扰动事件                         = 关（无扰动口径）
+  ENTROPY_COEF σ               = 0.01   (论文式(21) 的熵项系数；0 时实测会塌缩成固定规则)
+  ALPHA_IDLE α                 = 10.0   (论文 D(8) = 10；奖励里的机器空闲项系数)
+  模型目录 models_canaryEATP_softminmax_task_only   日志目录 logs_canaryEATP_softminmax_task_only
+
+  ep   10/15  TTC近10平均=    22306  最佳=     6496  决策=1392  更新=1  策略熵(task/machine/agv)=0.03/0.26/1.70
+
+留出评估(前4个实例, 确定性): 平均=    16819  [9374, 11036, 25858, 21007]
+
+=== 学到的权重（论文 Fig.9 口径，sigmoid 后；task_only 下机器/AGV 为原值）===
+  task     原始输出均值=[-0.25, 0.2800000011920929, -0.27000001072883606, 0.27000001072883606, -0.46000000834465027, -0.1899999976158142]
+  task     sigmoid后     ={'BEWT': 0.437, 'LWKR': 0.57, 'CR': 0.433, 'EDD': 0.567, 'S/RT': 0.388, 'w_TS': 0.453}
+  task     有效权重(解码用)={'BEWT': 0.437, 'LWKR': 0.57, 'CR': 0.433, 'EDD': 0.567, 'S/RT': 0.388, 'w_TS': 5.0}
+  machine  原始输出均值=[-0.03999999910593033, 0.03999999910593033, 0.07999999821186066, -0.029999999329447746]
+  machine  sigmoid后     ={'SURM': 0.49, 'SDPT': 0.51, 'SCTM': 0.519, 'w_MS': 0.492}
+  machine  有效权重(解码用)={'SURM': -0.042, 'SDPT': 0.041, 'SCTM': 0.075, 'w_MS': 1.0}
+  agv      原始输出均值=[0.11999999731779099, -0.10000000149011612, 0.03999999910593033, -0.05000000074505806]
+  agv      sigmoid后     ={'SPUT': 0.53, 'SCTA': 0.476, 'SCPT': 0.51, 'w_AS': 0.488}
+  agv      有效权重(解码用)={'SPUT': 0.122, 'SCTA': -0.095, 'SCPT': 0.04, 'w_AS': 5.0}
+  task     BEWT=0.44  LWKR=0.57  CR=0.43  EDD=0.57  S/RT=0.39  w_TS=0.45
+  machine  SURM=0.49  SDPT=0.51  SCTM=0.52  w_MS=0.49
+  agv      SPUT=0.53  SCTA=0.48  SCPT=0.51  w_AS=0.49
+
+=== Table III 自检（SCORE_AGG=softminmax, SIGMOID_SCOPE=task_only）: SP^X_Y (%) mean/std ===
+  X TTC = 16819
+  Sigmoid  TTC=    18392   SP=    +7.69% /   14.44
+  TS       TTC=        4   SP=   -99.96% /    0.08
+  MS       TTC=    12320   SP=   -20.17% /   16.65
+  AS       TTC=   747187   SP= +5315.55% / 2409.84
+  [判读] TS/MS/AS 三列若都显著为正，说明 SEAT/SCTM/SCTA 真的在起作用；若仍≈0，说明该策略在训练里被自我关闭（需查口径或奖励）

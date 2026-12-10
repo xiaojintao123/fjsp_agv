@@ -1,0 +1,23 @@
+{
+  "method_version": 8,
+  "criterion": "Implement published method; never select a definition by score proximity",
+  "confirmed_correction": {
+    "source": "Original PDF page 5, Table II, SF5",
+    "requirement": "Mean and standard deviation of CTM for all machine candidates of the selected job",
+    "old": "v7 contained CTM mean only and an extra DPT std",
+    "new": "Replace extra DPT std with CTM std: utilization mean/std, CTM mean/std, DPT mean, fault ratio, EATP, EWT; SF5=8 and machine observation=20"
+  },
+  "preserved": "All v7 simulator, candidate, release, waiting, decoder, reward and training settings",
+  "interpretations": {
+    "machine_fcfs": "Physical arrival FCFS retained; allocation FCFS is also consistent with incomplete published wording",
+    "baseline_candidates": "Full released pool shared with model; ready variants are diagnostics, not author-confirmed definitions",
+    "SEAT": "Smallest EATP preferred as stated in text; printed Eq19 has opposite sign",
+    "EATP": "Literal Eq6 index with physical pickup determined separately",
+    "transport_grid": "Follow supplementary Table S-IV(c): 100/150/200; main Fig7c legend conflicts at 100/200/300",
+    "mean_delivery": "110.5 seconds estimate; exact author generation mean unavailable",
+    "waiting": "Immediate empty trip then wait for actual readiness; waiting occupies execution, later assignments can queue"
+  },
+  "training": {"families":["nominal","transport","breakdown","rework"],"models_per_family":1,"seed":50,"episodes":2000,"fresh_start":true,"resume_v7":false,"validation_every":100,"test_used_for_selection":false},
+  "gates": ["38 tests", "32 preflight episodes", "12 actor/critic pairs actually update", "finite state normalization", "reward identity each episode", "frozen v7 untouched"],
+  "scope": "Four corrected primary models and their R1-R10 evaluations. Other paper experiments are inventoried separately; not claimed complete."
+}

@@ -1,0 +1,9 @@
+=== Table III 动作解码四策略消融 ===
+  检查点 : ['models_P4main_s50', 'models_P4main_s51', 'models_P4main_s52', 'models_P4main_s53', 'models_P4main_s54']
+  实例   : 20 个，从 12 格网格随机抽（seed=7）
+  条件   : X / Sigmoid / TS / MS / AS
+  候选集 : 只含可立即取料（ready）
+  单元格 : SP^X_Y = (TTC_Y - TTC_X)/TTC_X*100 的 mean/std
+
+模型                     X(TTC)         Sigmoid              TS              MS              AS    失效
+------------------------------------------------------------------------------

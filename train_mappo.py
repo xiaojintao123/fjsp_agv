@@ -37,6 +37,47 @@ MAX_DECISIONS = 20000      # 单个 episode 的决策点上限（防死循环）
 MASKNEG = -1e9             # 无效候选的 logit（要有限值：-inf 会让 Categorical 的熵算出 NaN）
 
 
+def prepare_training_episode(agents, episode, max_episodes):
+    """Shared by both training entry points; use the effective paper schedule."""
+    if STRICT:
+        progress = episode / max(max_episodes - 1, 1)
+        lr = float(np.interp(progress, [0.0, 0.5, 1.0], LR_SCHEDULE))
+        for agent in agents.values():
+            agent.set_lr(lr, lr)
+    for agent in agents.values():
+        agent.resample_noise(episode)
+
+
+def compute_gae(rewards, values, dones, gamma=0.99, lam=0.95):
+    rewards, values = np.asarray(rewards), np.asarray(values)
+    advantages, returns = np.zeros_like(rewards, dtype=float), np.zeros_like(rewards, dtype=float)
+    gae, rtg = 0.0, 0.0
+    for i in reversed(range(len(rewards))):
+        keep = 0.0 if dones[i] else 1.0
+        next_value = values[i + 1] if i + 1 < len(values) else 0.0
+        delta = rewards[i] + gamma * keep * next_value - values[i]
+        gae = delta + gamma * lam * keep * gae
+        rtg = rewards[i] + gamma * keep * rtg
+        advantages[i], returns[i] = gae, rtg
+    return advantages, returns
+
+import itertools
+
+# 论文 Table IV 的 12 组评估网格（固定），用于训练内评估，消除“评估继承最后一次
+# 训练 episode 工况”造成的曲线锯齿。最终 Table IV 复算用 _eval_table_iv.py（每格 5 实例）。
+TABLE_IV_GRID = list(itertools.product([100, 150, 200], [1.5, 2.0], [0.9, 0.95]))
+# 训练内评估每格取前 2 个留出实例（控成本；最终用 5 个）
+EVAL_GRID_SEEDS = (EVAL_SEEDS[:2] if len(EVAL_SEEDS) >= 2 else EVAL_SEEDS)
+
+# 高斯动作的标准差：论文 Section IV-F 原文写死 σ=1（"the standard deviation is 1"），
+# 这是**论文原式**而非缺陷 —— 熵为常数只是 σ 固定的必然结果，不影响策略梯度
+# （∇_μ log N(a;μ,σ²) = (a−μ)/σ²，与 argmax 是否翻转无关）。
+# MAPPO_LEARNABLE_STD=1 可改为可学习 σ（消融对照用），默认关闭 = 忠于论文。
+LEARNABLE_STD = os.environ.get('MAPPO_LEARNABLE_STD', '0').lower() not in ('0', 'false', 'no')
+LOGSTD_MIN = float(np.log(0.05))
+LOGSTD_MAX = float(np.log(0.5))
+
+
 # ============ 神经网络 ============
 
 class Actor(nn.Module):
@@ -69,10 +110,17 @@ class Actor(nn.Module):
         layers.append(nn.Linear(prev, action_dim))
         self.net = nn.Sequential(*layers)
         self.register_buffer('std_value', torch.tensor(float(std)))
+        # σ 可学习（论文式(21) 的熵项 σ_ent·S[π] 才有梯度）。夹在 [SIG_MIN,SIG_MAX]
+        # 之间，避免熵奖励把 σ 一路推到上界导致策略退化成纯随机。
+        self.log_std = (nn.Parameter(torch.full((action_dim,), float(np.log(std))))
+                        if LEARNABLE_STD else None)
 
     def forward(self, x):
         mean = self.net(x)
-        std = self.std_value.expand_as(mean)
+        if self.log_std is not None:
+            std = self.log_std.clamp(LOGSTD_MIN, LOGSTD_MAX).exp().expand_as(mean)
+        else:
+            std = self.std_value.expand_as(mean)
         return mean, std
 
 
@@ -143,37 +191,34 @@ def candidate_logits(role, raw, feats, mask, scale):
     scope = sigmoid_scope()          # 惰性读 config.SIGMOID_SCOPE，与 numpy 路径同源
     if ablated('sigmoid'):
         w = raw[:, :k]                                             # [B,K] 恒等映射
-        adj_w = raw[:, k:]                                         # [B,J]
     else:
         # 'task_only'（论文式(16)）：只有任务智能体的 PDR 权重过 sigmoid；
-        # 机器/AGV 的 PDR 权重与三家的调整权重都取 raw 原值。
+        # 机器/AGV 的 PDR 权重取 raw 原值。
         sig_pdr = (scope == 'all') or (scope == 'task_only' and role == 'task')
         w = torch.sigmoid(raw[:, :k]) if sig_pdr else raw[:, :k]
-        adj_w = torch.sigmoid(raw[:, k:]) if scope == 'all' else raw[:, k:]
-    if W_ADJ_FIXED:
-        # 论文补充材料 Section D 第 (7) 条：wTS=5、wMS=1、wAS=5 是固定超参，
-        # 不由网络学习。任务头的第 2 个调整列是本项目自创的 READY（论文 Table II
-        # 无此特征），strict 下置 0 使其完全失效（不改维度，旧检查点仍可加载）。
-        fixed = {'task': (5.0, 0.0), 'machine': (1.0,), 'agv': (5.0,)}[role]
-        adj_w = torch.zeros_like(adj_w)
-        for j, v in enumerate(fixed[:adj_w.shape[1]]):
-            adj_w[:, j] = v
-    normalize = not ablated('nonorm')
+
+    # 调整权重 w_TS/w_MS/w_AS：**论文补充材料 D(7) 的固定超参 5/1/5**，
+    # 不是动作的一维（式(13)(14)(16) 的动作只有 PDR 权重）。这里以常量张量
+    # 参与解码，与 agent.state_action.decode_weights 严格同值。
+    import config as _cfg                     # 惰性读：口径可能在 import 之后才恢复
+    fixed_adj = {'task': 5.0, 'machine': 1.0, 'agv': 5.0}[role]
+    adj_w = torch.full((raw.shape[0], 1), float(fixed_adj),
+                       device=raw.device, dtype=raw.dtype)
     if ablated(ROLE_ABLATION_NAME.get(role, '')):
-        slot = ABLATION_ADJ_SLOT.get(role, 0)
-        if adj_w.shape[1] > slot:
-            adj_w = adj_w.clone()
-            adj_w[:, slot] = 0.0                                   # 该调整策略失效
+        adj_w = torch.zeros_like(adj_w)                          # 该调整策略失效
+    normalize = not ablated('nonorm')
     x = (feats[:, :, :k] * w.unsqueeze(1)).sum(-1)                 # [B,N]
     agg = score_agg()                                              # 惰性读 config.SCORE_AGG
+    norm_mask = ((mask != 0).to(mask.dtype) if getattr(_cfg, 'DECODE_FILTER_ORDER', 'before_priority') == 'after_priority'
+                 else mask)
     if agg == 'minmax':
-        final = masked_minmax(x, mask)
+        final = masked_minmax(x, norm_mask)
     elif agg == 'softminmax':
         # 先除 Σ|w| 化到尺度不变的"加权平均"再软 Min-Max（与 numpy 路径
         # agent.state_action.soft_minmax_input 同式）。不除的话"所有权重一起缩小"
         # 会把 x→0、y→常数（均匀分布）且梯度归零 —— 实测 650 episode 训死在那里。
         final = masked_soft_minmax(
-            x / w.sum(-1, keepdim=True).abs().clamp(min=1e-6), mask, soft_norm_tau())
+            x / w.sum(-1, keepdim=True).abs().clamp(min=1e-6), norm_mask, soft_norm_tau())
     elif normalize:
         # |Σw|：权重全为 sigmoid 时与原来一致；raw 权重可能为负（见 decode_weights）
         final = x / w.sum(-1, keepdim=True).abs().clamp(min=1e-6)
@@ -200,14 +245,21 @@ class Critic(nn.Module):
         return self.net(x)
 
 
-# ============ 奖励归一化（近似论文的 PopArt）============
+# ============ PopArt（论文 Algorithm 3 line 23-24）============
 
 class RunningMeanStd:
-    """滑动均值/方差，用于把奖励缩放到 O(1) 量级
+    """滑动均值/方差（PopArt 的统计部分）
 
-    论文 Algorithm 3 line 23-24 用 PopArt 同时对 GAE 优势和 reward-to-go 做归一化。
-    这里用"奖励除以滑动标准差"的等价简化版：critic 学的是归一化尺度下的价值，
-    优势估计的信噪比才不会随问题规模漂移。
+    论文 Algorithm 3 line 23-24 原文：
+        "Compute advantage estimate A via GAE using PopArt"
+        "Compute reward-to-go R on τ and normalize with PopArt"
+
+    PopArt = 自适应输出层归一化：critic 始终在**归一化尺度**下预测，
+    统计量（μ/σ）更新后，把输出层权重与偏置按 μ/σ 重新缩放，
+    从而"改变归一化尺度"不会破坏已有函数逼近。
+
+    完整的 PopArt 需要三部分：① 目标归一化 ② 输出层重缩放 ③ 统计更新。
+    这里实现全部三部分（见 PopArtNormalizer），本类只负责统计。
     """
 
     def __init__(self):
@@ -226,6 +278,63 @@ class RunningMeanStd:
         self.mean = self.mean + delta * b / tot
         self.var = (self.var * self.count + bv * b + delta ** 2 * self.count * b / tot) / tot
         self.count = tot
+
+    @property
+    def std(self):
+        return float(np.sqrt(max(self.var, 1e-8)))
+
+
+class PopArtNormalizer:
+    """论文的 PopArt 归一化（对 GAE 优势与 reward-to-go 同时生效）
+
+    用法：
+        norm = PopArtNormalizer()
+        # 采样一批**未归一化**的 reward-to-go：
+        norm.update_returns(R)          # 更新 μ/σ，并重缩放 critic 输出层
+        R_n, A_n = norm.normalize(R, A) # 得到归一化尺度下的 return / advantage
+
+    与"简单地把奖励除以滑动标准差"的区别（这是论文与常见实现的关键差异）：
+      ① 归一化对象是 **reward-to-go**（不是逐步奖励），优势由 GAE 在**原始尺度**
+         上算出后再一并归一化 —— 论文的顺序是 line 23 算 A（GAE），line 24 归一化 R；
+      ② 统计量变化时 **critic 输出层被重新缩放**（w ← w/σ, b ← (b−μ)/σ），
+         所以归一化尺度改变不会让 critic 突然失效 —— 这在 TTC 量级随
+         Jnew 从 100 变到 200 时尤其重要（我们的 reward 量级随实例规模漂移）。
+    """
+
+    def __init__(self, eps=1e-5):
+        self.rms = RunningMeanStd()
+        self.eps = eps
+
+    # --- critic 输出层的重缩放（PopArt 的核心）---
+    @staticmethod
+    def rescale_output(linear, old_mu, old_std, new_mu, new_std):
+        """把 critic 末层从"旧归一化尺度"映射到"新归一化尺度"
+
+        旧尺度：v = w·h + b  表示归一化价值 (真实值 − old_mu)/old_std
+        新尺度需要 v' = (真实值 − new_mu)/new_std
+        代入真实值 = w·h·old_std + b·old_std + old_mu
+        => v' = w·(old_std/new_std)·h + (b·old_std + old_mu − new_mu)/new_std
+        """
+        import torch
+        with torch.no_grad():
+            w = linear.weight
+            b = linear.bias
+            ratio = (old_std / max(new_std, 1e-8))
+            w.mul_(ratio)
+            if b is not None:
+                b.mul_(old_std / max(new_std, 1e-8)).add_(
+                    (old_mu - new_mu) / max(new_std, 1e-8))
+
+    def update_stats(self, x):
+        """用新的 reward-to-go 样本更新 μ/σ，并返回 (old_mu, old_std, new_mu, new_std)"""
+        old_mu, old_std = self.rms.mean, self.rms.std
+        self.rms.update(x)
+        return old_mu, old_std, self.rms.mean, self.rms.std
+
+    def normalize(self, returns, advantages):
+        """把 return/advantage 转到归一化尺度"""
+        mu, sd = self.rms.mean, self.rms.std
+        return (returns - mu) / max(sd, 1e-8), advantages / max(sd, 1e-8)
 
 
 # ============ 经验存储 ============
@@ -253,9 +362,11 @@ class RolloutBuffer:
         self.act_idx = []
         self.cands = []
         self.cand_masks = []
+        self.critic_states = []
+        self.policy_masks = []
 
     def add(self, state, action, log_prob, reward, value, done,
-            act_idx=None, cand=None, cand_mask=None):
+            act_idx=None, cand=None, cand_mask=None, critic_state=None, policy_mask=1.0):
         self.states.append(state)
         self.actions.append(action)
         self.log_probs.append(log_prob)
@@ -266,6 +377,9 @@ class RolloutBuffer:
         self.cands.append(None if cand is None else np.asarray(cand, dtype=np.float32))
         self.cand_masks.append(None if cand_mask is None
                               else np.asarray(cand_mask, dtype=np.float32))
+        self.critic_states.append(np.asarray(state if critic_state is None else critic_state,
+                                            dtype=np.float32))
+        self.policy_masks.append(float(policy_mask))
 
     def extend(self, other):
         self.states.extend(other.states)
@@ -277,6 +391,8 @@ class RolloutBuffer:
         self.act_idx.extend(other.act_idx)
         self.cands.extend(other.cands)
         self.cand_masks.extend(other.cand_masks)
+        self.critic_states.extend(other.critic_states)
+        self.policy_masks.extend(other.policy_masks)
 
     def clear(self):
         self.states.clear()
@@ -288,6 +404,8 @@ class RolloutBuffer:
         self.act_idx.clear()
         self.cands.clear()
         self.cand_masks.clear()
+        self.critic_states.clear()
+        self.policy_masks.clear()
 
     def __len__(self):
         return len(self.rewards)
@@ -296,7 +414,7 @@ class RolloutBuffer:
 # ============ PPO智能体 ============
 
 class PPOAgent:
-    def __init__(self, state_dim, action_dim, device='cpu', name='agent'):
+    def __init__(self, state_dim, action_dim, device='cpu', name='agent', critic_state_dim=27):
         self.device = device
         self.name = name                      # 'task' / 'machine' / 'agv'，决定候选特征怎么读
         self.actor = Actor(state_dim, action_dim, hidden=NET_HIDDEN,
@@ -307,7 +425,8 @@ class PPOAgent:
         # 噪声只进 critic，不进 actor —— 这是"noise-regularized advantage value"
         # 的做法，用来抑制优势函数过拟合。
         self.noise_len = int(NOISE_LEN)
-        self.critic = Critic(state_dim + self.noise_len,
+        self.critic_state_dim = critic_state_dim
+        self.critic = Critic(critic_state_dim + self.noise_len,
                              hidden=NET_HIDDEN).to(device)
         self.noise = np.zeros(self.noise_len, dtype=np.float32)
         self.opt_actor = optim.Adam(self.actor.parameters(), lr=LR_ACTOR)
@@ -323,6 +442,7 @@ class PPOAgent:
         if self.action_dist == 'categorical' and self.name not in CAND_FEAT_DIM:
             raise ValueError(f'未知角色 {self.name}，无法构造候选上的 Categorical 策略')
         self.rew_rms = RunningMeanStd()
+        self.popart = PopArtNormalizer()      # 论文 Algorithm 3 line 23-24
 
     # ---------- 论文式(24) 的 critic 噪声向量 / 学习率调度 ----------
 
@@ -373,7 +493,7 @@ class PPOAgent:
                 m = m.unsqueeze(0)
         return f, m
 
-    def act(self, state, feats, deterministic=False, mask=None):
+    def act(self, state, feats, deterministic=False, mask=None, critic_state=None):
         """在**离散候选**上执行一次决策
 
         返回 (raw_weights, chosen_idx, log_prob, value)：
@@ -385,7 +505,15 @@ class PPOAgent:
         state_t = torch.FloatTensor(state).unsqueeze(0).to(self.device)
         with torch.no_grad():
             mean, std = self.actor(state_t)
-            value = self.critic(self._critic_in(state_t))
+            cs = np.asarray(state if critic_state is None else critic_state, dtype=np.float32)
+            if cs.size != self.critic_state_dim:
+                # Legacy evaluation callers need only the actor output.
+                if not deterministic:
+                    raise ValueError('Training requires SF1-SF4 critic observation')
+                cs = np.zeros(self.critic_state_dim, dtype=np.float32)
+            value = self.critic(self._critic_in(torch.as_tensor(cs, device=self.device).unsqueeze(0)))
+            if POPART_ENABLED:
+                value = value * self.popart.rms.std + self.popart.rms.mean
             f, mask = self._feats_tensor(feats, mask)
 
             if self.action_dist == 'categorical':
@@ -414,6 +542,14 @@ class PPOAgent:
         return (raw_used.squeeze(0).cpu().numpy(), chosen,
                 float(log_prob.item()), float(value.item()))
 
+    def value_only(self, critic_state):
+        """Value for a joint transition whose machine action is delta_0."""
+        with torch.no_grad():
+            cs=torch.as_tensor(critic_state,dtype=torch.float32,device=self.device).unsqueeze(0)
+            value=self.critic(self._critic_in(cs))
+            if POPART_ENABLED:value=value*self.popart.rms.std+self.popart.rms.mean
+        return float(value.item())
+
     def get_action(self, state, deterministic=False):
         """旧接口：只返回权重（高斯模式），不涉及候选。
 
@@ -422,7 +558,11 @@ class PPOAgent:
         state_t = torch.FloatTensor(state).unsqueeze(0).to(self.device)
         with torch.no_grad():
             mean, std = self.actor(state_t)
-            value = self.critic(self._critic_in(state_t))
+            cs = state_t if state_t.shape[-1] == self.critic_state_dim else torch.zeros(
+                (1, self.critic_state_dim), device=self.device)
+            value = self.critic(self._critic_in(cs))
+            if POPART_ENABLED:
+                value = value * self.popart.rms.std + self.popart.rms.mean
             if deterministic:
                 action = mean
                 log_prob = torch.zeros(1, device=self.device)
@@ -436,13 +576,8 @@ class PPOAgent:
         if len(buffer) == 0:
             return {}
 
-        # --- 奖励归一化（近似 PopArt）---
+        # --- 优势估计（论文 Algorithm 3 line 23：在**原始尺度**上做 GAE）---
         rewards = np.array(buffer.rewards, dtype=np.float64)
-        self.rew_rms.update(rewards)
-        scale = float(np.sqrt(self.rew_rms.var) + 1e-8)
-        rewards = rewards / scale
-
-        # --- 优势估计 ---
         values_arr = np.array(buffer.values, dtype=np.float64)
         returns = np.zeros_like(rewards)
         advantages = np.zeros_like(rewards)
@@ -465,20 +600,40 @@ class PPOAgent:
             returns = G.copy()
             advantages = G - values_arr
         else:
-            gae = 0.0
-            for i in reversed(range(len(rewards))):
-                if i == len(rewards) - 1 or buffer.dones[i]:
-                    next_value = 0.0
-                else:
-                    next_value = values_arr[i + 1]
-                delta = rewards[i] + self.gamma * next_value - values_arr[i]
-                gae = delta + self.gamma * self.gae_lambda * gae
-                returns[i] = gae + values_arr[i]
-                advantages[i] = gae
+            advantages, returns = compute_gae(rewards, values_arr, buffer.dones,
+                                              self.gamma, self.gae_lambda)
+
+        # --- PopArt 归一化（论文 Algorithm 3 line 24）---
+        # 顺序严格按论文：line 23 先在**原始尺度**上用 GAE 算优势 A，
+        # line 24 再用 PopArt 归一化 reward-to-go R（PopArt 同时把 A 归一化）。
+        # 统计量更新后要**重缩放 critic 输出层**，否则归一化尺度一变，
+        # critic 的函数逼近就失效了（我们的 reward 量级随 Jnew 从 100 到 200
+        # 漂移近一倍，这一步是必需的）。
+        old_mu, old_std, new_mu, new_std = self.popart.update_stats(returns)
+        if POPART_ENABLED:
+            out_layer = getattr(self.critic, 'net', None)
+            last = out_layer[-1] if out_layer is not None and len(out_layer) else None
+            if isinstance(last, torch.nn.Linear):
+                PopArtNormalizer.rescale_output(
+                    last, old_mu, old_std, new_mu, new_std)
+            returns, advantages = self.popart.normalize(returns, advantages)
+            scale = float(new_std)
+        else:
+            # 回退：只做优势标准化（旧的近似口径）
+            self.rew_rms.update(returns)
+            scale = float(np.sqrt(self.rew_rms.var) + 1e-8)
+            returns = returns / scale
+            advantages = advantages / scale
 
         states = torch.FloatTensor(np.array(buffer.states)).to(self.device)
         old_log_probs = torch.FloatTensor(np.array(buffer.log_probs)).to(self.device)
         old_values = torch.FloatTensor(values_arr).to(self.device)
+        if POPART_ENABLED:
+            old_values = (old_values - new_mu) / max(new_std, 1e-8)
+        else:
+            old_values = old_values / scale
+        critic_states = torch.FloatTensor(np.array(buffer.critic_states)).to(self.device)
+        policy_masks = torch.FloatTensor(buffer.policy_masks).to(self.device)
         returns_t = torch.FloatTensor(returns).to(self.device)
         adv_t = torch.FloatTensor(advantages).to(self.device)
         if len(adv_t) > 1:
@@ -507,7 +662,7 @@ class PPOAgent:
                     mask_np[i, :n] = 1.0
                 else:
                     n_m = min(len(m), max_n)
-                    mask_np[i, :n_m] = (np.asarray(m, dtype=np.float32).ravel()[:n_m] > 0)
+                    mask_np[i, :n_m] = np.asarray(m, dtype=np.float32).ravel()[:n_m]
             feats_t = torch.from_numpy(feats_np).to(self.device)
             mask_t = torch.from_numpy(mask_np).to(self.device)
             act_idx = torch.LongTensor(np.array(buffer.act_idx, dtype=np.int64)).to(self.device)
@@ -544,15 +699,16 @@ class PPOAgent:
                 ratio = torch.exp(log_probs - mb_old_lp)
                 surr1 = ratio * mb_adv
                 surr2 = torch.clamp(ratio, 1 - self.clip_eps, 1 + self.clip_eps) * mb_adv
-                actor_loss = -torch.min(surr1, surr2).mean() - self.entropy_coef * entropy
+                pm = policy_masks[mb]
+                actor_loss = -(torch.min(surr1, surr2) * pm).sum() / pm.sum().clamp_min(1) - self.entropy_coef * entropy
 
-                v = self.critic(self._critic_in(mb_states)).squeeze(-1)
+                v = self.critic(critic_states[mb]).squeeze(-1)
                 # 论文式(23)：Huber loss + 价值裁剪
                 v_clipped = mb_old_v + torch.clamp(v - mb_old_v, -self.clip_eps, self.clip_eps)
                 critic_loss = torch.max(
-                    nn.functional.smooth_l1_loss(v, mb_returns),
-                    nn.functional.smooth_l1_loss(v_clipped, mb_returns),
-                )
+                    nn.functional.smooth_l1_loss(v, mb_returns, reduction='none'),
+                    nn.functional.smooth_l1_loss(v_clipped, mb_returns, reduction='none'),
+                ).mean()
 
                 self.opt_actor.zero_grad()
                 actor_loss.backward()
@@ -648,14 +804,28 @@ def estimated_completion(env, job):
     return finish
 
 
+def _job_rt_eq5(env, job):
+    """论文式(5) RTP_g = Σ(TPT−FTPT) + Σ(TDLT−FTDLT)
+
+    即"剩余加工 + 剩余运输"：剩余加工用 job.remaining_processing_time，
+    剩余运输按还需几段物流任务（工序 cur..N-1 各一段 + 成品运输一段）× TLT。
+    刻意**不含**机器排队等待——那属于 estimated_completion 的前瞻口径，
+    会让 EWT 提前"看到"拥堵，与论文 Algorithm 2 的 RT 定义不一致。
+    """
+    if job.completed:
+        return 0.0
+    return env.remaining_processing(job) + env.remaining_delivery(job)
+
+
 def compute_ewt(env):
-    """Σ EWT_i(t)：已完成工件用实际完工时间，未完成用前瞻估计完工时间"""
+    """Σ EWT_i(t)：论文 Algorithm 2 — 已完成用 C_i，未完成用 t + RT_i（式(5)）"""
     total = 0.0
     for job in env.jobs:
         if job.completed:
-            ewt = max(0, job.completion_time - job.due_date) * job.weight
+            ewt = max(0.0, job.completion_time - job.due_date) * job.weight
         else:
-            ewt = max(0, estimated_completion(env, job) - job.due_date) * job.weight
+            ewt = max(0.0, env.current_time + _job_rt_eq5(env, job) - job.due_date) \
+                * job.weight
         total += ewt
     return total
 
@@ -684,110 +854,77 @@ def compute_reward(env, prev_ewt, prev_idle):
 
 def collect_episode(task_agent, machine_agent, agv_agent, seed=0, training=True,
                     collect=True):
+    """One transition per joint decision, including all execution until t+1."""
     env = ShopEnv(seed=seed)
     env.reset()
-
-    task_buffer = RolloutBuffer()
-    machine_buffer = RolloutBuffer()
-    agv_buffer = RolloutBuffer()
-
-    prev_ewt = compute_ewt(env)
+    buffers = {k: RolloutBuffer() for k in ('task', 'machine', 'agv')}
+    prev_ewt = initial_ewt = compute_ewt(env)
     prev_idle = env.cum_machine_idle_time
-
     decisions = 0
-    stall = 0
     raw_rewards = []
-    weights = {'task': [], 'machine': [], 'agv': []}
-
+    weights = {k: [] for k in buffers}
+    env.step()
     while not env.done and decisions < MAX_DECISIONS:
-        t_before = env.current_time
-        env.step()                     # 只推进时间，不做任何分配
-
-        if env.done:
-            break
-
         if not env._is_decision_point() or not env.task_pool:
-            if t_before == env.current_time:
-                stall += 1
-                if stall > 200:
-                    break
-            continue
-        stall = 0
-
-        # 全局状态只在每个决策点算一次，三个智能体共用
+            break  # A nonterminal state with no future event is a simulation failure.
         gs = get_global_state(env)
-
-        # === 1. 任务选择智能体（候选 = 任务池里的每个任务，按有效性掩码过滤）===
         task_state = build_task_state(env, gs)
-        task_cand = task_candidate_features(env)
-        task_mask = task_candidate_mask(env)      # 论文口径：只保留可立即取料的任务
-        task_w, task_idx, task_lp, task_v = task_agent.act(
-            task_state, task_cand, deterministic=not training, mask=task_mask)
-        weights['task'].append(np.asarray(task_w))
-        if task_idx >= len(env.task_pool):
-            task_idx = 0
-        task = env.task_pool[task_idx]
-
-        # === 2. 机器选择智能体（候选 = 同类型机器）===
-        machine_state = machine_cand = None
-        machine_w = machine_lp = machine_v = None
-        machine_idx = None
+        critic_state = task_state.copy()  # Eq. (24): same SF1-SF4 for all critics.
+        tc = task_candidate_features(env)
+        mask = task_candidate_mask(env)
+        tw, ti, tlp, tv = task_agent.act(task_state, tc, deterministic=not training,
+                                        mask=mask, critic_state=critic_state)
+        task = env.task_pool[ti]
+        ms = build_machine_state(env, task, gs)
         machine_id = None
-        if task['type'] == 'to_machine':
-            mids, machine_cand = machine_candidate_features(env, task)
-            if mids is None:            # 该类型机器全不可用时的兜底，避免任务丢失
-                cands = [m.machine_id for m in env.machines
-                         if m.machine_type == task['machine_type']]
-                machine_id = cands[0] if cands else None
-            else:
-                machine_state = build_machine_state(env, task, gs)
-                machine_w, machine_idx, machine_lp, machine_v = machine_agent.act(
-                    machine_state, machine_cand, deterministic=not training)
-                weights['machine'].append(np.asarray(machine_w))
-                machine_id = mids[machine_idx]
-
-        # === 3. AGV选择智能体（候选 = 空闲AGV）===
-        agv_state = build_agv_state(env, task, gs)
-        agv_cand_ids, agv_cand = agv_candidate_features(env, task)
-        agv_w, agv_idx, agv_lp, agv_v = agv_agent.act(
-            agv_state, agv_cand, deterministic=not training)
-        weights['agv'].append(np.asarray(agv_w))
-        agv_id = agv_cand_ids[agv_idx]
-
-        # 执行动作
-        env.step((task_idx, machine_id, agv_id))
+        machine_active = task['type'] == 'to_machine'
+        if machine_active:
+            mids, mc = machine_candidate_features(env, task)
+            if mids is None:
+                raise RuntimeError('Selected task has no available machine')
+        else:
+            mc = np.zeros((1, CAND_FEAT_DIM['machine']), dtype=np.float32)
+        machine_mask = (np.asarray([1. if env.machine_available(mid) else
+                                   (-1. if getattr(env.cfg, 'DECODE_FILTER_ORDER', 'before_priority') == 'after_priority' else 0.)
+                                   for mid in mids], dtype=np.float32)
+                        if machine_active else None)
+        if machine_active:
+            mw, mi, mlp, mv = machine_agent.act(ms, mc, deterministic=not training,
+                                               critic_state=critic_state, mask=machine_mask)
+        else:
+            mw=np.zeros(CAND_W_DIM['machine'],dtype=np.float32);mi=0;mlp=0.0
+            mv=machine_agent.value_only(critic_state)
+        if machine_active:
+            machine_id = mids[mi]
+        avs = build_agv_state(env, task, gs, machine_id=machine_id)
+        aids, ac = agv_candidate_features(env, task)
+        aw, ai, alp, av = agv_agent.act(avs, ac, deterministic=not training,
+                                       critic_state=critic_state)
+        env.step((ti, machine_id, aids[ai]))
+        env.step()  # Observe execution, including the last delivery to finished goods.
         decisions += 1
-
-        # 三智能体共享奖励（论文 Algorithm 2）
         reward, prev_ewt, prev_idle = compute_reward(env, prev_ewt, prev_idle)
         raw_rewards.append(reward)
-        done = env.done
-
-        if collect:
-            task_buffer.add(task_state, task_w, task_lp, reward, task_v, done,
-                            act_idx=task_idx, cand=task_cand, cand_mask=task_mask)
-            if task['type'] == 'to_machine' and machine_state is not None:
-                machine_buffer.add(machine_state, machine_w, machine_lp, reward,
-                                   machine_v, done, act_idx=machine_idx,
-                                   cand=machine_cand)
-            agv_buffer.add(agv_state, agv_w, agv_lp, reward, agv_v, done,
-                           act_idx=agv_idx, cand=agv_cand)
-
-    # 必须用 finalize()：episode 若因决策上限/防死循环保护提前结束，
-    # total_tardiness_cost 会停在初始 0（看起来像零拖期的完美解，SP 还会算出 inf）
+        rows = {'task': (task_agent, task_state, tw, tlp, tv, ti, tc, mask, 1.0),
+                'machine': (machine_agent, ms, mw, mlp, mv, mi, mc, machine_mask, float(machine_active)),
+                'agv': (agv_agent, avs, aw, alp, av, ai, ac, None, 1.0)}
+        for role, (agent, obs, action, lp, val, idx, cand, cmask, active) in rows.items():
+            weights[role].append(np.asarray(action))
+            if collect:
+                cs = np.concatenate([critic_state, agent.noise.copy()])
+                buffers[role].add(obs, action, lp, reward, val, env.done,
+                                  act_idx=idx, cand=cand, cand_mask=cmask,
+                                  critic_state=cs, policy_mask=active)
     ttc = env.finalize()
     done, n_done, n_jobs = env.completion_stats()
-    info = {
-        'ttc': ttc,
-        'decisions': decisions,
-        'makespan': env.current_time,
-        'done': done,
-        'completed_jobs': n_done,
-        'n_jobs': n_jobs,
-        'reward_mean': float(np.mean(raw_rewards)) if raw_rewards else 0.0,
-        'weights': weights,
-    }
-    return ttc, decisions, task_buffer, machine_buffer, agv_buffer, info
+    info = {'ttc': ttc, 'decisions': decisions, 'makespan': env.current_time,
+            'done': done, 'completed_jobs': n_done, 'n_jobs': n_jobs,
+            'reward_mean': float(np.mean(raw_rewards)) if raw_rewards else 0.0,
+            'reward_total': float(sum(raw_rewards)),
+            'reward_expected': initial_ewt - compute_ewt(env)
+                               - ALPHA_IDLE * env.cum_machine_idle_time / len(env.machines),
+            'weights': weights}
+    return ttc, decisions, buffers['task'], buffers['machine'], buffers['agv'], info
 
 
 def policy_weight_report(agents, seeds, names=None):
@@ -795,7 +932,7 @@ def policy_weight_report(agents, seeds, names=None):
 
     输出已做 sigmoid，可以直接看每个智能体偏向哪条规则。
     """
-    task_names = ['BEWT', 'LWKR', 'CR', 'EDD', 'S/RT', 'w_TS', 'w_READY']
+    task_names = ['BEWT', 'LWKR', 'CR', 'EDD', 'S/RT', 'w_TS']
     machine_names = ['SURM', 'SDPT', 'SCTM', 'w_MS']
     agv_names = ['SPUT', 'SCTA', 'SCPT', 'w_AS']
     acc = {'task': [], 'machine': [], 'agv': []}
@@ -816,6 +953,16 @@ def policy_weight_report(agents, seeds, names=None):
         out[k] = {n: float(s) for n, s in zip(label, sig)}
         print(f'  {k:8s} 原始输出均值={np.round(m, 2).tolist()}')
         print(f'  {k:8s} sigmoid后     ={ {n: round(float(s),3) for n, s in zip(label, sig)} }')
+        # 上面一行对 machine/AGV 是无意义的：task_only 口径下它们的 PDR 权重是 raw
+        # （非 sigmoid），w_adj 还可能是 softplus(raw+b)。这里按**解码真正用的**权重
+        # 再打一行，避免把"raw 差异被 sigmoid 压平"误读成"权重等权"。
+        try:
+            from agent.state_action import decode_weights
+            w_pdr, w_adj, _ = decode_weights(m, CAND_PDR_K[k], role=k)
+            eff = np.concatenate([np.ravel(w_pdr), np.ravel(w_adj)])
+            print(f'  {k:8s} 有效权重(解码用)={ {n: round(float(s),3) for n, s in zip(label, eff)} }')
+        except Exception:
+            pass
     return out
 
 
@@ -834,12 +981,57 @@ def evaluate_policy(task_agent, machine_agent, agv_agent, seeds, verbose=False):
     return ttcs
 
 
+def evaluate_policy_grid(task_agent, machine_agent, agv_agent, grid, seeds):
+    """在固定 12 格 (Jnew,DDTH,U) 网格上评估确定性策略。
+
+    训练内评估此前直接 evaluate_policy(EVAL_SEEDS)，而 ShopEnv 的工况来自全局
+    config（由训练循环每个 episode 用 STRATIFY_GRID[ep%12] 改写），于是评估继承
+    “最后一次训练 episode 的工况”→ 每次评估跑的工况随轮转变，曲线呈锯齿。这里
+    显式逐格 apply_disturbance 固定工况，使评估曲线平滑、best 选择公平。
+    返回 (平均TTC, 每格平均TTC列表)。
+    """
+    set_norm_training(False)
+    per_cell = []
+    all_t = []
+    for (J, D, U) in grid:
+        apply_disturbance(jnew=J, ddth=D, utilization=U,
+                          breakdown=False, rework=False, transport=False)
+        cell = []
+        for sd in seeds:
+            ttc, *_ = collect_episode(task_agent, machine_agent, agv_agent,
+                                      seed=sd, training=False, collect=False)
+            cell.append(ttc)
+        per_cell.append(float(np.mean(cell)))
+        all_t.extend(cell)
+    return float(np.mean(all_t)), per_cell
+
+
+def evaluate_pdr_grid(policy, grid, seeds):
+    """在固定网格上评估一条规则基线（与 evaluate_policy_grid 同协议）。"""
+    set_norm_training(False)
+    all_t = []
+    for (J, D, U) in grid:
+        apply_disturbance(jnew=J, ddth=D, utilization=U,
+                          breakdown=False, rework=False, transport=False)
+        for sd in seeds:
+            env = ShopEnv(seed=sd)
+            all_t.append(env.run_episode(policy.get_action))
+    return float(np.mean(all_t))
+
+
 def _run_rule_policy(policy, seeds):
-    """用一条固定规则（走 decode_* 动作空间）在给定实例上跑一遍"""
+    """用一条固定规则（走 decode_* 动作空间）在给定实例上跑一遍
+
+    基线口径与模型口径解耦（见 composite_pdr.pure_rule_caliber）：否则在
+    `SIGMOID_SCOPE=task_only` 的模型上评估时，基线的 ADJ_OFF(-12) 会原样
+    参与打分，把 R1~R10 打成 75 万量级（SP +7228% 的来源）。
+    """
+    from composite_pdr import pure_rule_caliber
     ttcs = []
-    for sd in seeds:
-        env = ShopEnv(seed=sd)
-        ttcs.append(env.run_episode(policy.get_action))
+    with pure_rule_caliber():
+        for sd in seeds:
+            env = ShopEnv(seed=sd)
+            ttcs.append(env.run_episode(policy.get_action))
     return ttcs
 
 
@@ -992,24 +1184,16 @@ def train(max_episodes=None):
     best_eval = float('inf')
     updates = 0
     last_losses = {}
+    from paper_v5_protocol import ProblemCycle,configure as configure_problem
+    problem_cycle=ProblemCycle('nominal',TRAIN_SEED)
 
     for episode in range(max_episodes):
-        # 论文补充材料 Section D：
-        #   (2) 学习率线性递减 5e-5 -> 2.5e-5 -> 1e-5（三点，按进度分段插值）
-        #   (5) 每 100 集重抽一次 critic 的噪声向量（式(24)）
-        if STRICT:
-            prog = episode / max(max_episodes - 1, 1)
-            lr_a, lr_b, lr_c = LR_SCHEDULE
-            lr = (lr_a + (lr_b - lr_a) * (prog / 0.5) if prog < 0.5
-                  else lr_b + (lr_c - lr_b) * ((prog - 0.5) / 0.5))
-            for ag in agents.values():
-                ag.set_lr(lr, lr)
-        for ag in agents.values():
-            ag.resample_noise(episode)
+        configure_problem('nominal',problem_cycle.case)
+        prepare_training_episode(agents, episode, max_episodes)
 
         set_norm_training(True)      # 滚动更新状态 Z-Score 统计量
         ttc, n_dec, tb, mb, ab, info = collect_episode(
-            task_agent, machine_agent, agv_agent, seed=episode, training=True)
+            task_agent, machine_agent, agv_agent, seed=problem_cycle.problem_seed, training=True)
 
         buffers['task'].extend(tb)
         buffers['machine'].extend(mb)
@@ -1021,6 +1205,7 @@ def train(max_episodes=None):
                 last_losses[k] = ag.update(buffers[k])
                 buffers[k].clear()
             updates += 1
+            problem_cycle.after_update()
 
         recent.append(ttc)
         if len(recent) > 20:
@@ -1034,16 +1219,16 @@ def train(max_episodes=None):
                   f'更新={updates:4d} | 奖励均值={info["reward_mean"]:+8.2f}')
 
         if (episode + 1) % EVAL_INTERVAL == 0:
-            ttcs = evaluate_policy(task_agent, machine_agent, agv_agent, EVAL_SEEDS)
-            em = float(np.mean(ttcs))
+            em, per_cell = evaluate_policy_grid(
+                task_agent, machine_agent, agv_agent, TABLE_IV_GRID, EVAL_GRID_SEEDS)
             eval_history.append((episode + 1, em))
             flag = ''
             if em < best_eval:
                 best_eval = em
                 flag = '  <== 新最优'
                 _save(agents, dims)
-            print(f'  >>> [评估] ep{episode+1}: 留出实例平均TTC = {em:.0f} '
-                  f'(各实例 {[int(t) for t in ttcs]}){flag}')
+            print(f'  >>> [评估] ep{episode+1}: 12格网格平均TTC = {em:.0f} '
+                  f'(各格 {[int(x) for x in per_cell]}){flag}')
 
     # ============ 保存与曲线 ============
     # 注意：models/ 里保留的是**评估最优**那一版（评估时按需写入）；收尾这次存到
@@ -1082,22 +1267,27 @@ def train(max_episodes=None):
     # ============ 与固定规则基线对比（统一动作空间）============
     # 所有基线都走 decode_*，和 DRL 同一个动作空间，可以直接比。
     print('\n===== 在相同留出实例上与固定规则基线对比（统一动作空间）=====')
-    ttcs = evaluate_policy(task_agent, machine_agent, agv_agent, EVAL_SEEDS)
-    drl = float(np.mean(ttcs))
-    print(f'  MAPPO(本方法)            : {drl:9.0f}   (各实例 {[int(t) for t in ttcs]})')
+    em_mean, _ = evaluate_policy_grid(task_agent, machine_agent, agv_agent,
+                                      TABLE_IV_GRID, EVAL_GRID_SEEDS)
+    drl = em_mean
+    print(f'  MAPPO(本方法, 12格网格)  : {drl:9.0f}')
 
-    from composite_pdr import TASK_RULE_NAMES
+    from composite_pdr import (TASK_RULE_NAMES, generate_single_pdrs,
+                               generate_composite_pdrs)
 
     pdr = {}
     for rule in TASK_RULE_NAMES:
-        pdr[rule] = float(np.mean(evaluate_pdr(rule, EVAL_SEEDS)))
+        pdr[rule] = evaluate_pdr_grid(generate_single_pdrs()[rule],
+                                      TABLE_IV_GRID, EVAL_GRID_SEEDS)
     print('  -- 单规则（任务one-hot + 机器/AGV等权）--')
     for rule in TASK_RULE_NAMES:
         print(f'    {rule:22s} : {pdr[rule]:9.0f}')
     best_rule = min(pdr, key=pdr.get)
     worst_rule = max(pdr, key=pdr.get)
 
-    comp = evaluate_composite_pdr(EVAL_SEEDS)
+    comp = {}
+    for i, cp in enumerate(generate_composite_pdrs()):
+        comp[f'R{i+1}'] = evaluate_pdr_grid(cp, TABLE_IV_GRID, EVAL_GRID_SEEDS)
     print('  -- 复合PDR R1~R10（+R11~R13 就绪感知补充基线）--')
     for k in sorted(comp, key=lambda s: int(s[1:])):
         print(f'    {k:22s} : {comp[k]:9.0f}')
@@ -1143,6 +1333,11 @@ def _save(agents, dims, subdir=''):
     for name, ag in agents.items():
         torch.save(ag.actor.state_dict(), os.path.join(path, f'{name}_actor.pth'))
         torch.save(ag.critic.state_dict(), os.path.join(path, f'{name}_critic.pth'))
+        torch.save({'actor_optimizer': ag.opt_actor.state_dict(),
+                    'critic_optimizer': ag.opt_critic.state_dict(),
+                    'popart': vars(ag.popart.rms), 'noise': ag.noise,
+                    'critic_state_dim': ag.critic_state_dim},
+                   os.path.join(path, f'{name}_training.pth'))
     torch.save({'dims': dims, 'norm': state_norm_state_dict()},
                os.path.join(path, 'state_norm.pth'))
 
